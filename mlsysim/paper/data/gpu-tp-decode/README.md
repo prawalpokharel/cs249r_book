@@ -252,6 +252,25 @@ change made after it is listed below.
    an engine's start error in the log, and records the CPU fields a sandbox exposes
    when `/proc/cpuinfo` has no model name. The plan's placement note was reworded to
    match. No rule, prediction, or configuration changed.
+2. Second pilot (H100 8B and 70B, H200 8B, A100 8B), 2026-11-22: every gate in
+   `pilot-plan.json` passed. Custom AllReduce was on at TP 2, 4, and 8 on all three
+   devices. NCCL used P2P (CUMEM) and NVLS. The 256 MiB AllReduce reached 297 to 437 GB/s
+   of bus bandwidth. 70B at TP = 2 on H100 started at 0.95 utilization with room for
+   39,616 KV tokens, enough for batch 16 and not for batch 64, as declared. Two changes
+   followed:
+   - The NCCL-only collectives variant once failed to bind its rendezvous port
+     (`EADDRINUSE`) on H200 at TP = 4. `tp_collectives.py` now tries up to three ports
+     and records failed attempts.
+   - The traces showed that vLLM 0.6.4's asynchronous output processing runs one
+     decode step after the last token of every generation. A 1-token generation has
+     1 CUDA-graph step and a 33-token generation has 33. Every timed and profiled
+     decode step here is a difference between two generations, so the extra step
+     cancels. The pilot gate now checks that difference (32 steps), and the plan's
+     wording of that gate was updated. That step does sit inside the one-token
+     generations, so a prefill time measured this way would include it. This test
+     reports no prefill times.
+
+   No rule, prediction, or configuration changed.
 
 ## Files
 

@@ -175,13 +175,20 @@ def run(args: dict) -> dict:
            "ops_per_graph": args["ops"],
            "warm_replays": args["warm"], "timed_replays": args["timed"], "variants": {}}
     for variant in ("custom", "pynccl"):
-        with tempfile.TemporaryDirectory() as result_dir:
-            try:
-                mp.spawn(_worker, args=(args, _free_port(), variant, result_dir), nprocs=args["tp"], join=True)
-                ranks = [json.loads(Path(result_dir, f"{variant}-{r}.json").read_text()) for r in range(args["tp"])]
-                out["variants"][variant] = {"ranks": ranks}
-            except Exception as exc:  # keep the other variant
-                out["variants"][variant] = {"error": repr(exc)}
+        errors = []
+        # A port picked as free can be taken before the rendezvous binds it, so try three ports.
+        for _ in range(3):
+            with tempfile.TemporaryDirectory() as result_dir:
+                try:
+                    mp.spawn(_worker, args=(args, _free_port(), variant, result_dir), nprocs=args["tp"], join=True)
+                    ranks = [json.loads(Path(result_dir, f"{variant}-{r}.json").read_text())
+                             for r in range(args["tp"])]
+                    out["variants"][variant] = {"ranks": ranks, "failed_attempts": errors}
+                    break
+                except Exception as exc:  # keep the other variant
+                    errors.append(repr(exc)[-2000:])
+        else:
+            out["variants"][variant] = {"error": errors[-1], "failed_attempts": errors}
     return out
 
 

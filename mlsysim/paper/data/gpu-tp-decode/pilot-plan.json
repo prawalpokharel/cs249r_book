@@ -388,7 +388,7 @@
     "custom AllReduce is on at k = 2, 4, and 8 on every device type",
     "the NCCL transport lines show P2P (IPC or CUMEM) or NVLS, not SHM or NET, at every k",
     "the 256 MiB AllReduce reaches a bus bandwidth of at least 40% of the registry's one-way NVLink rate",
-    "every profiled CUDA-graph step has kernels, and the graph-step count equals the decode steps",
+    "graph steps with kernels in the 33-token trace minus those in the 1-token trace equal the 32 decode steps (vLLM's async output processing adds one decode step to every generation)",
     "70B at TP = 2 on H100 starts at 0.95 memory utilization"
   ]
 }
