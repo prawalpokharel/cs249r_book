@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "0dc70fec13e3ce7915bf7e290300645661154213a5cec70a544d0f81c2288270",
+  "script_sha256": "38b92ddbd402ca4cc1b80c04da6887028a20c0f26a3499a3f8e30ae944e1bc7d",
+  "mlsysim_version": "0.3.1",
+  "git_parent_commit": "985da8c49711cce7967738a6578020804295f3d5",
+  "proportional_rule": {
+    "idle_fraction": 0.3,
+    "dynamic_fraction": 0.7
+  },
+  "note": "Written before any run. git_parent_commit is the commit the package was read from; the plan and this script are new in the commit that adds this file."
+}
