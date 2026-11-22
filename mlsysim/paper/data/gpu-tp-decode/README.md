@@ -88,9 +88,10 @@ whichever way they go.
 
 ### Placement and order
 
-- TP = k uses k GPUs of one node, chosen by UUID: GPUs 0..k-1 ("low") or 8-k..7
-  ("high"). Every TP comparison is within one node, and the two placements put
-  TP = 1 on different boards.
+- TP = k uses k GPUs of one node: GPUs 0..k-1 ("low") or 8-k..7 ("high") in PCI bus
+  order, the order NVML uses. Each engine checks its first GPU's CUDA UUID against
+  NVML. Every TP comparison is within one node, and the two placements put TP = 1 on
+  different boards.
 - Repeats 1 to 4 of a (device, model) use (order, placement) = (up, low), (down,
   high), (down, low), (up, high). "Down" reverses the order of TP degrees, arms and
   batches.
@@ -243,7 +244,14 @@ change made after it is listed below.
 
 ## Changes after the pilot
 
-None yet.
+1. First 8B pilot (H100, H200, A100), 2026-11-22: every engine and the custom
+   AllReduce benchmark failed to start, because the runner passed GPUs to
+   `CUDA_VISIBLE_DEVICES` by UUID and vLLM 0.6.4 parses that variable as integers
+   (`platforms/cuda.py`, `custom_all_reduce.py`). The runner now passes indices in
+   PCI bus order, and each engine checks its first GPU's UUID. The runner also prints
+   an engine's start error in the log, and records the CPU fields a sandbox exposes
+   when `/proc/cpuinfo` has no model name. The plan's placement note was reworded to
+   match. No rule, prediction, or configuration changed.
 
 ## Files
 

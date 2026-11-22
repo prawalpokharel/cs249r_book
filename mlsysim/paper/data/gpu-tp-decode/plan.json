@@ -205,7 +205,7 @@
     ],
     "note": "Two profiled generations per batch, 1 and 33 output tokens. Per-step kernel time by category is their difference over 32 steps, which works with and without CUDA graphs. With CUDA graphs each graph launch is also parsed as one step."
   },
-  "placement_note": "TP = k uses k GPUs of one node: GPUs 0..k-1 ('low') or 8-k..7 ('high'), chosen by UUID. Repeats 1 to 4 use (order, placement) = (up, low), (down, high), (down, low), (up, high). 'down' reverses the order of TP degrees, arms, and batches.",
+  "placement_note": "TP = k uses k GPUs of one node: GPUs 0..k-1 ('low') or 8-k..7 ('high') in PCI bus order, the order NVML uses (vLLM 0.6.4 reads CUDA_VISIBLE_DEVICES as integers). Each engine checks its first GPU's CUDA UUID against NVML. Repeats 1 to 4 use (order, placement) = (up, low), (down, high), (down, low), (up, high). 'down' reverses the order of TP degrees, arms, and batches.",
   "purpose": "Decode inter-token latency and GPU-board energy of single-node tensor-parallel serving at several TP degrees in one engine, with the AllReduce measured on its own, compared with predictions from MLSys\u00b7im that predictions.csv records before any run. It tests the account in the paper's Benchmark 2b that a fixed per-step cost, such as tensor-parallel collectives and runtime overhead, fits ITL better than a constant fraction of peak bandwidth.",
   "questions": [
     "Q1: as TP grows, does ITL minus the weight-read floor stay about constant in milliseconds (a fixed per-step cost) or shrink with the floor (a constant fraction of peak bandwidth)?",

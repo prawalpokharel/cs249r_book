@@ -205,7 +205,7 @@
     ],
     "note": "Two profiled generations per batch, 1 and 33 output tokens. Per-step kernel time by category is their difference over 32 steps, which works with and without CUDA graphs. With CUDA graphs each graph launch is also parsed as one step."
   },
-  "placement_note": "TP = k uses k GPUs of one node: GPUs 0..k-1 ('low') or 8-k..7 ('high'), chosen by UUID. Repeats 1 to 4 use (order, placement) = (up, low), (down, high), (down, low), (up, high). 'down' reverses the order of TP degrees, arms, and batches.",
+  "placement_note": "TP = k uses k GPUs of one node: GPUs 0..k-1 ('low') or 8-k..7 ('high') in PCI bus order, the order NVML uses (vLLM 0.6.4 reads CUDA_VISIBLE_DEVICES as integers). Each engine checks its first GPU's CUDA UUID against NVML. Repeats 1 to 4 use (order, placement) = (up, low), (down, high), (down, low), (up, high). 'down' reverses the order of TP degrees, arms, and batches.",
   "purpose": "Harness check before the declared runs: every part runs once on one H100 node. Its numbers are not used in the analysis or to change a prediction.",
   "trials": 2,
   "warmup_trials": 1,

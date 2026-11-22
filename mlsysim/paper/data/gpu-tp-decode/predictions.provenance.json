@@ -1,8 +1,8 @@
 {
-  "plan_sha256": "0dc70fec13e3ce7915bf7e290300645661154213a5cec70a544d0f81c2288270",
+  "plan_sha256": "8b03ea6d36f741b259f67714682e8668599573f7ce619515c9c0439f9efa0d5d",
   "script_sha256": "38b92ddbd402ca4cc1b80c04da6887028a20c0f26a3499a3f8e30ae944e1bc7d",
   "mlsysim_version": "0.3.1",
-  "git_parent_commit": "985da8c49711cce7967738a6578020804295f3d5",
+  "git_parent_commit": "6c13e78d69d290c5aae5abdc8b03ecf4f99de793",
   "proportional_rule": {
     "idle_fraction": 0.3,
     "dynamic_fraction": 0.7

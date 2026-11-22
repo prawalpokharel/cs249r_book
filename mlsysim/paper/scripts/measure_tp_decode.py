@@ -12,7 +12,9 @@ The parent process checks every GPU against the plan, records the topology,
 measures every board's idle power and HBM read bandwidth, times a fixed CPU loop,
 runs ``tp_collectives.py`` for each TP degree, and then starts one child process
 per (TP degree, arm) so that each vLLM engine gets fresh GPU memory. TP = k uses
-GPUs 0..k-1 (``--placement low``) or 8-k..7 (``high``), passed to CUDA by UUID.
+GPUs 0..k-1 (``--placement low``) or 8-k..7 (``high``) in PCI bus order, which is
+also NVML's order; each engine checks that its first GPU's CUDA UUID is the NVML
+UUID it expects.
 ``--order down`` reverses the order of TP degrees, arms, and batches.
 
 Each trial follows ``measure_gpu_energy.py``: an idle phase, repeated one-token
@@ -438,6 +440,7 @@ def run_engine(plan_path: Path, device_key: str, workload_key: str, tp: int, arm
     except Exception:
         error = traceback.format_exc()
         details["error"] = error
+        print(f"the engine (tp{tp} {arm}) failed to start:\n{error}", flush=True)
         write_details()
         for config in configs:
             record_failure(config, "the vLLM engine failed to start:\n" + error)
@@ -491,7 +494,8 @@ def run_engine(plan_path: Path, device_key: str, workload_key: str, tp: int, arm
                 record.update(status="failed", error=traceback.format_exc())
             record["samples"] = meter.stop_sampling()
             protocol.append_trial(out, record)
-            print(f"{config['id']} trial {trial}: {record['status']}", flush=True)
+            last = (record["error"] or "").strip().splitlines()[-1:] or [""]
+            print(f"{config['id']} trial {trial}: {record['status']} {last[0][:200]}".rstrip(), flush=True)
 
     if profiling:
         import tp_profile
@@ -593,10 +597,14 @@ def environment() -> dict:
     }
 
 
-def _child_env(uuids: list[str], extra: dict | None = None) -> dict:
-    """Environment of a child that may use only these GPUs, named by UUID so CUDA and NVML agree."""
-    return {**os.environ, "CUDA_DEVICE_ORDER": "PCI_BUS_ID", "CUDA_VISIBLE_DEVICES": ",".join(uuids),
-            **(extra or {})}
+def _child_env(indices: list[int], extra: dict | None = None) -> dict:
+    """Environment of a child that may use only these GPUs.
+
+    vLLM 0.6.4 reads CUDA_VISIBLE_DEVICES as integers, so the GPUs are named by index
+    in PCI bus order, the order NVML uses; engines check the mapping by UUID.
+    """
+    return {**os.environ, "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": ",".join(str(i) for i in indices), **(extra or {})}
 
 
 def _run_child(command: list[str], env: dict, limit_s: float, done_marker: str | None,
@@ -679,15 +687,18 @@ def cpu_benchmark(iterations: int) -> dict:
     for i in range(iterations):
         total += i & 7
     seconds = time.perf_counter() - start
-    model = None
-    try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
-            if line.startswith("model name"):
-                model = line.split(":", 1)[1].strip()
-                break
+    fields = {}
+    try:  # the first processor's identity; sandboxes may leave out "model name"
+        for line in Path("/proc/cpuinfo").read_text().split("\n\n")[0].splitlines():
+            key, _, value = line.partition(":")
+            if key.strip() in ("vendor_id", "cpu family", "model", "model name", "stepping", "cpu MHz"):
+                fields[key.strip()] = value.strip()
     except OSError:
         pass
-    return {"iterations": iterations, "seconds": seconds, "cpu_model": model, "checksum": total}
+    model = fields.get("model name") or " ".join(
+        f"{k}={fields[k]}" for k in ("vendor_id", "cpu family", "model", "stepping") if k in fields) or None
+    return {"iterations": iterations, "seconds": seconds, "cpu_model": model, "cpuinfo": fields,
+            "checksum": total}
 
 
 # NCCL transport lines worth keeping: how each channel connects, and NVLS or network use.
@@ -741,7 +752,7 @@ def measure(plan_path: Path, device_key: str, workload_key: str, out: Path, prof
     result_file = out / ".boards.json"
     command = [sys.executable, str(HERE / "tp_collectives.py"), "--boards", "--read-bytes",
                str(boards["read_bytes"]), "--repeats", str(boards["read_repeats"]), "--out", str(result_file)]
-    run = _run_child(command, _child_env(uuids), 15 * 60, None)
+    run = _run_child(command, _child_env(list(range(device["gpus"]))), 15 * 60, None)
     bandwidth = json.loads(result_file.read_text()) if result_file.exists() else {"error": run["output_tail"]}
     if result_file.exists():
         result_file.unlink()
@@ -753,7 +764,8 @@ def measure(plan_path: Path, device_key: str, workload_key: str, out: Path, prof
     collectives = {}
     hidden = _config_value(workload, "hidden_size")
     for tp in sorted({c["tp"] for c in configs if c["tp"] > 1}):
-        engine_uuids = [uuids[i] for i in placement_indices(placement, tp, device["gpus"])]
+        indices = placement_indices(placement, tp, device["gpus"])
+        engine_uuids = [uuids[i] for i in indices]
         result_file = out / f".collectives-tp{tp}.json"
         section = plan["collectives"]
         command = [sys.executable, str(HERE / "tp_collectives.py"), "--tp", str(tp), "--hidden", str(hidden),
@@ -762,7 +774,7 @@ def measure(plan_path: Path, device_key: str, workload_key: str, out: Path, prof
                    "--ops", str(section["ops_per_graph"]), "--warm", str(section["warm_replays"]),
                    "--timed", str(section["timed_replays"]), "--bus-bytes", str(section["bus_bandwidth_bytes"]),
                    "--out", str(result_file)]
-        run = _run_child(command, _child_env(engine_uuids, {"NCCL_DEBUG": "INFO"}), 20 * 60, None,
+        run = _run_child(command, _child_env(indices, {"NCCL_DEBUG": "INFO"}), 20 * 60, None,
                          keep=NCCL_TRANSPORT)
         entry = {"gpu_uuids": engine_uuids, "nccl_transport": run["kept"],
                  "run": {k: v for k, v in run.items() if k not in ("output_tail", "kept")}}
@@ -778,7 +790,8 @@ def measure(plan_path: Path, device_key: str, workload_key: str, out: Path, prof
     engines = []
     total = plan["warmup_trials"] + plan["trials"]
     for tp, arm, group in engine_groups(plan, configs, order):
-        engine_uuids = [uuids[i] for i in placement_indices(placement, tp, device["gpus"])]
+        indices = placement_indices(placement, tp, device["gpus"])
+        engine_uuids = [uuids[i] for i in indices]
         command = [sys.executable, str(Path(__file__).resolve()), "--engine", "--plan", str(plan_path),
                    "--device", device_key, "--workload", workload_key, "--tp", str(tp), "--arm", arm,
                    "--placement", placement, "--out", str(out)]
@@ -787,7 +800,7 @@ def measure(plan_path: Path, device_key: str, workload_key: str, out: Path, prof
         for config in group:
             command += ["--config", config["id"]]
         before = len(protocol.read_trials(out / TRIALS_FILE)) if (out / TRIALS_FILE).exists() else 0
-        run = _run_child(command, _child_env(engine_uuids), plan["engine_watchdog_minutes"] * 60, ENGINE_DONE)
+        run = _run_child(command, _child_env(indices), plan["engine_watchdog_minutes"] * 60, ENGINE_DONE)
         engine_file = out / f".engine-tp{tp}-{arm}.json"
         details = json.loads(engine_file.read_text()) if engine_file.exists() else {"tp": tp, "arm": arm}
         if engine_file.exists():
