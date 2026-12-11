@@ -102,15 +102,10 @@
       "cpu_models": [
         "Intel(R) Xeon(R) Platinum 8462Y+"
       ],
-      "cpu_loop_reference_s": 0.51,
-      "machines": [
-        160308,
-        160176
-      ]
+      "cpu_loop_reference_s": 0.51
     },
     "filters": {
       "min_cuda": 13.0,
-      "min_download_mbps": 1000,
       "gpus": 2
     }
   },

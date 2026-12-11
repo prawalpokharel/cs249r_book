@@ -172,13 +172,11 @@ def build() -> dict:
             for pod, order, device, versions, blocks in POD_TYPES
         },
         "hosts": {
-            "H100-A": {"cpu_models": ["Intel(R) Xeon(R) Platinum 8462Y+"], "cpu_loop_reference_s": 0.51,
-                       "machines": [160308, 160176]},
+            "H100-A": {"cpu_models": ["Intel(R) Xeon(R) Platinum 8462Y+"], "cpu_loop_reference_s": 0.51},
             "A100": {"cpu_models": ["AMD EPYC 7742 64-Core Processor"]},
             "H200": {"cpu_models": ["INTEL(R) XEON(R) PLATINUM 8568Y+"]},
-            "H100-B": {"cpu_rule": ("the cheapest 8x H100 SXM offer that passes the filters with an AMD CPU, else an "
-                                    "Intel CPU of another generation than the 8462Y+, else any other CPU model")},
-            "filters": {"min_cuda": 13.0, "min_download_mbps": 1000, "gpus": 8},
+            "H100-B": {"cpu_rule": "an 8x H100 SXM host on RunPod whose CPU model is not the 8462Y+"},
+            "filters": {"min_cuda": 13.0, "gpus": 8},
         },
         "workloads": workloads(first),
         "probe": {

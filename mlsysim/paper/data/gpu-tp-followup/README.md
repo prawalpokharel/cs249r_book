@@ -7,7 +7,7 @@ because the profiled steps included the trace export and came to 4 to 334 times 
 timed step.
 
 This test measures how much of the fixed cost is host time on the critical path. It
-also repeats the first test's main configuration on the same host type, and compares
+also repeats the first test's main configuration on the same CPU model, and compares
 vLLM 0.6.4.post1 with vLLM 0.35.0 on one machine. Nothing in `../gpu-tp-decode/` is
 changed.
 
@@ -39,7 +39,7 @@ answers are reported whichever way they go.
   fixed cost a is host time on the critical path? Does host time explain why a differs
   between GPU types?
 - **F2. Replication.** Does the main configuration (H100, Llama-3.1-70B, TP 8, batch 1,
-  vLLM 0.6.4.post1) reproduce the first test's 11.50 ms on the same host type? The step
+  vLLM 0.6.4.post1) reproduce the first test's 11.50 ms on the same CPU model? The step
   and the host time on an H100 host with another CPU are descriptive.
 - **F3. Engine version.** On one machine, with the same weights, prompts, sampling,
   degrees and engine settings, how do the step, a, the host time and MLSys·im's error
@@ -67,8 +67,9 @@ with the script, and no question here uses them.
 ## Machines
 
 Every host must have 8 GPUs and a driver that supports CUDA 13, because vLLM 0.35.0
-pins torch 2.14.0 built for CUDA 13. On Vast.ai the download rate must be at least
-1 Gbps. The pod checks its CPU model, GPUs and driver before anything is installed. A
+pins torch 2.14.0 built for CUDA 13. Every pod is a RunPod Secure Cloud pod, so every
+run of this test is on one platform. RunPod does not list a host's CPU before the pod
+exists, so the pod checks its CPU model, GPUs and driver before anything is installed. A
 pod on the wrong host is deleted at once, and that does not count as an attempt. Under
 H100-A's CPU-loop fallback (see "Failures"), the loop is timed once the environments
 are built, and a slow host is deleted then. A job gives up after 4 pods that are wrong,
@@ -76,14 +77,17 @@ slow or never come up.
 
 | Order | Pod type | Where | CPU | vLLM | Runs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | H100-A | Vast.ai machine 160308 or 160176, else any 8x H100 SXM host with this CPU on Vast.ai or RunPod | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
+| 1 | H100-A | RunPod Secure, 8x H100 SXM with the first test's H100 CPU | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
 | 2 | A100 | RunPod Secure, the first test's host type | EPYC 7742 | 0.6.4.post1 | 2 |
 | 3 | H200 | RunPod Secure, the first test's host type | Xeon Platinum 8568Y+ | 0.6.4.post1 | 2 |
-| 4 | H100-B | The cheapest 8x H100 SXM offer on Vast.ai that passes the filters, with an AMD CPU, else an Intel CPU of another generation, else any other CPU model. RunPod if Vast.ai has none. | another model | 0.6.4.post1 | 2 |
+| 4 | H100-B | RunPod Secure, 8x H100 SXM with any other CPU model | another model | 0.6.4.post1 | 2 |
 
-An Intel CPU's generation is the second digit of its Xeon model number, so the 8462Y+
-is generation 4. H100-B differs from H100-A in more than the CPU (provider, container
-runtime, kernel), so its results are descriptive.
+The first test ran its H100 configurations on Vast.ai machine 160308, because RunPod
+had no 8-GPU H100 pods at the time. Here every GPU type runs on RunPod, so the
+comparisons between GPU types are on one platform. F2 therefore repeats the first
+test's main configuration on the same CPU model and another platform. H100-B differs
+from H100-A in more than the CPU (the machine and its kernel), so its results are
+descriptive.
 
 ## Engines
 
@@ -342,7 +346,8 @@ bar, with the same configuration in the first test on the same GPU type
 
 | Event | What happens |
 | --- | --- |
-| No H100-A host with an 8462Y+ within 24 hours | Any 8x H100 SXM host that passes the filters and whose CPU loop is within 10% of 0.51 s. After 72 hours, any 8x H100 SXM host that passes the filters. F2 is then descriptive. |
+| No H100-A host with an 8462Y+ within 24 hours | Any 8x H100 SXM host on RunPod that passes the filters and whose CPU loop is within 10% of 0.51 s. After 72 hours, any 8x H100 SXM host on RunPod that passes the filters. F2 is then descriptive. |
+| RunPod has no pods of a type in stock | The job waits for stock. No run moves to another provider. |
 | No host for another pod type within 48 hours | That pod type is reported as not run. The others go ahead. |
 | Environment build or weight download over 45 minutes | The pod is deleted and the job moves to another data center. This is not an attempt. |
 | An environment build or weight download fails outright | This counts as an attempt, and the run is repeated once on a new pod. |
@@ -357,7 +362,7 @@ bar, with the same configuration in the first test on the same GPU type
 
 1. **Stage 1.** This README, the two plans, the predictions, and the analysis with its
    tests, committed and pushed before any paid run.
-2. **L1, a rehearsal** on one 2x H100 SXM machine with NVLink and a CUDA 13 driver
+2. **L1, a rehearsal** on one 2x H100 SXM RunPod pod with NVLink and a CUDA 13 driver
    (`l1-plan.json`): Llama-3.1-8B at TP 1 and 2 and Llama-3.1-70B at TP 2, on both
    versions, with every block type. TP 2 takes the place of TP 8 for the controls. L1
    prints only gate pass or fail, and its measurements never enter the results.
@@ -396,7 +401,7 @@ bar, with the same configuration in the first test on the same GPU type
    Pilot measurements never enter the results.
 5. **Declared runs**, in the order of the machine table.
 
-The whole test is estimated at $530 to $825, with a stop at $1,000. Any change after
+The whole test is estimated at $630 to $970, with a stop at $1,200. Any change after
 stage 2 is committed and pushed before the next run, with its date and reason, under
 "Changes after stage 1".
 
@@ -450,7 +455,7 @@ Scripts in `../../scripts/tp_followup/`:
 - `measure.py` (the runner), `profile_summary.py`, `bandwidth.py`, `sampler.py`, and
   the plugin package in `probe/`;
 - `l1_checks.py` and `l1_gates.py` (L1, and the pilot gates);
-- `launch.py` (pods on Vast.ai and RunPod, the cost ledger, the address scan).
+- `launch.py` (pods on RunPod, the cost ledger, the address scan).
 
 The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives.py`,
 `gpu_energy_protocol.py`, `predict_tp_decode.py`, `runpod_tp_decode.py` and
@@ -467,6 +472,8 @@ The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives
 - Gt and Gp come from one 64-step profile window per configuration. They are kernel
   busy times, which the profiler does not distort.
 - H100-B differs from H100-A in more than the CPU, so it is descriptive.
+- F2 compares two platforms. The first test's H100 host was on Vast.ai and this
+  test's is on RunPod, with the same CPU model.
 
 ## Results
 
