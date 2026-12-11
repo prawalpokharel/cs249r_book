@@ -1,0 +1,45 @@
+{
+ "run": "h200-llama31-70b-20261209T160824Z-1",
+ "platform": "RunPod Secure Cloud",
+ "pod_id": "hvd0hk0gmjvho2",
+ "request": {
+  "name": "tp-decode-h200-llama31-70b-20261209T160824Z-1",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "cloud": "SECURE",
+  "gpu": {
+   "id": "NVIDIA H200",
+   "count": 8
+  },
+  "disk": 250,
+  "ports": [
+   "22/tcp"
+  ],
+  "startSsh": true
+ },
+ "files_sha256": {
+  "measure_tp_decode.py": "f88a44a6d178df04bf3ad3ee589e8771cc19643bdebcc6b5b30830066057b98d",
+  "tp_collectives.py": "f5fdbf539582eabe149443c4c0c6e449d910d7a88f9ddddb77b275de3d4a483e",
+  "tp_profile.py": "522851f1d22eb1b54e6dc38bbc6be77e6f61cc1740582cb3e13b24c8144680fd",
+  "gpu_energy_protocol.py": "c31882b41781da79cc9b2ace24e181bb9ba55096d92a4ccd2f2168b4727699ca",
+  "plan.json": "8b03ea6d36f741b259f67714682e8668599573f7ce619515c9c0439f9efa0d5d",
+  "pilot-plan.json": "b8fbda6e45014130298e81435f31f05aad3f439eb6db8d91aa115786010dfa81",
+  "runpod-requirements.txt": "c89cd7b6c41a881fa1c4ce14e9a3c5ad664935e793989654010f643bef75e85f",
+  "runpod_tp_decode.py": "d35e647e47c2da4b5bcaa88bbee1e4d089655d7c8de755837075bcff7c299cae"
+ },
+ "create_sent_utc": "2026-12-09T18:19:13Z",
+ "exit_code": null,
+ "created_utc": "2026-12-09T18:19:14Z",
+ "ssh_ready_utc": "2026-12-09T18:19:38Z",
+ "data_center": "EUR-IS-4",
+ "gpu": {
+  "count": 8,
+  "id": "NVIDIA H200",
+  "memory": 2013,
+  "vcpuCount": 96
+ },
+ "cost_per_hour": 42.32,
+ "host_cuda_version": "13.2",
+ "started_utc": "2026-12-09T18:19:47Z",
+ "deleted": true,
+ "cleaned_utc": "2026-12-09T19:10:09Z"
+}

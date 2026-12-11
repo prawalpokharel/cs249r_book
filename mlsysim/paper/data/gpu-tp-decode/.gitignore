@@ -1,0 +1,5 @@
+# Written by runpod_tp_decode.py and vast_tp_decode.py and kept out of this repository.
+# The trials files and raw profiler traces go to the raw-data repository.
+raw/
+rehearsal-runs/
+trials.jsonl

@@ -380,6 +380,8 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
         m = run["manifest"]
         for tp, entry in m.get("collectives", {}).items():
             for line in entry.get("nccl_transport", []):
+                if "not available" in line:  # A100: "NVLS multicast support is not available"
+                    continue
                 for word in ("P2P/IPC", "P2P/CUMEM", "P2P/direct", "NVLS", "SHM", "NET"):
                     if word in line:
                         transports[(m["device_key"], int(tp))].add(word)
@@ -479,10 +481,11 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             row["floor_ms"] = "|".join(f"{v:.4f}" for v in floor_mean)
             row["residual_ms"] = "|".join(f"{y - p:.4f}" for y, p in zip(itl_mean, floor_mean))
             for key in ("fixed_a_ms", "fixed_f", "fixed_share_at_max_tp", "proportional_max_rel_err",
-                        "fixed_max_rel_err", "residual_ratio"):
+                        "fixed_max_rel_err", "residual_ratio", "fixed_a_ci95_lo", "fixed_a_ci95_hi",
+                        "residual_ratio_ci95_lo", "residual_ratio_ci95_hi"):
                 values = [r[3][key] for r in per_run if key in r[3]]
                 if values:
-                    row[key + "_by_run"] = "|".join(f"{v:.4g}" for v in values)
+                    row[key + "_by_run"] = "|".join(f"{v:.6g}" for v in values)
             row.update({f"mean_of_runs_{k}": v for k, v in q1_verdict(tps, floor_mean, itl_mean, []).items()
                         if not k.endswith(("ci95_lo", "ci95_hi"))})
             scaling_rows.append(row)
@@ -531,6 +534,20 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             profile_index.setdefault(cid, []).append(row)
 
     # ---- overhead.csv (Q2 and Q6)
+    def q6_columns(device, workload, batch, c: dict, itl: float, custom: bool) -> dict:
+        nccl = configs.get(c["id"].replace("-default-", "-nccl-"))
+        if not (nccl and nccl["id"] in measured):
+            return {}
+        delta = measured[nccl["id"]]["itl_ms"] - itl
+        out = {"nccl_itl_ms": measured[nccl["id"]]["itl_ms"], "nccl_minus_default_ms": delta}
+        t_nccl = per_op(device, workload, c["tp"], batch, False)
+        t_custom = per_op(device, workload, c["tp"], batch, True)
+        if t_nccl is not None and t_custom is not None and custom:
+            predicted = (2 * int(predictions[c["id"]]["layers"]) + 1) * (t_nccl - t_custom) / 1000.0
+            out.update(nccl_predicted_delta_ms=predicted,
+                       nccl_measured_over_predicted=delta / predicted if predicted else math.nan)
+        return out
+
     over_rows = []
     for (device, workload, batch), members in sorted(groups.items()):
         members.sort(key=lambda c: c["tp"])
@@ -541,6 +558,12 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
         h0 = _mean(p["not_in_kernels_us_per_step"] / 1000.0 for p in faithful0) if faithful0 else None
         c0_trace = _mean(p["collective_us_per_step"] / 1000.0 for p in prof0) if prof0 else None
         c0_bench = collectives_ms(k0, _engine_custom(data, k0["id"]))
+        # Q6 also covers the smallest degree when it has an nccl arm (70B starts at TP = 2).
+        custom0 = _engine_custom(data, k0["id"])
+        q6_k0 = q6_columns(device, workload, batch, k0, itl0, custom0)
+        if q6_k0:
+            over_rows.append({"device": device, "workload": workload, "batch": batch, "k0": k0["tp"],
+                              "tp": k0["tp"], "custom_allreduce": custom0, "itl_ms": itl0, **q6_k0})
         for c in members[1:]:
             itl = measured[c["id"]]["itl_ms"]
             custom = _engine_custom(data, c["id"])
@@ -562,17 +585,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             if cb is not None and c0_bench is not None:
                 row["collectives_bench_ms"] = cb - c0_bench * scale
                 row["collectives_bench_over_overhead"] = row["collectives_bench_ms"] / x if x else math.nan
-            nccl = configs.get(c["id"].replace("-default-", "-nccl-"))
-            if nccl and nccl["id"] in measured:
-                delta = measured[nccl["id"]]["itl_ms"] - itl
-                t_nccl = per_op(device, workload, c["tp"], batch, False)
-                t_custom = per_op(device, workload, c["tp"], batch, True)
-                row["nccl_itl_ms"] = measured[nccl["id"]]["itl_ms"]
-                row["nccl_minus_default_ms"] = delta
-                if t_nccl is not None and t_custom is not None and custom:
-                    predicted = (2 * int(predictions[c["id"]]["layers"]) + 1) * (t_nccl - t_custom) / 1000.0
-                    row.update(nccl_predicted_delta_ms=predicted,
-                               nccl_measured_over_predicted=delta / predicted if predicted else math.nan)
+            row.update(q6_columns(device, workload, batch, c, itl, custom))
             over_rows.append(row)
 
     # ---- energy_choice.csv (Q4)
@@ -597,7 +610,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
 
     # ---- consistency.csv
     cons_rows = []
-    earlier = root.parent / "gpu-energy-workloads" / "summary.csv"
+    earlier = root.resolve().parent / "gpu-energy-workloads" / "summary.csv"
     if earlier.exists():
         old = list(csv.DictReader(io.StringIO(earlier.read_text())))
         for cid, stats in measured.items():
@@ -608,9 +621,11 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                      and r["workload"].endswith("Llama3_8B") and r["batch"] == str(c["batch"])
                      and r["prompt_tokens"] == str(c["prompt_tokens"])]
             if match:
-                then = float(match[0]["measured_ms_per_unit"])
+                then = float(match[0]["measured_s_per_unit"]) * 1000  # that summary is in seconds
                 cons_rows.append({"check": "tp1_vs_gpu_energy_workloads", "id": cid, "value": stats["itl_ms"],
                                   "reference": then, "difference": stats["itl_ms"] / then - 1})
+    else:
+        report.append(f"TP = 1 check against the earlier test skipped: no {earlier}")
     for cid, stats in measured.items():
         if not math.isnan(stats["run_spread"]) and stats["run_spread"] > RUN_SPREAD_FLAG:
             cons_rows.append({"check": "run_spread_over_5pct", "id": cid, "difference": stats["run_spread"]})

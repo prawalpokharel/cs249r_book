@@ -266,7 +266,7 @@ def _phase(t0, seconds, k, watts, units=None, extra=None):
 
 
 def _write_run(root: Path, plan: dict, name: str, workload: str, itl_ms, *, noise=0.0, gpu_name=None,
-               custom=True) -> Path:
+               custom=True, collectives=None) -> Path:
     run = root / "runs" / name
     run.mkdir(parents=True)
     gpus = [{"name": gpu_name or plan["devices"]["H100"]["expected_name"], "uuid": f"GPU-{name}-{i}"}
@@ -288,7 +288,7 @@ def _write_run(root: Path, plan: dict, name: str, workload: str, itl_ms, *, nois
             measure.protocol.append_trial(run, record)
     header = {"device_key": "H100", "workload": workload, "gpus": gpus,
               "plan_sha256": measure.protocol.sha256_file(root / "plan.json"), "engines": list(engines.values()),
-              "collectives": {}}
+              "collectives": collectives or {}}
     measure.write_manifest(run, header)
     return run
 
@@ -348,6 +348,65 @@ def test_q1_with_two_degrees_reports_the_residual_ratio(tmp_path):
     assert rows["1"]["primary"] == "True" and rows["1"]["verdict"] == "fixed per-step cost"
 
 
+
+def _collectives(plan: dict, workload: str, custom_us: float, nccl_us: float, transport: list[str]) -> dict:
+    """A benchmark section with the same per-op time on every rank and message size."""
+    out = {}
+    for tp in sorted({c["tp"] for c in plan["configs"] if c["workload"] == workload and c["tp"] > 1}):
+        variants = {}
+        for variant, us, used in (("custom", custom_us, True), ("pynccl", nccl_us, False)):
+            messages = [{"batch": b, "bytes": 2 * b * 8192, "graph_us_per_op": us, "custom_kernel_used": used}
+                        for b in (1, 16, 64)]
+            variants[variant] = {"ranks": [{"rank": r, "messages": messages} for r in range(tp)]}
+        out[str(tp)] = {"nccl_transport": transport, "variants": variants}
+    return out
+
+
+def test_q6_covers_every_nccl_degree_including_the_smallest(tmp_path):
+    root, plan = _small_plan(tmp_path)
+    # 70B starts at TP = 2, so the smallest degree has an nccl arm too. 161 AllReduces per step
+    # (2L + 1, L = 80) that are 2000 / 161 us slower without the custom kernel predict +2 ms.
+    benchmark = _collectives(plan, "llama31_70b", 10.0, 10.0 + 2000.0 / 161, ["x via P2P/CUMEM/read"])
+    _write_run(root, plan, "h100-a", "llama31_70b",
+               lambda c: _floor(root, c) / 0.8 + (2.0 if c["arm"] == "nccl" else 0.0), collectives=benchmark)
+    outputs, _ = analysis.analyze(root)
+    rows = [r for r in csv.DictReader(io.StringIO(outputs["overhead.csv"])) if r["nccl_minus_default_ms"]]
+    expected = sorted((c["tp"], c["batch"]) for c in plan["configs"]
+                      if c["workload"] == "llama31_70b" and c["arm"] == "nccl")
+    assert 2 in {tp for tp, _ in expected}
+    assert sorted((int(r["tp"]), int(r["batch"])) for r in rows) == expected
+    for r in rows:
+        assert float(r["nccl_minus_default_ms"]) == pytest.approx(2.0, rel=1e-6)
+        assert float(r["nccl_predicted_delta_ms"]) == pytest.approx(2.0, rel=1e-6)
+        assert float(r["nccl_measured_over_predicted"]) == pytest.approx(1.0, rel=1e-6)
+    smallest = [r for r in rows if r["tp"] == r["k0"]]
+    assert smallest and all(r["tp_overhead_ms"] == "" for r in smallest)
+
+
+def test_nvls_counts_only_when_nccl_does_not_say_it_is_missing(tmp_path):
+    root, plan = _small_plan(tmp_path)
+    lines = ["NCCL INFO NVLS multicast support is not available on dev 0", "NCCL INFO Channel 00 via P2P/CUMEM/read"]
+    _write_run(root, plan, "h100-a", "llama31_70b", lambda c: 5.0,
+               collectives=_collectives(plan, "llama31_70b", 10.0, 20.0, lines))
+    outputs, _ = analysis.analyze(root)
+    seen = {r["nccl_transports"] for r in csv.DictReader(io.StringIO(outputs["collectives.csv"]))
+            if r["variant"] == "custom"}
+    assert seen == {"P2P/CUMEM"}
+
+
+def test_q1_writes_each_runs_interval(tmp_path):
+    root, plan = _small_plan(tmp_path)
+    for name in ("h100-a", "h100-b"):
+        _write_run(root, plan, name, "llama31_8b", lambda c: 0.9 + _floor(root, c) / 0.8, noise=0.002)
+    outputs, _ = analysis.analyze(root)
+    rows = [r for r in csv.DictReader(io.StringIO(outputs["tp_scaling.csv"])) if r["floor"] == "p0_floor_ms"]
+    for r in rows:
+        lo = [float(v) for v in r["fixed_a_ci95_lo_by_run"].split("|")]
+        hi = [float(v) for v in r["fixed_a_ci95_hi_by_run"].split("|")]
+        a = [float(v) for v in r["fixed_a_ms_by_run"].split("|")]
+        assert len(lo) == len(hi) == len(a) == 2
+        assert all(0 < x <= y <= z for x, y, z in zip(lo, a, hi))
+
 def test_relative_fits_never_imply_more_than_peak_bandwidth():
     floor = [4.0, 2.0, 1.0]
     f, _ = analysis.fit_proportional(floor, [3.0, 1.5, 0.75])  # faster than the floor
@@ -402,6 +461,23 @@ def test_warmup_and_failed_trials_are_never_averaged(tmp_path):
     row = next(r for r in rows if r["id"] == "h100-llama31-8b-tp1-default-b1")
     assert float(row["itl_ms"]) == pytest.approx(5.0, rel=1e-6)
     assert int(row["good_trials"]) == plan["trials"] - 1
+
+
+def test_tp1_is_compared_with_the_committed_single_gpu_summary(tmp_path, monkeypatch):
+    root, plan = _small_plan(tmp_path)
+    earlier = tmp_path / "gpu-energy-workloads"
+    earlier.mkdir()
+    (earlier / "summary.csv").write_text((PAPER / "data" / "gpu-energy-workloads" / "summary.csv").read_text())
+    _write_run(root, plan, "h100-a", "llama31_8b", lambda c: 7.0)
+    monkeypatch.chdir(root)  # a relative data path must find the earlier summary too
+    outputs, _ = analysis.analyze(Path("."))
+    rows = {r["id"]: r for r in csv.DictReader(io.StringIO(outputs["consistency.csv"]))
+            if r["check"] == "tp1_vs_gpu_energy_workloads"}
+    assert set(rows) == {"h100-llama31-8b-tp1-default-b1", "h100-llama31-8b-tp1-default-b16"}
+    # The earlier H100 Llama-3.1-8B decode step at batch 1 and a 128-token prompt was 0.00738944 s.
+    row = rows["h100-llama31-8b-tp1-default-b1"]
+    assert float(row["reference"]) == pytest.approx(7.38944)
+    assert float(row["difference"]) == pytest.approx(7.0 / 7.38944 - 1, rel=1e-6)
 
 
 def test_check_mode_detects_a_stale_summary(tmp_path):

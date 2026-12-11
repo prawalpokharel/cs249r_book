@@ -1,0 +1,2290 @@
+{
+  "boards": {
+    "idle_w": [
+      71.99402767017523,
+      73.95564348649637,
+      71.83434747880031,
+      77.54627392844064,
+      71.34720432070725,
+      71.54008534395221,
+      71.30511040887204,
+      70.74563686706213
+    ],
+    "process": {
+      "exit_code": 0,
+      "finished": false,
+      "seconds": 8.001704135996988,
+      "timed_out": false
+    },
+    "read_bandwidth": {
+      "gpus": [
+        {
+          "bytes": 4294967296,
+          "cuda_index": 0,
+          "read_gb_per_s": 2859.8857349759596,
+          "seconds": 0.001501796817779541,
+          "uuid": "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 1,
+          "read_gb_per_s": 2857.6906774658332,
+          "seconds": 0.001502950382232666,
+          "uuid": "GPU-2c388c1f-f6a0-0804-4238-463af1435df2"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 2,
+          "read_gb_per_s": 2857.471647110531,
+          "seconds": 0.001503065586090088,
+          "uuid": "GPU-2cce6cd3-7a56-1995-a37d-cedee1dffad6"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 3,
+          "read_gb_per_s": 2858.65531814,
+          "seconds": 0.0015024432182312011,
+          "uuid": "GPU-360c7384-2c27-6a2c-45b8-1c08437f613f"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 4,
+          "read_gb_per_s": 2861.2544510124785,
+          "seconds": 0.0015010784149169921,
+          "uuid": "GPU-7fd3d6a0-79ec-c65d-ad7c-fc31f6091f4e"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 5,
+          "read_gb_per_s": 2859.684707842059,
+          "seconds": 0.0015019023895263672,
+          "uuid": "GPU-1ccf4c3b-50a8-b80e-71ed-d24410818097"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 6,
+          "read_gb_per_s": 2858.165297982921,
+          "seconds": 0.0015027008056640624,
+          "uuid": "GPU-a35a961d-0f5b-0023-5612-99960ec72421"
+        },
+        {
+          "bytes": 4294967296,
+          "cuda_index": 7,
+          "read_gb_per_s": 2856.872567570025,
+          "seconds": 0.0015033807754516603,
+          "uuid": "GPU-cfb43779-db3c-a391-c9ff-db1ef1615c39"
+        }
+      ]
+    },
+    "state": [
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 450,
+        "temperature_c": 30
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 420,
+        "temperature_c": 31
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 525,
+        "temperature_c": 33
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 510,
+        "temperature_c": 52
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 525,
+        "temperature_c": 31
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 525,
+        "temperature_c": 32
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 510,
+        "temperature_c": 31
+      },
+      {
+        "clock_event_reasons": 1,
+        "mem_clock_mhz": 2619,
+        "sm_clock_mhz": 1980,
+        "temperature_c": 30
+      }
+    ]
+  },
+  "collectives": {
+    "2": {
+      "dtype": "float16",
+      "gpu_uuids": [
+        "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+        "GPU-2c388c1f-f6a0-0804-4238-463af1435df2"
+      ],
+      "hidden": 8192,
+      "nccl_transport": [
+        "[1] NCCL INFO Using network Socket",
+        "[0] NCCL INFO Using network Socket",
+        "[0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 08/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 09/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 10/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 11/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 12/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 13/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 14/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 15/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 16/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 17/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 18/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 19/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 20/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 21/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 22/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 23/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 00/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 01/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 02/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 03/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 04/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 05/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 06/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 07/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 08/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 09/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 10/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 11/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 12/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 13/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 14/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 15/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 16/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 17/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 18/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 19/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 20/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 21/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 22/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 23/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 24/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 25/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 26/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 27/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 28/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 29/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 30/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 31/1 : 1[1] -> 0[0] via P2P/CUMEM"
+      ],
+      "ops_per_graph": 100,
+      "run": {
+        "exit_code": 0,
+        "finished": false,
+        "seconds": 30.00316361102159,
+        "timed_out": false
+      },
+      "timed_replays": 20,
+      "tp": 2,
+      "variants": {
+        "custom": {
+          "failed_attempts": [],
+          "ranks": [
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 300.82921535874056,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0008923184394836426
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 128256,
+                  "graph_us_per_op": 4.032032012939453,
+                  "torch_nccl_eager_us_per_op": 16.096800565719604,
+                  "torch_nccl_gather_us_per_op": 25.600640773773193
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 4.861408233642578,
+                  "torch_nccl_eager_us_per_op": 19.436320066452026,
+                  "torch_nccl_gather_us_per_op": 26.87135934829712
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 8208384,
+                  "graph_us_per_op": 8.10108757019043,
+                  "torch_nccl_eager_us_per_op": 28.479039669036865,
+                  "torch_nccl_gather_us_per_op": 31.80799961090088
+                }
+              ],
+              "pynccl": false,
+              "rank": 0,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 303.11633089446326,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0008855855941772462
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 128256,
+                  "graph_us_per_op": 4.031792163848877,
+                  "torch_nccl_eager_us_per_op": 15.99519968032837,
+                  "torch_nccl_gather_us_per_op": 25.71903944015503
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 4.867824077606201,
+                  "torch_nccl_eager_us_per_op": 19.432799816131592,
+                  "torch_nccl_gather_us_per_op": 26.923680305480957
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 8208384,
+                  "graph_us_per_op": 8.104384422302246,
+                  "torch_nccl_eager_us_per_op": 28.283839225769043,
+                  "torch_nccl_gather_us_per_op": 31.83743953704834
+                }
+              ],
+              "pynccl": false,
+              "rank": 1,
+              "variant": "custom"
+            }
+          ]
+        },
+        "pynccl": {
+          "failed_attempts": [],
+          "ranks": [
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 26.894847869873047
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 29.187328338623047
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 34.00902557373047
+                }
+              ],
+              "pynccl": false,
+              "rank": 0,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 26.89249610900879
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 29.201839447021484
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 33.99812698364258
+                }
+              ],
+              "pynccl": false,
+              "rank": 1,
+              "variant": "pynccl"
+            }
+          ]
+        }
+      },
+      "vocab": 128256,
+      "warm_replays": 3
+    },
+    "8": {
+      "dtype": "float16",
+      "gpu_uuids": [
+        "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+        "GPU-2c388c1f-f6a0-0804-4238-463af1435df2",
+        "GPU-2cce6cd3-7a56-1995-a37d-cedee1dffad6",
+        "GPU-360c7384-2c27-6a2c-45b8-1c08437f613f",
+        "GPU-7fd3d6a0-79ec-c65d-ad7c-fc31f6091f4e",
+        "GPU-1ccf4c3b-50a8-b80e-71ed-d24410818097",
+        "GPU-a35a961d-0f5b-0023-5612-99960ec72421",
+        "GPU-cfb43779-db3c-a391-c9ff-db1ef1615c39"
+      ],
+      "hidden": 8192,
+      "nccl_transport": [
+        "[6] NCCL INFO Using network Socket",
+        "[5] NCCL INFO Using network Socket",
+        "[3] NCCL INFO Using network Socket",
+        "[7] NCCL INFO Using network Socket",
+        "[2] NCCL INFO Using network Socket",
+        "[1] NCCL INFO Using network Socket",
+        "[4] NCCL INFO Using network Socket",
+        "[0] NCCL INFO Using network Socket",
+        "[0] NCCL INFO NVLS multicast support is available on dev 0",
+        "[1] NCCL INFO NVLS multicast support is available on dev 1",
+        "[3] NCCL INFO NVLS multicast support is available on dev 3",
+        "[7] NCCL INFO NVLS multicast support is available on dev 7",
+        "[2] NCCL INFO NVLS multicast support is available on dev 2",
+        "[6] NCCL INFO NVLS multicast support is available on dev 6",
+        "[5] NCCL INFO NVLS multicast support is available on dev 5",
+        "[4] NCCL INFO NVLS multicast support is available on dev 4",
+        "[0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 00/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 01/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 02/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 03/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 04/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 05/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 06/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 07/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 08/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 09/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 10/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 11/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 12/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 13/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 14/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 15/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 16/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 17/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 18/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 19/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 20/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 21/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 22/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 23/0 : 1[1] -> 2[2] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 00/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 00/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 00/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 01/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 01/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 01/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 02/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 02/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 02/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 00/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 03/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 03/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 01/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 03/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 04/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 04/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 02/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 03/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 05/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 05/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 04/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 05/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 04/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 06/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 06/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 07/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 07/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 06/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 05/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 06/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 00/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 08/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 08/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 07/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 01/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 02/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 09/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 09/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 10/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 07/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 03/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 02/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 08/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 10/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 11/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 11/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 08/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 03/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 09/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 04/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 04/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 12/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 12/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 09/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 05/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 05/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 06/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 13/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 06/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 10/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 10/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 11/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 14/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 07/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 11/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 13/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 12/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 07/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 08/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 13/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 12/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 14/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 15/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 16/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 08/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 15/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 14/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 13/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 14/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 09/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 17/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 16/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 15/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 09/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 10/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 18/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 17/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 18/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 16/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 11/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 10/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 19/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 20/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 12/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 11/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 17/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 15/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 16/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 19/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 13/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 12/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 18/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 21/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 17/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 14/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 20/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 13/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 14/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 15/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 18/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 21/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 19/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 20/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 22/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 15/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 19/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 22/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 23/0 : 5[5] -> 6[6] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 20/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 16/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 16/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 23/0 : 6[6] -> 7[7] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 17/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 17/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 21/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 21/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 18/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 19/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 18/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 22/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 22/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 20/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 19/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 23/0 : 4[4] -> 5[5] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 23/0 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 21/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 20/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 22/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 21/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 23/0 : 3[3] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 22/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 23/0 : 2[2] -> 3[3] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 00/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 01/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 02/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 03/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 04/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 05/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 06/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 07/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 08/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 09/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 10/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 11/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 12/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 13/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 14/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 15/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 16/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 17/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 18/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 19/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 20/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 21/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 00/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 22/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 01/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 23/0 : 7[7] -> 6[6] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 02/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 03/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 04/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 05/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 06/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 07/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 08/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 02/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 03/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 04/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 09/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 00/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 10/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 01/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 05/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 00/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 00/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 11/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 02/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 01/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 01/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 12/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 03/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 04/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 06/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 02/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 02/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 13/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 03/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 03/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 14/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 05/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 06/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 07/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 04/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 15/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 16/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 04/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 05/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 07/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 08/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 08/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 08/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 06/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 17/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 05/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 09/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 09/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 10/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 07/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 18/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 06/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 09/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 10/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 11/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 07/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 08/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 19/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 20/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 10/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 11/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 12/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 08/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 09/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 10/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 21/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 13/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 11/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 09/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 10/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 12/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 22/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 14/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 12/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 11/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 13/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 15/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 23/0 : 6[6] -> 5[5] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 11/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 13/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 16/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 14/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 12/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 13/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 17/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 14/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 15/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 18/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 14/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 16/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 12/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 15/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 16/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 15/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 17/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 13/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 14/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 18/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 19/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 16/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 17/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 19/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 20/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 17/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 20/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 15/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 18/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 21/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 21/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 18/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 16/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 19/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 20/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 17/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 19/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 22/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 18/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 20/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 22/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 23/0 : 3[3] -> 2[2] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 19/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 21/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 23/0 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 21/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 22/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 20/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 22/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 21/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 23/0 : 4[4] -> 3[3] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 23/0 : 5[5] -> 4[4] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 22/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 23/0 : 2[2] -> 1[1] via P2P/CUMEM",
+        "[0] NCCL INFO NVLS comm 0x6292e2c96d70 headRank 0 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[1] NCCL INFO NVLS comm 0x6007b798ce80 headRank 1 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[2] NCCL INFO NVLS comm 0x561758eb4c60 headRank 2 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[6] NCCL INFO NVLS comm 0x57520e46f060 headRank 6 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[7] NCCL INFO NVLS comm 0x64b848b8a6f0 headRank 7 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[4] NCCL INFO NVLS comm 0x651654315da0 headRank 4 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[5] NCCL INFO NVLS comm 0x5a0c8e77b2b0 headRank 5 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[3] NCCL INFO NVLS comm 0x63d50ac8b9d0 headRank 3 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[7] NCCL INFO NVLS comm 0x64b84fb247f0 headRank 7 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[5] NCCL INFO NVLS comm 0x5a0c9573e560 headRank 5 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[6] NCCL INFO NVLS comm 0x575215432730 headRank 6 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[0] NCCL INFO NVLS comm 0x6292ea14e500 headRank 0 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[1] NCCL INFO NVLS comm 0x6007be951f00 headRank 1 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[3] NCCL INFO NVLS comm 0x63d511c4ec20 headRank 3 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[4] NCCL INFO NVLS comm 0x65165b2d9430 headRank 4 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[2] NCCL INFO NVLS comm 0x56175fe78090 headRank 2 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[3] NCCL INFO Channel 00/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 00/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 00/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 00/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 00/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 00/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 01/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 01/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 01/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 01/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 01/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 01/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 02/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 02/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 02/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 02/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 02/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 03/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 03/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 02/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 03/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 04/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 03/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 04/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 03/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 05/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 00/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 04/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 04/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 04/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 05/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 05/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 06/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 05/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 05/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 01/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 03/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 06/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 07/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 02/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 06/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 06/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 07/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 06/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 03/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 08/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 08/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 07/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 07/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 08/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 04/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 04/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 09/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 09/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 07/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 08/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 08/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 09/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 10/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 10/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 11/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 05/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 10/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 09/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 11/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 09/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 05/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 06/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 12/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 07/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 08/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 10/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 12/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 06/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 13/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 10/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 11/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 12/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 13/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 13/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 14/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 11/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 07/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 11/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 12/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 09/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 08/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 12/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 14/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 14/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 13/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 15/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 15/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 13/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 14/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 15/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 10/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 16/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 17/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 09/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 16/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 14/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 16/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 18/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 11/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 10/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 17/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 18/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 15/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 17/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 11/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 19/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 12/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 15/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 12/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 19/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 20/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 13/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 16/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 16/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 13/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 14/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 15/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 17/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 18/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 14/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 17/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 20/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 21/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 18/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 15/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 16/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 22/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 18/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 21/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 22/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 16/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 19/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 17/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 19/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 23/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 20/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 17/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 20/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 24/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 18/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 19/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 20/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 19/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 21/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 18/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 25/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 23/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 26/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 21/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 19/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 24/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 21/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 20/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 27/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 28/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 22/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 20/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 25/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 21/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 22/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 22/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 23/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 22/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 26/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 21/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 23/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 29/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 23/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 24/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 25/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 24/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 23/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 24/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 30/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 27/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 24/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 26/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 22/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 28/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 25/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[6] NCCL INFO Channel 31/1 : 6[6] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 27/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 23/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 25/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 29/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 26/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 27/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 25/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 24/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 26/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 30/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO Channel 31/1 : 1[1] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 27/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 28/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 25/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 26/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 28/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 28/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 26/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 27/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 29/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 30/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 29/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 27/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 28/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 29/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 29/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 30/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 28/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[5] NCCL INFO Channel 31/1 : 5[5] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 30/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[7] NCCL INFO Channel 31/1 : 7[7] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 30/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 29/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[2] NCCL INFO Channel 31/1 : 2[2] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 30/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[3] NCCL INFO Channel 31/1 : 3[3] -> 0[0] via P2P/CUMEM",
+        "[4] NCCL INFO Channel 31/1 : 4[4] -> 0[0] via P2P/CUMEM",
+        "[1] NCCL INFO NVLS comm 0x57ff1421fdc0 headRank 1 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[7] NCCL INFO NVLS comm 0x5a5c4863efb0 headRank 7 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[0] NCCL INFO NVLS comm 0x629295782410 headRank 0 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[2] NCCL INFO NVLS comm 0x597360907720 headRank 2 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[3] NCCL INFO NVLS comm 0x602066248dd0 headRank 3 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[5] NCCL INFO NVLS comm 0x5dea00bb6160 headRank 5 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[4] NCCL INFO NVLS comm 0x5ca53a7e10d0 headRank 4 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[6] NCCL INFO NVLS comm 0x62e7a5265ce0 headRank 6 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[0] NCCL INFO NVLS comm 0x62929cc12340 headRank 0 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[1] NCCL INFO NVLS comm 0x57ff1b1bd580 headRank 1 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[7] NCCL INFO NVLS comm 0x5a5c4f5b4140 headRank 7 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[2] NCCL INFO NVLS comm 0x5973678a5330 headRank 2 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[3] NCCL INFO NVLS comm 0x60206d1e63f0 headRank 3 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[5] NCCL INFO NVLS comm 0x5dea07b532b0 headRank 5 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[4] NCCL INFO NVLS comm 0x5ca54177e7c0 headRank 4 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552",
+        "[6] NCCL INFO NVLS comm 0x62e7ac2031f0 headRank 6 nHeads 8 buffSize 1048576 memSize 2097152 nvlsPerRankSize 150994944 nvlsTotalSize 1207959552"
+      ],
+      "ops_per_graph": 100,
+      "run": {
+        "exit_code": 0,
+        "finished": false,
+        "seconds": 68.00532608298818,
+        "timed_out": false
+      },
+      "timed_replays": 20,
+      "tp": 8,
+      "variants": {
+        "custom": {
+          "failed_attempts": [],
+          "ranks": [
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.6538978394522,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011301759719848634
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.8995680809021,
+                  "torch_nccl_eager_us_per_op": 18.619840145111084,
+                  "torch_nccl_gather_us_per_op": 29.73439931869507
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.456192016601562,
+                  "torch_nccl_eager_us_per_op": 21.598401069641113,
+                  "torch_nccl_gather_us_per_op": 31.823201179504395
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.94875144958496,
+                  "torch_nccl_eager_us_per_op": 26.12287998199463,
+                  "torch_nccl_gather_us_per_op": 43.78143787384033
+                }
+              ],
+              "pynccl": false,
+              "rank": 0,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.46567055996974,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011306879997253418
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.90550422668457,
+                  "torch_nccl_eager_us_per_op": 18.77792000770569,
+                  "torch_nccl_gather_us_per_op": 28.450560569763184
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.465264320373535,
+                  "torch_nccl_eager_us_per_op": 21.583199501037598,
+                  "torch_nccl_gather_us_per_op": 30.733280181884766
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.9420166015625,
+                  "torch_nccl_eager_us_per_op": 26.250081062316895,
+                  "torch_nccl_gather_us_per_op": 43.61423969268799
+                }
+              ],
+              "pynccl": false,
+              "rank": 1,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.8564087796901,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011296256065368652
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.917439937591553,
+                  "torch_nccl_eager_us_per_op": 18.599040508270264,
+                  "torch_nccl_gather_us_per_op": 28.592801094055176
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.446175575256348,
+                  "torch_nccl_eager_us_per_op": 21.34335994720459,
+                  "torch_nccl_gather_us_per_op": 30.511679649353027
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.945775985717773,
+                  "torch_nccl_eager_us_per_op": 25.94111919403076,
+                  "torch_nccl_gather_us_per_op": 43.186402320861816
+                }
+              ],
+              "pynccl": false,
+              "rank": 2,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.6921320669075,
+                "bytes": 268435456,
+                "seconds_per_op": 0.001130072021484375
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.911280155181885,
+                  "torch_nccl_eager_us_per_op": 18.626079559326172,
+                  "torch_nccl_gather_us_per_op": 28.688321113586426
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.468879699707031,
+                  "torch_nccl_eager_us_per_op": 21.645920276641846,
+                  "torch_nccl_gather_us_per_op": 30.708160400390625
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.969039916992188,
+                  "torch_nccl_eager_us_per_op": 26.16624116897583,
+                  "torch_nccl_gather_us_per_op": 43.52640151977539
+                }
+              ],
+              "pynccl": false,
+              "rank": 3,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.81519580033256,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011297375679016112
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.900047779083252,
+                  "torch_nccl_eager_us_per_op": 18.544960021972656,
+                  "torch_nccl_gather_us_per_op": 28.49247932434082
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.455583572387695,
+                  "torch_nccl_eager_us_per_op": 21.56208038330078,
+                  "torch_nccl_gather_us_per_op": 30.58527946472168
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.937583923339844,
+                  "torch_nccl_eager_us_per_op": 26.084160804748535,
+                  "torch_nccl_gather_us_per_op": 43.52911949157715
+                }
+              ],
+              "pynccl": false,
+              "rank": 4,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.64446313507955,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011302016258239746
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.914959907531738,
+                  "torch_nccl_eager_us_per_op": 18.779360055923462,
+                  "torch_nccl_gather_us_per_op": 28.653600215911865
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.465616226196289,
+                  "torch_nccl_eager_us_per_op": 21.647839546203613,
+                  "torch_nccl_gather_us_per_op": 30.73199987411499
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.946544647216797,
+                  "torch_nccl_eager_us_per_op": 26.22767925262451,
+                  "torch_nccl_gather_us_per_op": 42.68208026885986
+                }
+              ],
+              "pynccl": false,
+              "rank": 5,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.4974212986975,
+                "bytes": 268435456,
+                "seconds_per_op": 0.0011306015968322754
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.91431999206543,
+                  "torch_nccl_eager_us_per_op": 18.710559606552124,
+                  "torch_nccl_gather_us_per_op": 28.682239055633545
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.45742416381836,
+                  "torch_nccl_eager_us_per_op": 21.284799575805664,
+                  "torch_nccl_gather_us_per_op": 30.54176092147827
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.941024780273438,
+                  "torch_nccl_eager_us_per_op": 25.914878845214844,
+                  "torch_nccl_gather_us_per_op": 43.63247871398926
+                }
+              ],
+              "pynccl": false,
+              "rank": 6,
+              "variant": "custom"
+            },
+            {
+              "bus_bandwidth": {
+                "bus_gb_per_s": 415.78985422544446,
+                "bytes": 268435456,
+                "seconds_per_op": 0.001129806423187256
+              },
+              "custom_allreduce": true,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": true,
+                  "elements": 8192,
+                  "gather_bytes_per_rank": 32064,
+                  "graph_us_per_op": 4.911520004272461,
+                  "torch_nccl_eager_us_per_op": 18.649439811706543,
+                  "torch_nccl_gather_us_per_op": 28.56368064880371
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": true,
+                  "elements": 131072,
+                  "gather_bytes_per_rank": 513024,
+                  "graph_us_per_op": 14.46560001373291,
+                  "torch_nccl_eager_us_per_op": 21.56816005706787,
+                  "torch_nccl_gather_us_per_op": 30.734879970550537
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": true,
+                  "elements": 524288,
+                  "gather_bytes_per_rank": 2052096,
+                  "graph_us_per_op": 16.960927963256836,
+                  "torch_nccl_eager_us_per_op": 26.156799793243408,
+                  "torch_nccl_gather_us_per_op": 42.681918144226074
+                }
+              ],
+              "pynccl": false,
+              "rank": 7,
+              "variant": "custom"
+            }
+          ]
+        },
+        "pynccl": {
+          "failed_attempts": [],
+          "ranks": [
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.240447998046875
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13163375854492
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.206993103027344
+                }
+              ],
+              "pynccl": false,
+              "rank": 0,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.19953536987305
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.134910583496094
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.20792007446289
+                }
+              ],
+              "pynccl": false,
+              "rank": 1,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.26166534423828
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13267135620117
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.20110321044922
+                }
+              ],
+              "pynccl": false,
+              "rank": 2,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.18729782104492
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13391876220703
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.2204475402832
+                }
+              ],
+              "pynccl": false,
+              "rank": 3,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.25236892700195
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13467025756836
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.204158782958984
+                }
+              ],
+              "pynccl": false,
+              "rank": 4,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.197696685791016
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13689422607422
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.21169662475586
+                }
+              ],
+              "pynccl": false,
+              "rank": 5,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.23097610473633
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.13468933105469
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.21044921875
+                }
+              ],
+              "pynccl": false,
+              "rank": 6,
+              "variant": "pynccl"
+            },
+            {
+              "custom_allreduce": false,
+              "messages": [
+                {
+                  "batch": 1,
+                  "bytes": 16384,
+                  "custom_kernel_used": false,
+                  "elements": 8192,
+                  "graph_us_per_op": 36.19233703613281
+                },
+                {
+                  "batch": 16,
+                  "bytes": 262144,
+                  "custom_kernel_used": false,
+                  "elements": 131072,
+                  "graph_us_per_op": 39.131839752197266
+                },
+                {
+                  "batch": 64,
+                  "bytes": 1048576,
+                  "custom_kernel_used": false,
+                  "elements": 524288,
+                  "graph_us_per_op": 44.22390365600586
+                }
+              ],
+              "pynccl": false,
+              "rank": 7,
+              "variant": "pynccl"
+            }
+          ]
+        }
+      },
+      "vocab": 128256,
+      "warm_replays": 3
+    }
+  },
+  "command": [
+    "measure_tp_decode.py",
+    "--plan",
+    "/root/tp-decode/pilot-plan.json",
+    "--device",
+    "H100",
+    "--workload",
+    "llama31_70b",
+    "--out",
+    "/root/tp-decode-work/results/pilot-h100-llama31-70b-20261209T220629Z-1",
+    "--profile-dir",
+    "/root/tp-decode-work/profiles/pilot-h100-llama31-70b-20261209T220629Z-1",
+    "--order",
+    "up",
+    "--placement",
+    "low"
+  ],
+  "configs": [
+    "h100-llama31-70b-tp8-default-b16",
+    "h100-llama31-70b-tp2-default-b16"
+  ],
+  "counter_probe": {
+    "energy_changes": [
+      [
+        2.837937003991101,
+        25069044336
+      ],
+      [
+        2.910132199001964,
+        25069051611
+      ],
+      [
+        3.0102273779921234,
+        25069058761
+      ],
+      [
+        3.10986506100744,
+        25069066100
+      ],
+      [
+        3.209716812998522,
+        25069073574
+      ],
+      [
+        3.3055380650039297,
+        25069081096
+      ],
+      [
+        3.40972406900255,
+        25069088660
+      ],
+      [
+        3.5053736249974463,
+        25069096188
+      ],
+      [
+        3.6054816370015033,
+        25069103763
+      ],
+      [
+        3.705391427007271,
+        25069111301
+      ],
+      [
+        3.805187238001963,
+        25069118826
+      ],
+      [
+        3.909800694003934,
+        25069126438
+      ],
+      [
+        4.010177194984863,
+        25069134013
+      ],
+      [
+        4.10972402599873,
+        25069141523
+      ],
+      [
+        4.209679154009791,
+        25069149068
+      ],
+      [
+        4.309702822007239,
+        25069156618
+      ],
+      [
+        4.4098370540014,
+        25069164181
+      ],
+      [
+        4.509795694990316,
+        25069171742
+      ],
+      [
+        4.609714638994774,
+        25069179278
+      ],
+      [
+        4.709677776001627,
+        25069186824
+      ],
+      [
+        4.805290777003393,
+        25069194343
+      ]
+    ],
+    "polls": 311,
+    "power_changes": [
+      [
+        2.837937003991101,
+        71442.0
+      ],
+      [
+        2.910132199001964,
+        71462.0
+      ],
+      [
+        3.0102273779921234,
+        71469.0
+      ],
+      [
+        3.10986506100744,
+        71642.0
+      ],
+      [
+        3.226608901983127,
+        72075.0
+      ],
+      [
+        3.3308579649892636,
+        72559.0
+      ],
+      [
+        3.43328454499715,
+        72980.0
+      ],
+      [
+        3.535415471007582,
+        73419.0
+      ],
+      [
+        3.6361892439890653,
+        73831.0
+      ],
+      [
+        3.740716194995912,
+        74246.0
+      ],
+      [
+        3.849689902999671,
+        74674.0
+      ],
+      [
+        3.9496308639936615,
+        75148.0
+      ],
+      [
+        4.054988438001601,
+        75531.0
+      ],
+      [
+        4.154943656991236,
+        75590.0
+      ],
+      [
+        4.25490900001023,
+        75652.0
+      ],
+      [
+        4.36000310300733,
+        75662.0
+      ],
+      [
+        4.4605078879976645,
+        75659.0
+      ],
+      [
+        4.56943869299721,
+        75654.0
+      ],
+      [
+        4.665316858998267,
+        75660.0
+      ],
+      [
+        4.77300680699409,
+        75655.0
+      ]
+    ],
+    "seconds": 2.0
+  },
+  "cpu_benchmark": {
+    "checksum": 70000000,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8462Y+",
+    "cpuinfo": {
+      "cpu MHz": "2800.000",
+      "cpu family": "6",
+      "model": "143",
+      "model name": "Intel(R) Xeon(R) Platinum 8462Y+",
+      "stepping": "8",
+      "vendor_id": "GenuineIntel"
+    },
+    "iterations": 20000000,
+    "seconds": 0.5109786649991293
+  },
+  "device_key": "H100",
+  "engines": [
+    {
+      "arm": "default",
+      "attention_backend": "FLASH_ATTN",
+      "configs": [
+        "h100-llama31-70b-tp2-default-b16"
+      ],
+      "custom_allreduce": true,
+      "dtype": "float16",
+      "engine": "vllm",
+      "engine_args": {
+        "distributed_executor_backend": "mp",
+        "enable_chunked_prefill": false,
+        "enable_prefix_caching": false,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.95,
+        "max_model_len": 1024,
+        "max_num_batched_tokens": 8192,
+        "max_num_seqs": 64,
+        "swap_space": 0
+      },
+      "engine_start_seconds": 69.89291382601368,
+      "finished_utc": "2026-12-09T22:58:12+00:00",
+      "gpu_indices": [
+        0,
+        1
+      ],
+      "gpu_memory_used_mb_after": [
+        478,
+        478,
+        478,
+        478,
+        478,
+        478,
+        478,
+        478
+      ],
+      "gpu_uuids": [
+        "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+        "GPU-2c388c1f-f6a0-0804-4238-463af1435df2"
+      ],
+      "hf_model": "NousResearch/Meta-Llama-3.1-70B",
+      "hf_revision": "beb678ba5bd7eb1aafeffa01e2a2b3b5e93d1dd3",
+      "kv_block_size": 16,
+      "kv_cache_gpu_blocks": 2481,
+      "kv_capacity_tokens": 39696,
+      "placement": "low",
+      "process": {
+        "exit_code": 0,
+        "finished": true,
+        "output_tail": "\nLoading safetensors checkpoint shards:  80% Completed | 24/30 [00:44<00:11,  1.89s/it]\n\nLoading safetensors checkpoint shards:  83% Completed | 25/30 [00:46<00:09,  1.87s/it]\n\nLoading safetensors checkpoint shards:  87% Completed | 26/30 [00:48<00:07,  1.85s/it]\n\nLoading safetensors checkpoint shards:  90% Completed | 27/30 [00:50<00:05,  1.84s/it]\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:44 model_runner.py:1077] Loading model weights took 65.7407 GB\n\nLoading safetensors checkpoint shards:  93% Completed | 28/30 [00:52<00:03,  1.87s/it]\n\nLoading safetensors checkpoint shards:  97% Completed | 29/30 [00:54<00:01,  1.89s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 30/30 [00:54<00:00,  1.57s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 30/30 [00:54<00:00,  1.83s/it]\n\nINFO 12-09 22:56:47 model_runner.py:1077] Loading model weights took 65.7407 GB\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:49 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=67.13GiB peak_torch_memory=66.81GiB memory_usage_post_profile=67.88GiB non_torch_memory=2.10GiB kv_cache_size=6.31GiB gpu_memory_utilization=0.95\nINFO 12-09 22:56:49 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=67.13GiB peak_torch_memory=66.81GiB memory_usage_post_profile=68.13GiB non_torch_memory=2.35GiB kv_cache_size=6.06GiB gpu_memory_utilization=0.95\nINFO 12-09 22:56:49 distributed_gpu_executor.py:57] # GPU blocks: 2481, # CPU blocks: 0\nINFO 12-09 22:56:49 distributed_gpu_executor.py:61] Maximum concurrency for 1024 tokens per request: 38.77x\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:49 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:49 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-09 22:56:49 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-09 22:56:49 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:54 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\nINFO 12-09 22:56:54 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:56:54 model_runner.py:1518] Graph capturing finished in 4 secs, took 0.12 GiB\nINFO 12-09 22:56:54 model_runner.py:1518] Graph capturing finished in 4 secs, took 0.12 GiB\nh100-llama31-70b-tp2-default-b16 trial 0: ok\nh100-llama31-70b-tp2-default-b16 trial 1: ok\nh100-llama31-70b-tp2-default-b16 trial 2: ok\nengine finished\nINFO 12-09 22:58:12 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=10976)\u001b[0;0m INFO 12-09 22:58:12 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1209 22:58:13.874598282 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+        "seconds": 154.0099263730226,
+        "timed_out": false
+      },
+      "profile": {},
+      "pynccl": false,
+      "rank0_cuda_uuid": "e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+      "rank0_uuid_matches_gpu0": true,
+      "started_utc": "2026-12-09T22:55:41+00:00",
+      "tensor_parallel_size": 2,
+      "torch_version": "2.5.1+cu124",
+      "tp": 2,
+      "vllm_version": "0.6.4.post1"
+    },
+    {
+      "arm": "default",
+      "attention_backend": "FLASH_ATTN",
+      "configs": [
+        "h100-llama31-70b-tp8-default-b16"
+      ],
+      "custom_allreduce": true,
+      "dtype": "float16",
+      "engine": "vllm",
+      "engine_args": {
+        "distributed_executor_backend": "mp",
+        "enable_chunked_prefill": false,
+        "enable_prefix_caching": false,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.85,
+        "max_model_len": 1024,
+        "max_num_batched_tokens": 8192,
+        "max_num_seqs": 64,
+        "swap_space": 0
+      },
+      "engine_start_seconds": 37.98783339001238,
+      "finished_utc": "2026-12-09T22:59:49+00:00",
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gpu_memory_used_mb_after": [
+        478,
+        478,
+        478,
+        478,
+        478,
+        478,
+        478,
+        478
+      ],
+      "gpu_uuids": [
+        "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+        "GPU-2c388c1f-f6a0-0804-4238-463af1435df2",
+        "GPU-2cce6cd3-7a56-1995-a37d-cedee1dffad6",
+        "GPU-360c7384-2c27-6a2c-45b8-1c08437f613f",
+        "GPU-7fd3d6a0-79ec-c65d-ad7c-fc31f6091f4e",
+        "GPU-1ccf4c3b-50a8-b80e-71ed-d24410818097",
+        "GPU-a35a961d-0f5b-0023-5612-99960ec72421",
+        "GPU-cfb43779-db3c-a391-c9ff-db1ef1615c39"
+      ],
+      "hf_model": "NousResearch/Meta-Llama-3.1-70B",
+      "hf_revision": "beb678ba5bd7eb1aafeffa01e2a2b3b5e93d1dd3",
+      "kv_block_size": 16,
+      "kv_cache_gpu_blocks": 69682,
+      "kv_capacity_tokens": 1114912,
+      "placement": "low",
+      "process": {
+        "exit_code": 0,
+        "finished": true,
+        "output_tail": "\u001b[1;36m(VllmWorkerProcess pid=11293)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=11292)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=11292)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=11294)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=11294)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=11296)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=11296)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=11298)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=11298)\u001b[0;0m INFO 12-09 22:58:50 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=11298)\u001b[0;0m INFO 12-09 22:58:54 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11294)\u001b[0;0m INFO 12-09 22:58:54 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11296)\u001b[0;0m INFO 12-09 22:58:54 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11295)\u001b[0;0m INFO 12-09 22:58:55 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11292)\u001b[0;0m INFO 12-09 22:58:55 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11297)\u001b[0;0m INFO 12-09 22:58:55 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\nINFO 12-09 22:58:55 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11293)\u001b[0;0m INFO 12-09 22:58:55 custom_all_reduce.py:224] Registering 1771 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=11298)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11294)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11295)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11297)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11296)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11292)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=11293)\u001b[0;0m INFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.07 GiB\nINFO 12-09 22:58:55 model_runner.py:1518] Graph capturing finished in 5 secs, took 0.08 GiB\nh100-llama31-70b-tp8-default-b16 trial 0: ok\nh100-llama31-70b-tp8-default-b16 trial 1: ok\nh100-llama31-70b-tp8-default-b16 trial 2: ok\nengine finished\nINFO 12-09 22:59:49 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=11294)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11293)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11297)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11296)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11298)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11295)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=11292)\u001b[0;0m INFO 12-09 22:59:49 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1209 22:59:51.659619520 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+        "seconds": 98.00657656800468,
+        "timed_out": false
+      },
+      "profile": {},
+      "pynccl": false,
+      "rank0_cuda_uuid": "e615f9c7-391f-b9bb-d98f-0f49a07fa101",
+      "rank0_uuid_matches_gpu0": true,
+      "started_utc": "2026-12-09T22:58:15+00:00",
+      "tensor_parallel_size": 8,
+      "torch_version": "2.5.1+cu124",
+      "tp": 8,
+      "vllm_version": "0.6.4.post1"
+    }
+  ],
+  "environment": {
+    "cgroup_cpu_max": "9216000 100000",
+    "cpu_count": 96,
+    "cpus_usable": 96,
+    "dev_shm_bytes": 810675077120,
+    "modal_cloud_provider": null,
+    "modal_region": null,
+    "modal_task_id": null,
+    "nvidia_smi_topo": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-95\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-95\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\t0-95\t0\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\t0-95\t0\t\tN/A\nGPU4\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\t0-95\t0\t\tN/A\nGPU5\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\t0-95\t0\t\tN/A\nGPU6\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\t0-95\t0\t\tN/A\nGPU7\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \t0-95\t0\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.3",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.19",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "compressed-tensors": "0.8.0",
+      "datasets": "5.0.1",
+      "dill": "0.4.1",
+      "diskcache": "5.6.3",
+      "einops": "0.8.2",
+      "fastapi": "0.165.0",
+      "filelock": "4.2.12",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.6.0",
+      "gguf": "0.10.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.16.2",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "httpx2": "2.16.2",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "importlib_metadata": "10.2.0",
+      "interegular": "0.3.3",
+      "jiter": "0.19.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "lark": "1.3.1",
+      "lazy-importer": "0.1.0",
+      "llvmlite": "0.50.0",
+      "lm-format-enforcer": "0.10.12",
+      "mistral_common": "1.13.1",
+      "mpmath": "1.3.0",
+      "msgpack": "1.2.4",
+      "msgspec": "0.22.0",
+      "multidict": "7.1.0",
+      "multiprocess": "0.70.19",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.6.1",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "nvidia-cublas-cu12": "12.4.5.8",
+      "nvidia-cuda-cupti-cu12": "12.4.127",
+      "nvidia-cuda-nvrtc-cu12": "12.4.127",
+      "nvidia-cuda-runtime-cu12": "12.4.127",
+      "nvidia-cudnn-cu12": "9.1.0.70",
+      "nvidia-cufft-cu12": "11.2.1.3",
+      "nvidia-curand-cu12": "10.3.5.147",
+      "nvidia-cusolver-cu12": "11.6.1.9",
+      "nvidia-cusparse-cu12": "12.3.1.170",
+      "nvidia-ml-py": "12.560.30",
+      "nvidia-nccl-cu12": "2.21.5",
+      "nvidia-nvjitlink-cu12": "12.4.127",
+      "nvidia-nvtx-cu12": "12.4.127",
+      "openai": "3.55.1",
+      "opencv-python-headless": "4.11.0.86",
+      "opentelemetry-api": "1.45.2",
+      "outlines": "0.0.46",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "partial-json-parser": "0.2.1.1.post7",
+      "pillow": "13.0.0",
+      "pip": "26.2.2",
+      "prometheus-fastapi-instrumentator": "8.1.0",
+      "prometheus_client": "0.26.0",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.2",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyairports": "0.0.1",
+      "pyarrow": "26.0.1",
+      "pycountry": "26.2.16",
+      "pydantic": "2.14.4",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic_core": "2.50.5",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyzmq": "27.3.0",
+      "ray": "2.60.0",
+      "referencing": "0.37.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "79.0.1",
+      "sniffio": "1.3.1",
+      "starlette": "1.10.0",
+      "sympy": "1.13.1",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.20.3",
+      "torch": "2.5.1",
+      "torchvision": "0.20.1",
+      "tqdm": "4.70.1",
+      "transformers": "4.46.3",
+      "triton": "3.1.0",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "uvloop": "0.23.0",
+      "vllm": "0.6.4.post1",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "wheel": "0.48.0",
+      "xformers": "0.0.28.post3",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    },
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "torch_cuda_version": "12.4",
+    "torch_version": "2.5.1+cu124"
+  },
+  "finished_utc": "2026-12-09T22:59:53+00:00",
+  "gpu_count": 8,
+  "gpus": [
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:01:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-e615f9c7-391f-b9bb-d98f-0f49a07fa101"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:02:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-2c388c1f-f6a0-0804-4238-463af1435df2"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:03:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-2cce6cd3-7a56-1995-a37d-cedee1dffad6"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:04:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-360c7384-2c27-6a2c-45b8-1c08437f613f"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:09:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-7fd3d6a0-79ec-c65d-ad7c-fc31f6091f4e"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:0A:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-1ccf4c3b-50a8-b80e-71ed-d24410818097"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:0B:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-a35a961d-0f5b-0023-5612-99960ec72421"
+    },
+    {
+      "cuda_driver_version": "13.2",
+      "driver_version": "595.112.13",
+      "enforced_power_limit_mw": 700000,
+      "max_mem_clock_mhz": 2619,
+      "max_sm_clock_mhz": 1980,
+      "memory_total_bytes": 85520809984,
+      "name": "NVIDIA H100 80GB HBM3",
+      "pci_bus_id": "00000000:0C:00.0",
+      "persistence_mode": 1,
+      "power_limit_mw": 700000,
+      "uuid": "GPU-cfb43779-db3c-a391-c9ff-db1ef1615c39"
+    }
+  ],
+  "harness_sha256": {
+    "gpu_energy_protocol.py": "c31882b41781da79cc9b2ace24e181bb9ba55096d92a4ccd2f2168b4727699ca",
+    "measure_tp_decode.py": "f88a44a6d178df04bf3ad3ee589e8771cc19643bdebcc6b5b30830066057b98d",
+    "tp_collectives.py": "f5fdbf539582eabe149443c4c0c6e449d910d7a88f9ddddb77b275de3d4a483e",
+    "tp_profile.py": "522851f1d22eb1b54e6dc38bbc6be77e6f61cc1740582cb3e13b24c8144680fd"
+  },
+  "order": "up",
+  "placement": "low",
+  "plan_sha256": "b8fbda6e45014130298e81435f31f05aad3f439eb6db8d91aa115786010dfa81",
+  "schema": "mlsysim-tp-decode-manifest/1",
+  "started_utc": "2026-12-09T22:53:47+00:00",
+  "trials": [
+    {
+      "config_id": "h100-llama31-70b-tp2-default-b16",
+      "line": 0,
+      "status": "ok",
+      "trial": 0,
+      "warmup": true
+    },
+    {
+      "config_id": "h100-llama31-70b-tp2-default-b16",
+      "line": 1,
+      "status": "ok",
+      "trial": 1,
+      "warmup": false
+    },
+    {
+      "config_id": "h100-llama31-70b-tp2-default-b16",
+      "line": 2,
+      "status": "ok",
+      "trial": 2,
+      "warmup": false
+    },
+    {
+      "config_id": "h100-llama31-70b-tp8-default-b16",
+      "line": 3,
+      "status": "ok",
+      "trial": 0,
+      "warmup": true
+    },
+    {
+      "config_id": "h100-llama31-70b-tp8-default-b16",
+      "line": 4,
+      "status": "ok",
+      "trial": 1,
+      "warmup": false
+    },
+    {
+      "config_id": "h100-llama31-70b-tp8-default-b16",
+      "line": 5,
+      "status": "ok",
+      "trial": 2,
+      "warmup": false
+    }
+  ],
+  "trials_file": "trials.jsonl",
+  "trials_sha256": "c0cfbde0d5f7c8680db3d22bfdaab7360b1682a67e4d87f4275dcc7263a9f15d",
+  "workload": "llama31_70b"
+}

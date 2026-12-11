@@ -1,0 +1,122 @@
+{
+ "run": "h100-llama31-70b-20261209T230011Z-1",
+ "platform": "Vast.ai",
+ "instance_id": 65004903,
+ "machine_id": 160176,
+ "offer": {
+  "id": 64498836,
+  "machine_id": 160176,
+  "host_id": 332010,
+  "num_gpus": 8,
+  "gpu_name": "H100 SXM",
+  "dph_total": 27.399999999999995,
+  "storage_total_cost": 0.19999999999999996,
+  "inet_down_cost": 0.013333333333333334,
+  "inet_up_cost": 0.013333333333333334,
+  "inet_down": 1122.3,
+  "inet_up": 821.0,
+  "driver_version": "595.112.13",
+  "cuda_max_good": 13.2,
+  "cpu_name": "Xeon\u00ae Platinum 8462Y+",
+  "cpu_cores_effective": 96.0,
+  "cpu_ram": 1547688,
+  "disk_space": 569.0999999999999,
+  "geolocation": "Taiwan, TW",
+  "reliability2": 0.9400849,
+  "verification": "verified",
+  "static_ip": true,
+  "direct_port_count": 256
+ },
+ "request": {
+  "client_id": "me",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "disk": 300,
+  "label": "tp-decode-h100-llama31-70b-20261209T230011Z-1",
+  "runtype": "ssh_direc ssh_proxy",
+  "env": {}
+ },
+ "files_sha256": {
+  "measure_tp_decode.py": "f88a44a6d178df04bf3ad3ee589e8771cc19643bdebcc6b5b30830066057b98d",
+  "tp_collectives.py": "f5fdbf539582eabe149443c4c0c6e449d910d7a88f9ddddb77b275de3d4a483e",
+  "tp_profile.py": "522851f1d22eb1b54e6dc38bbc6be77e6f61cc1740582cb3e13b24c8144680fd",
+  "gpu_energy_protocol.py": "c31882b41781da79cc9b2ace24e181bb9ba55096d92a4ccd2f2168b4727699ca",
+  "plan.json": "8b03ea6d36f741b259f67714682e8668599573f7ce619515c9c0439f9efa0d5d",
+  "pilot-plan.json": "b8fbda6e45014130298e81435f31f05aad3f439eb6db8d91aa115786010dfa81",
+  "runpod-requirements.txt": "c89cd7b6c41a881fa1c4ce14e9a3c5ad664935e793989654010f643bef75e85f",
+  "runpod_tp_decode.py": "d35e647e47c2da4b5bcaa88bbee1e4d089655d7c8de755837075bcff7c299cae",
+  "vast_tp_decode.py": "392d8dd87df11c37063b034c13b7d88a51a3429a918ecf32e9b81e0d11e5ac4b"
+ },
+ "create_sent_utc": "2026-12-09T23:00:12Z",
+ "exit_code": 0,
+ "created_utc": "2026-12-09T23:00:13Z",
+ "ssh_ready_utc": "2026-12-09T23:00:47Z",
+ "ssh": "direct",
+ "instance": {
+  "id": 65004903,
+  "machine_id": 160176,
+  "host_id": 332010,
+  "num_gpus": 8,
+  "gpu_name": "H100 SXM",
+  "dph_total": 27.399999999999995,
+  "driver_version": "595.112.13",
+  "cuda_max_good": 13.2,
+  "cpu_name": "Xeon\u00ae Platinum 8462Y+",
+  "cpu_cores_effective": 96.0,
+  "cpu_ram": 1547688,
+  "disk_space": 300.0,
+  "geolocation": "Taiwan, TW",
+  "image_uuid": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "actual_status": "running",
+  "status_msg": "success, running runpod/pytorch_1.0.2-cu1281-torch280-ubuntu2404/ssh",
+  "start_date": 1796857212.6133604
+ },
+ "started_utc": "2026-12-09T23:00:59Z",
+ "finished_utc": "2026-12-10T00:04:14Z",
+ "fetched": {
+  "run_files": [
+   "manifest.json",
+   "trials.jsonl"
+  ],
+  "problems": [
+   "the raw profiler traces were not copied"
+  ],
+  "traces": "not fetched: timed out"
+ },
+ "pod_side": {
+  "run": "h100-llama31-70b-20261209T230011Z-1",
+  "started_utc": "2026-12-09T23:00:58Z",
+  "host": {
+   "cpu_count": 96,
+   "dev_shm_bytes": 810675077120,
+   "disk_free_bytes": 322118221824,
+   "memory_bytes": 1622868287488,
+   "cgroup_cpu_max": "9216000 100000",
+   "cgroup_memory_max": "1557952200704",
+   "gpus": [
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13",
+    "NVIDIA H100 80GB HBM3, 595.112.13"
+   ]
+  },
+  "seconds": {
+   "environment": 56.8,
+   "weights": 992.5,
+   "measurement": 2739.5
+  },
+  "environment": {
+   "uv": "uv 0.13.6 (x86_64-unknown-linux-gnu)",
+   "python": "Python 3.11.18 (main, Oct 26 2026, 14:05:07) [Clang 23.1.3 ]",
+   "packages": 122,
+   "requirements_sha256": "c89cd7b6c41a881fa1c4ce14e9a3c5ad664935e793989654010f643bef75e85f"
+  },
+  "finished_utc": "2026-12-10T00:04:07Z",
+  "exit_code": 0
+ },
+ "deleted": true,
+ "cleaned_utc": "2026-12-10T00:14:21Z"
+}
