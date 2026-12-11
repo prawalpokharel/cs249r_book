@@ -1,0 +1,858 @@
+{
+  "schema": "mlsysim-tp-followup-plan/1",
+  "declared": null,
+  "design": "L1 rehearsal of the follow-up TP decode test (design section 8). It prints only gate pass or fail, and its measurements never enter the results.",
+  "seed": 2208,
+  "trials": 5,
+  "warmup_trials": 1,
+  "repeats": 1,
+  "idle_seconds": 5.0,
+  "phase_min_seconds": 5.0,
+  "sample_interval_s": 0.1,
+  "counter_probe_seconds": 2.0,
+  "engine_watchdog_minutes": 60,
+  "boards": {
+    "read_bytes": 4294967296,
+    "read_repeats": 20,
+    "idle_seconds": 5.0,
+    "note": "Before any engine: every board's idle power and its HBM read bandwidth (sum over a 4 GiB fp16 tensor), so board differences are visible and a measured-bandwidth floor exists."
+  },
+  "cpu_benchmark": {
+    "loop_iterations": 20000000,
+    "note": "A fixed single-thread Python loop, timed in each container, because vLLM schedules every decode step on the host."
+  },
+  "collectives": {
+    "batches": [
+      1,
+      16,
+      64
+    ],
+    "dtype": "float16",
+    "ops_per_graph": 100,
+    "warm_replays": 3,
+    "timed_replays": 20,
+    "bus_bandwidth_bytes": 268435456,
+    "note": "Also times the logits gather to rank 0 (batch x vocab / k fp16 values per rank, eager NCCL) and a 256 MiB eager AllReduce for bus bandwidth, and records the NCCL transport lines (NCCL_DEBUG=INFO)."
+  },
+  "bandwidth": {
+    "repeats": 20,
+    "copy_bytes": 8589934592,
+    "gemm_batches": [
+      1,
+      64
+    ],
+    "rotate_bytes": 1073741824,
+    "note": "On every GPU before the first engine: an fp16 GEMM for each layer weight shape of each model at each TP degree, at the declared batches, rotating over enough weight copies to exceed the L2 cache; a device-to-device copy; and the first test's sum() read check."
+  },
+  "sampler": {
+    "interval_s": 0.1,
+    "note": "A separate process reads power, SM clock, memory clock and clock event reasons."
+  },
+  "versions": {
+    "v064": {
+      "vllm": "0.6.4.post1",
+      "lock": "requirements-v064.txt",
+      "engine_args": {
+        "swap_space": 0
+      },
+      "env": {
+        "VLLM_ATTENTION_BACKEND": "FLASH_ATTN"
+      },
+      "note": "The first test's environment and attention backend (FLASH_ATTN, its default here)."
+    },
+    "v035": {
+      "vllm": "0.35.0",
+      "lock": "requirements-v035.txt",
+      "engine_args": {},
+      "env": {},
+      "note": "Default attention backend and AllReduce path, read back and recorded."
+    }
+  },
+  "common_env": {
+    "VLLM_NO_USAGE_STATS": "1",
+    "HF_HUB_OFFLINE": "1",
+    "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+  },
+  "devices": {
+    "H100": {
+      "registry": "Hardware.Cloud.H100",
+      "gpus": 2,
+      "expected_name": "NVIDIA H100 80GB HBM3"
+    }
+  },
+  "pod_types": {
+    "L1": {
+      "order": 1,
+      "device": "H100",
+      "versions": [
+        "v064",
+        "v035"
+      ],
+      "blocks": [
+        "host",
+        "controls",
+        "main70b",
+        "anchor70b"
+      ]
+    }
+  },
+  "hosts": {
+    "L1": {},
+    "H100-A": {
+      "cpu_models": [
+        "Intel(R) Xeon(R) Platinum 8462Y+"
+      ],
+      "cpu_loop_reference_s": 0.51,
+      "machines": [
+        160308,
+        160176
+      ]
+    },
+    "filters": {
+      "min_cuda": 13.0,
+      "min_download_mbps": 1000,
+      "gpus": 2
+    }
+  },
+  "workloads": {
+    "llama31_8b": {
+      "registry": "Models.Language.Llama3_8B",
+      "hf_model": "NousResearch/Meta-Llama-3.1-8B",
+      "hf_revision": "1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+      "weights_note": "An ungated mirror of meta-llama/Llama-3.1-8B, used under the Llama 3.1 Community License. At these revisions its config, generation config, tokenizer, and weight index are byte-identical to meta-llama/Llama-3.1-8B@d04e592bb4f6aa9cfee91e2e20afa771667e1d4b (equal git blob ids), and its four weight shards match that revision's sizes and the SHA-256 of unsloth/Meta-Llama-3.1-8B. Meta does not publish the shard hashes without a license acceptance. The download is checked against weights_sha256 before any GPU starts.",
+      "weights_sha256": {
+        "model-00001-of-00004.safetensors": "f8b9704ab09cdeb097aa4a0a24bca96f906eec36bad63ab495bc21475058601b",
+        "model-00002-of-00004.safetensors": "c28b25e7541751056ee126627e007f8d4288319733285e9f7b17b9ff6eb313f0",
+        "model-00003-of-00004.safetensors": "d8e9504dd4e4a146d484c52a97584ec14dac92237c46b064934af67a85e7d383",
+        "model-00004-of-00004.safetensors": "e4486f35c040f683f7d790354f66c169c109eb9fa0954a4a35d7c458a108405d"
+      },
+      "vocab_size": 128256,
+      "tied_embeddings": false,
+      "kind": "generate",
+      "precision": "fp16",
+      "engine": "vLLM offline engine (LLM.generate), tensor parallel over k GPUs of one node with the multiprocessing executor (TP = 1 in one engine process), CUDA graphs for decode, greedy, ignore_eos, random prompt tokens, all requests of a batch submitted together",
+      "efficiency": 0.5,
+      "model_seq_len": "mean_context",
+      "vllm": {
+        "max_num_seqs": 64,
+        "max_num_batched_tokens": 8192,
+        "gpu_memory_utilization": 0.85,
+        "enforce_eager": false,
+        "enable_prefix_caching": false,
+        "enable_chunked_prefill": false,
+        "distributed_executor_backend": "mp"
+      }
+    },
+    "llama31_70b": {
+      "registry": "Models.Language.Llama3_70B",
+      "hf_model": "NousResearch/Meta-Llama-3.1-70B",
+      "hf_revision": "beb678ba5bd7eb1aafeffa01e2a2b3b5e93d1dd3",
+      "weights_note": "An ungated mirror of meta-llama/Llama-3.1-70B, used under the Llama 3.1 Community License. At this revision its config, generation config, tokenizer files, and weight index are byte-identical to meta-llama/Llama-3.1-70B@349b2ddb53ce8f2849a6c168a81980ab25258dac (equal git blob ids), its 30 weight shards match that revision's sizes, and their SHA-256 equal unsloth/Meta-Llama-3.1-70B's (checked 2026-11-22). Meta does not publish the shard hashes without a license acceptance. The weights are bfloat16 and the engine runs them in float16, like the 8B model in the earlier tests. The download is checked against weights_sha256 before any GPU starts.",
+      "weights_sha256": {
+        "model-00001-of-00030.safetensors": "92e6aaec8ce635dd03df1279fd60bdfd8bd2025be61ff63961c8dfcc467108fb",
+        "model-00002-of-00030.safetensors": "345cb6c5bef645f46f7985c3c4bd12919effd25e9c8cdcec087313ab3a999c13",
+        "model-00003-of-00030.safetensors": "61352e0a18541a6340a88ee566ec86db9d0807259fb64a49cf7c7d99dcb27dc3",
+        "model-00004-of-00030.safetensors": "2707a2a6405682d919135edd490e886867df1135a95451a30abce31ff85fde41",
+        "model-00005-of-00030.safetensors": "0cc53ccd267b22f05deb44191db531056c06b79620526eada298b106d321a69d",
+        "model-00006-of-00030.safetensors": "8508c8cb3786d0b25f4c1ca6d0510205b10cab5e75874fe353ad159d27d3834d",
+        "model-00007-of-00030.safetensors": "c4dca9d5b629d0199a319fb2f73d4d36a699897939bbad2a2fa02fece27b580e",
+        "model-00008-of-00030.safetensors": "20919fc8228b7e2e1afaeffd487c4e8ed76defd0ac37c79ea32c2b01176a37e1",
+        "model-00009-of-00030.safetensors": "a177efddcb7b4941f63423c38322dddf4641c58b5d4dbc50db18743588828599",
+        "model-00010-of-00030.safetensors": "5ca82dbeef1fd7334ac17d91e000e1dea4217de8fe85ae1d1ad7b78162e03589",
+        "model-00011-of-00030.safetensors": "9e90fe58002e48b84926c59c4652d3b6f2f01d4541dd8873aaa4f2c98c83e160",
+        "model-00012-of-00030.safetensors": "5c253a87b5fe4fc5073dfb6ff3899bdf7b674445223c654fbbf70d8e9b117b49",
+        "model-00013-of-00030.safetensors": "ead19b1798cffa162bedbce63d216143309130976c71f8eeb270b70e71a9e561",
+        "model-00014-of-00030.safetensors": "14b3e5516872acc6284ac15df4bb16bf7dd7743aec79189107170f53a5d665ca",
+        "model-00015-of-00030.safetensors": "67bbd36439ea28228db60f74a1155fbcd2efaeb96d93bfd7311c788d9183d7d3",
+        "model-00016-of-00030.safetensors": "1e16de26a09ba34c1ee1ffec1cda347214d991e6f110dcb18e2d0baf515d6e03",
+        "model-00017-of-00030.safetensors": "2791a04ee6df7391e48158f887ac3a4f212f7b390a23d5239ef950a5931c5b83",
+        "model-00018-of-00030.safetensors": "526210964cbbf3882bcc2b99a4f1f79bd900b9cd56e5acb0fdb8682def9821b6",
+        "model-00019-of-00030.safetensors": "5ba3905737bbe6227df495acf75b2654f3dd263144632384e009f0cba3b3ebc5",
+        "model-00020-of-00030.safetensors": "5f603a8d676f3295fe554808c648e798c987b3347cfd9757a2ea25c7743dcd44",
+        "model-00021-of-00030.safetensors": "ba3a32378ade3c8175898c2860cee2b505ecadc3d5ae71f97ffc984c0a9f1578",
+        "model-00022-of-00030.safetensors": "adf7f0389cd38b6a43218f28807f321de39cbc829edcb187950a0cabe056826f",
+        "model-00023-of-00030.safetensors": "6c4e76572aa71b8628c71678600a851f96a95127615f02c54b7f9af23a9a17bb",
+        "model-00024-of-00030.safetensors": "c47d3278921e77e328707dfbfa1e341478dd34153c9eec0ae323e87811ae7da1",
+        "model-00025-of-00030.safetensors": "46cf88b8ebf78b5a57e3bf032ece63b70eed11713a9525ee391e1d2e26dc0b59",
+        "model-00026-of-00030.safetensors": "8022b86c9c5e68882883531c53681f47f4704b85756d7334245d9918a043bff5",
+        "model-00027-of-00030.safetensors": "149ba114b76db73441e34267f67342de8bafe16d270b3e92ed3b18dae1dfac72",
+        "model-00028-of-00030.safetensors": "7d525808e30bb2da3e349b741e182ed969efa5e938ea0c8e724ee9ec2d214765",
+        "model-00029-of-00030.safetensors": "d9fdbc30b42b80f37ff85c93adf92c2176c46877fe020d02c61e69eed4d469bf",
+        "model-00030-of-00030.safetensors": "d7ab65186aa6cb9123672ef9612033688a5156e7823fbea2ffefc1144d96c152"
+      },
+      "vocab_size": 128256,
+      "tied_embeddings": false,
+      "kind": "generate",
+      "precision": "fp16",
+      "engine": "vLLM offline engine (LLM.generate), tensor parallel over k GPUs of one node with the multiprocessing executor (TP = 1 in one engine process), CUDA graphs for decode, greedy, ignore_eos, random prompt tokens, all requests of a batch submitted together",
+      "efficiency": 0.5,
+      "model_seq_len": "mean_context",
+      "memory_utilization_overrides": {
+        "H100:2": 0.95,
+        "A100:2": 0.95
+      },
+      "vllm": {
+        "max_num_seqs": 64,
+        "max_num_batched_tokens": 8192,
+        "gpu_memory_utilization": 0.85,
+        "enforce_eager": false,
+        "enable_prefix_caching": false,
+        "enable_chunked_prefill": false,
+        "distributed_executor_backend": "mp"
+      }
+    }
+  },
+  "probe": {
+    "span_generations": 10,
+    "profile_steps": 64,
+    "sleep_target_ms": 1.0,
+    "sleep_calibration_cycles": 1000000,
+    "sleep_calibration_repeats": 20,
+    "note": "Spans, profiles and the GPU-sleep calibration never run during a timed trial. Knobs are set in the control file and change without restarting the engine."
+  },
+  "rules": {
+    "bootstrap": 2000,
+    "t_gate": 0.01,
+    "recovery_delay_ms": 1.0,
+    "recovery_tolerance": 0.1,
+    "sleep_h_tolerance_ms": 0.1,
+    "level_tolerance": 0.05,
+    "share_threshold": 0.5,
+    "f2_reference_ms": 11.5,
+    "f2_tolerance": 0.03,
+    "f2_config": "h100a-v064-llama31-70b-tp8-b1-128x512-base",
+    "profile_fidelity": 0.1,
+    "min_good_trials": 4,
+    "min_span_generations": 8
+  },
+  "nim_anchors": [
+    {
+      "model": "Llama-3.3-70B-Instruct",
+      "engine": "NIM 1.5.0",
+      "precision": "fp16",
+      "tp": 4,
+      "prompt_tokens": 200,
+      "output_tokens": 200,
+      "itl_ms": 19.11
+    },
+    {
+      "model": "Llama-3.3-70B-Instruct",
+      "engine": "NIM 1.8.0",
+      "precision": "bf16",
+      "tp": 4,
+      "prompt_tokens": 1000,
+      "output_tokens": 1000,
+      "itl_ms": 15.49
+    }
+  ],
+  "configs": [
+    {
+      "id": "l1-v064-llama31-8b-tp1-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp1-b64-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 64,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b64-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 64,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp1-b1-128x512-drv0p5",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 0.5
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp1-b1-128x512-drv1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp1-b1-128x512-again",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp1-b1-128x512-sleep",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "gpu_sleep",
+        "ms": null
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-drv0p5",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 0.5
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-drv1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-again",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-wrk1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "worker_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-8b-tp2-b1-128x512-sleep",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "gpu_sleep",
+        "ms": null
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v064-llama31-70b-tp2-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "main70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-70b-tp2-b1-200x200-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 200,
+      "output_tokens": 200,
+      "max_model_len": 2048,
+      "block": "anchor70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v064-llama31-70b-tp2-b1-1000x1000-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v064",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 1000,
+      "output_tokens": 1000,
+      "max_model_len": 2048,
+      "block": "anchor70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b64-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 64,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b64-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 64,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "host",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b1-128x512-drv0p5",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 0.5
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b1-128x512-drv1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b1-128x512-again",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp1-b1-128x512-sleep",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 1,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "gpu_sleep",
+        "ms": null
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-drv0p5",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 0.5
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-drv1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "driver_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-again",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-wrk1p0",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "worker_delay",
+        "ms": 1.0
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-8b-tp2-b1-128x512-sleep",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_8b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "controls",
+      "knob": {
+        "kind": "gpu_sleep",
+        "ms": null
+      },
+      "profile": false
+    },
+    {
+      "id": "l1-v035-llama31-70b-tp2-b1-128x512-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 128,
+      "output_tokens": 512,
+      "max_model_len": 1024,
+      "block": "main70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-70b-tp2-b1-200x200-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 200,
+      "output_tokens": 200,
+      "max_model_len": 2048,
+      "block": "anchor70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    },
+    {
+      "id": "l1-v035-llama31-70b-tp2-b1-1000x1000-base",
+      "pod_type": "L1",
+      "device": "H100",
+      "version": "v035",
+      "workload": "llama31_70b",
+      "tp": 2,
+      "arm": "default",
+      "batch": 1,
+      "prompt_tokens": 1000,
+      "output_tokens": 1000,
+      "max_model_len": 2048,
+      "block": "anchor70b",
+      "knob": {
+        "kind": "none",
+        "ms": 0.0
+      },
+      "profile": true
+    }
+  ]
+}

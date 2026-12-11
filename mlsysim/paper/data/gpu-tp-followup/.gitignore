@@ -1,0 +1,7 @@
+# Written by ../../scripts/tp_followup/launch.py, measure.py and l1_checks.py and kept out of this repository.
+# raw/ has each pod's logs and raw traces, the sampler files the clock readings, and the ledger account balances.
+raw/
+sampler.csv.gz
+l1-sampler-*.csv.gz
+ledger.jsonl
+ledger-billed.json
