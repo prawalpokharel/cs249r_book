@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tp-decode-probe"
+version = "1.0.0"
+description = "CUDA-event step spans, delays and short profiles inside vLLM, for the follow-up TP decode test"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+tp_decode_probe = "tp_decode_probe:register"
+
+[tool.setuptools]
+packages = ["tp_decode_probe"]

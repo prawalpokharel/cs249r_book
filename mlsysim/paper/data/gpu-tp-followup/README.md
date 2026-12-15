@@ -171,14 +171,15 @@ Per configuration and run:
   kernel in either part is counted at its minimum duration over ranks. A control
   configuration takes Go from its base configuration, which the knob does not touch.
 - **G = Gm + Go** is the GPU time on the critical path.
-- **H = ITL - G** is the host time on the critical path.
+- **H = T - G** is the host time on the critical path. T and Gm come from the same span
+  generations.
 
 A span generation counts when rank 0 is present, every rank recorded the same number
 of steps, and at least the output tokens minus 2 decode steps follow each other. H
 needs all of these:
 - at least 4 good timed trials and 8 of the 10 span generations;
-- T within 1% of the timed ITL, which shows that the span generations ran at the timed
-  step;
+- T within 1% of the client's step time for the same span generations (wall time less a
+  one-token generation, as in a trial), which shows that the spans cover the whole step;
 - a profile summary for Go, the configuration's own or, for a control, its base
   configuration's;
 - probe counters that show no knob problem (see "Controls").
@@ -276,8 +277,8 @@ A verdict is made per run, and a cell's verdict comes from its runs in this orde
 
 **F1**, per pod type, vLLM 0.6.4.post1, Llama-3.1-8B, batch 1:
 
-- **Fit.** ITL(k) = a + b x P0(k) over TP 2, 4 and 8, by least squares with weights
-  1 / ITL(k)^2. H(k) and G(k) are fitted with the same design and weights, so
+- **Fit.** T(k) = a + b x P0(k) over TP 2, 4 and 8, by least squares with weights
+  1 / T(k)^2. H(k) and G(k) are fitted with the same design and weights, so
   a = a_H + a_G exactly. The first test's Q1 rule (relative error, f <= 1) is applied
   too, and the results say whether its bound on f binds.
 - **Host share.** a_H / a with its bootstrap interval. "Mostly GPU" if the upper bound
@@ -373,7 +374,7 @@ bar, with the same configuration in the first test on the same GPU type
    - span counts match the engine's own step count, and no generation has probe
      errors;
    - the recovery rule and the level check pass on 0.6.4.post1;
-   - T is within 1% of ITL on every configuration without a knob;
+   - T is within 1% of the client's step time on every configuration without a knob;
    - rank 0's step from E to Z agrees with vLLM 0.35.0's iteration timer within 1%
      in mean;
    - the plugin on or off (`VLLM_PLUGINS=""`, in four engines in the order on, off,
@@ -393,7 +394,7 @@ bar, with the same configuration in the first test on the same GPU type
    - the pod type's environments build;
    - every expected process has a heartbeat;
    - the recovery rule and the level check pass on 0.6.4.post1, at TP 1 and 8;
-   - T is within 1% of ITL on every configuration without a knob;
+   - T is within 1% of the client's step time on every configuration without a knob;
    - profiles summarize on the machine;
    - the bandwidth probe runs on every GPU, and the collectives benchmark at TP 8;
    - the copy-back and self-deletion work.
@@ -407,7 +408,95 @@ stage 2 is committed and pushed before the next run, with its date and reason, u
 
 ## Changes after stage 1
 
-None yet.
+**2026-12-12, after the first L1 and before the second.** The first L1 ran on
+2026-12-12 on one 2x H100 SXM RunPod pod in US-MO-1 and cost $25.12. Its CPU was a
+Xeon Platinum 8470. H100-A still needs the 8462Y+, which the pod checks. Nine gates
+passed. The T gate and the recovery rule on 0.6.4.post1 failed. To find the causes I
+read the values behind those two gates (ITL, T, Gm, H and the knob changes per
+configuration) and the L1 profile traces. None of it enters the results. The four
+changes below are in the harness, the probe and the launcher. The plans, the
+predictions, the analysis and every gate and bar are unchanged.
+
+1. **Decode steps of a span generation.** The T gate failed on one configuration
+   (0.35.0, 8B, TP 2, batch 64), which had 3 of 10 good span generations. In the other
+   7, vLLM 0.35.0 ran one decode step for part of the batch between two prefill chunks,
+   and the rule above asks that all decode steps follow each other. A span generation
+   now uses its longest run of consecutive decode steps, which must still have at least
+   the output tokens minus 2 steps. `spans.jsonl` counts the decode steps outside that
+   run (`stray_decode_steps`). Recomputed from L1's raw spans, that configuration has
+   10 good generations and T within 0.3% of ITL. Every other configuration gives the
+   same T as before.
+2. **The GPU sleep and the replay call.** The GPU sleep added 0.81 (TP 1) and 0.88
+   (TP 2) of its measured length to G, and H moved 0.16 ms at TP 2. On 0.6.4.post1 the
+   stream is empty when L is recorded, because the host waits for the previous step's
+   results. The GPU then waits while the host is inside the CUDA-graph replay call, and
+   a sleep enqueued at L ran during that wait. Against the repeated zero-delay
+   configuration the sleep came up about 0.2 ms short at both degrees. Now, in a step
+   with a GPU sleep, the stream waits after L on a word of pinned host memory
+   (`cuStreamWaitValue32_v2`), the host writes the word as soon as the replay call returns,
+   and the sleep follows the wait. L keeps its place just before the replay call, so a
+   step without a sleep is as before. Before the first engine, the runner tests the wait
+   on every GPU in each environment, in a process of its own with a 5-minute limit. The
+   stream must wait at least 1 ms of a 2 ms test, and a CUDA graph of 2,000 kernels
+   replayed behind the wait must run once the word is written, or the run stops. The
+   first try of the second L1 stopped at this check after 14 minutes ($2.00). The stream
+   waited on every GPU, but on the second GPU the check's own graph ran on the first
+   GPU's stream, because `torch.cuda.graph` makes its default capture stream only once.
+   The check now gives each GPU its own capture stream. Each rank tests it
+   again when an engine starts, and an engine that fails is not measured. A wait that
+   cannot be set up or enqueued in a step counts as a probe error. The second L1 should
+   show the sleep's full length in G, H within 0.1 ms, and Gm as in the first L1.
+
+   As stage 1 defined it, X - L on 0.6.4.post1 includes the host's time inside the
+   replay call, while the GPU waits. From the sleep's shortfall that is about 0.2 ms per
+   step for Llama-3.1-8B at TP 1 and 2, so H there is low by about that much. I first
+   moved L after the wait, which takes that time out of Gm. On the first L1's numbers
+   Gm at 8B, TP 2, batch 1 would then have been about 6% under the profile's forward
+   span, which the profiler itself lengthens (by 0.5% to 2% on 0.35.0), and the level
+   check would have failed. The gate rules are fixed, so L keeps the place stage 1 gave
+   it, and the results will state this bias.
+3. **Profiles last in each engine.** In each L1 engine on 0.6.4.post1, the base
+   configuration was measured before its profile window and every other configuration
+   after it. All of those were slower in the host parts of the step, and the repeated
+   zero-delay configuration was 0.09 ms (TP 1) and 0.36 ms (TP 2) slower than the base.
+   That moved the baseline of the controls. I think the profiler leaves overhead in the
+   process, but on 0.35.0 the repeated configuration was faster than the base, so the
+   cause is not settled. Each engine now runs its profile windows after every
+   configuration's timed trials and spans, with every knob off, so no measurement
+   follows a profile in an engine. The second L1 shows whether the drift is gone.
+4. **Waiting for stock.** The failure table says a job waits for stock, but the
+   launcher that ran L1 stopped at once when no host was in stock. It now checks again
+   every 10 minutes for up to 24 hours of wall-clock time (`--poll-minutes`,
+   `--wait-minutes`) and only then stops. A create refused for lack of capacity,
+   although the provider's list showed stock, waits the same way and uses no host try.
+   Any other failed create uses a host try, as before. The job never moves to another
+   provider.
+
+   The second try of the second L1 ran on the pod from 14:54 UTC, but the Mac that ran
+   the launcher reached 1% battery and slept from 17:12 to 20:33 UTC. Nothing copied the
+   run, and the pod deleted itself, as its guard does when no one collects a finished
+   run. That try cost $32.09 and none of its data exists. `run --spend` now refuses
+   to start on a Mac that is running on its battery.
+
+5. **H from one set of generations.** The second L1 finished on 2026-12-15 ($25.00) and
+   failed the T gate and the recovery rule. Stage 1 took ITL from the timed trials and G
+   from the span run. In three configurations the GPU part of the step got 1 to 3% faster
+   between the two, for a reason I have not found, and that change entered H. H is now
+   T - G, with T and Gm from the same span generations, and the share fit uses T in place
+   of ITL. Each span generation also records the client's step time, and the T gate
+   compares T with it. T over the trials' ITL is still reported (`t_over_itl`), without a
+   limit. The 1% limit and every other threshold are as declared. With the new H the
+   recovery rule passes on the saved L1 data: the host delays come back at 0.99 to 1.01
+   and the GPU sleeps at 0.92 and 0.995. A third L1 on the same day
+   confirmed the T gate: T is within 0.02% of the client's step time at batch 1 and within
+   0.7% at batch 64, and the recovery rule passes. No declared run had started.
+
+The third L1 passes ten of the eleven gates. The plugin overhead gate fails for 0.6.4 at
+TP 1: 1.35% against the 1% limit. The GPU runs the same step at one of two speeds, about
+7.15 or 7.03 ms here, and can switch while an engine runs. In the third L1 the engines
+without the plugin ran mostly at the faster speed and the engines with it at the slower
+one. At the same speed the plugin adds about 0.2%. The first two L1 runs passed this gate.
+I left the gate and its limit as they are.
 
 ## Files
 

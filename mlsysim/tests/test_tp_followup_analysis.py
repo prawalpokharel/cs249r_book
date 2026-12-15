@@ -104,7 +104,8 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
             records.append(trial_record(config, i + 1, False, t["itl"] * (1 + NOISE[i % len(NOISE)])))
         for g in range(generations):
             spans.append({"config_id": config["id"], "generation": g, "decode_steps": 511, "other_steps": 2,
-                          "t_ms": t["t"] * (1 + NOISE[g % 5] / 2), "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
+                          "t_ms": t["t"] * (1 + NOISE[g % 5] / 2),
+                          "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2), "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
                           "min_rank_counts": {str(config["tp"] - 1): 511}})
         if config["profile"]:
             profiles.append({"config_id": config["id"], "first_step": 224, "steps": 64, "summary": {
@@ -251,6 +252,20 @@ def test_f2_and_f3_with_one_good_run(root):
 def _id(pod: str, tp: int, tag: str = "base", batch: int = 1, version: str = "v064") -> str:
     short = {"H100-A": "h100a", "H100-B": "h100b", "A100": "a100", "H200": "h200"}[pod]
     return f"{short}-{version}-llama31-8b-tp{tp}-b{batch}-128x512-{tag}"
+
+
+def test_a_gpu_speed_change_between_trials_and_spans_leaves_h_alone(root):
+    """The second L1: the GPU ran 0.2 ms faster in the span run than in the timed trials."""
+    cid, faster = _id("A100", 4), {}
+    for key in ("t", "gm"):
+        faster[key] = lambda v, k=key: v[k] - 0.2
+    faster["client"] = lambda v: v["itl"] - 0.2
+    write_all(root, {"H100-A": default_truth(), "A100": {1: default_truth(), 2: tweak(default_truth(), **{cid: faster})}})
+    outputs, _ = analysis.analyze(root)
+    one, two = ([r for r in rows(outputs, "steps.csv") if r["id"] == cid and r["run"] == run][0] for run in "12")
+    assert two["t_gate"] == "True" and float(two["t_over_itl"]) < float(one["t_over_itl"])
+    assert float(two["itl_ms"]) == pytest.approx(float(one["itl_ms"]))
+    assert float(two["h_ms"]) == pytest.approx(float(one["h_ms"]), abs=1e-3)
 
 
 def test_t_gate_failure_removes_one_runs_verdict(root):

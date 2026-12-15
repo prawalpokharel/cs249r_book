@@ -100,6 +100,7 @@ def fake_torch():
 
     cuda._sleep = _sleep
     cuda.current_device = lambda: 0
+    cuda.current_stream = lambda: types.SimpleNamespace(cuda_stream=0)
 
     def get_device_properties(device):
         """Like CUDA, device numbers count only the GPUs CUDA_VISIBLE_DEVICES leaves visible."""
@@ -112,6 +113,56 @@ def fake_torch():
     profiler.ProfilerActivity = types.SimpleNamespace(CUDA="CUDA", CPU="CPU")
     torch.cuda, torch.profiler = cuda, profiler
     return torch
+
+
+class FakeLibcuda:
+    """The three libcuda calls of the probe's launch gate, on real host memory.
+
+    The fake GPU runs ahead of the host, so a wait on the host word costs no fake GPU time,
+    except a gate's first wait (value 1), its self-test: there the stream waits
+    ``self_test_ms``. ``log`` lists the waits; ``wait_error`` makes the wait call fail.
+    """
+
+    def __init__(self, clock, self_test_ms: float = 2.0):
+        import ctypes
+
+        self.ctypes = ctypes
+        self.clock = clock
+        self.self_test_ms = self_test_ms
+        self.buffers = []
+        self.log: list[tuple] = []
+        self.wait_error = 0
+        # Plain functions, so the driver wrapper can set argtypes and restype on them.
+        self.cuMemHostAlloc = lambda *args: self._alloc(*args)
+        self.cuMemHostGetDevicePointer_v2 = lambda *args: self._device_pointer(*args)
+        self.cuStreamWaitValue32_v2 = lambda *args: self._wait(*args)
+
+    def _alloc(self, pointer, size, flags):
+        buffer = self.ctypes.create_string_buffer(size)
+        self.buffers.append(buffer)
+        pointer._obj.value = self.ctypes.addressof(buffer)
+        return 0
+
+    def _device_pointer(self, pointer, host, flags):
+        pointer._obj.value = host.value
+        return 0
+
+    def _wait(self, stream, device, value, flags):
+        if self.wait_error:
+            return self.wait_error
+        self.log.append(("wait", value))
+        if value == 1:
+            self.clock.gpu_ms += self.self_test_ms
+        return 0
+
+    def word(self) -> int:
+        """The newest gate's host word."""
+        return self.ctypes.c_uint32.from_address(self.ctypes.addressof(self.buffers[-1])).value
+
+    def install(self, monkeypatch) -> None:
+        real = self.ctypes.CDLL
+        monkeypatch.setattr(self.ctypes, "CDLL",
+                            lambda name, *a, **k: self if name == "libcuda.so.1" else real(name, *a, **k))
 
 
 def module(name, **attrs):

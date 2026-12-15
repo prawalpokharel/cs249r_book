@@ -1,0 +1,656 @@
+[
+ {
+  "config": "l1-v064-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:29:00+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp1-0-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:25:33 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:25:33 __init__.py:36] Loaded general plugin: tp_decode_probe\nWARNING 12-15 15:25:33 config.py:1865] Casting torch.bfloat16 to torch.float16.\nINFO 12-15 15:25:36 config.py:350] This model supports multiple tasks: {'generate', 'embedding'}. Defaulting to 'generate'.\nINFO 12-15 15:25:36 llm_engine.py:249] Initializing an LLM engine (v0.6.4.post1) with config: model='NousResearch/Meta-Llama-3.1-8B', speculative_config=None, tokenizer='NousResearch/Meta-Llama-3.1-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, override_neuron_config=None, tokenizer_revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=2208, served_model_name=NousResearch/Meta-Llama-3.1-8B, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, chat_template_text_format=string, mm_processor_kwargs=None, pooler_config=None)\nINFO 12-15 15:25:36 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:25:36 __init__.py:36] Loaded general plugin: tp_decode_probe\nINFO 12-15 15:25:36 selector.py:135] Using Flash Attention backend.\nINFO 12-15 15:25:37 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:25:37 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.64s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:03<00:03,  1.77s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:05<00:01,  1.78s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.26s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.44s/it]\n\nINFO 12-15 15:25:43 model_runner.py:1077] Loading model weights took 14.9888 GB\nINFO 12-15 15:25:43 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=15.61GiB peak_torch_memory=15.86GiB memory_usage_post_profile=15.71GiB non_torch_memory=0.69GiB kv_cache_size=50.75GiB gpu_memory_utilization=0.85\nINFO 12-15 15:25:44 gpu_executor.py:113] # GPU blocks: 25984, # CPU blocks: 0\nINFO 12-15 15:25:44 gpu_executor.py:117] Maximum concurrency for 1024 tokens per request: 406.00x\nINFO 12-15 15:25:44 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:25:44 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:25:46 model_runner.py:1518] Graph capturing finished in 2 secs, took 0.14 GiB\nengine finished\n[rank0]:[W1215 15:29:00.701367098 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n",
+   "seconds": 212.05656705005094,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:25:30+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 212.0574128627777
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:31:54+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp1-1-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:29:05 __init__.py:31] Found general plugin: tp_decode_probe\nWARNING 12-15 15:29:05 config.py:1865] Casting torch.bfloat16 to torch.float16.\nINFO 12-15 15:29:08 config.py:350] This model supports multiple tasks: {'embedding', 'generate'}. Defaulting to 'generate'.\nINFO 12-15 15:29:08 llm_engine.py:249] Initializing an LLM engine (v0.6.4.post1) with config: model='NousResearch/Meta-Llama-3.1-8B', speculative_config=None, tokenizer='NousResearch/Meta-Llama-3.1-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, override_neuron_config=None, tokenizer_revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=2208, served_model_name=NousResearch/Meta-Llama-3.1-8B, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, chat_template_text_format=string, mm_processor_kwargs=None, pooler_config=None)\nINFO 12-15 15:29:08 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:29:08 selector.py:135] Using Flash Attention backend.\nINFO 12-15 15:29:09 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:29:09 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:05,  1.68s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:03<00:03,  1.75s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:05<00:01,  1.75s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.22s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.41s/it]\n\nINFO 12-15 15:29:15 model_runner.py:1077] Loading model weights took 14.9888 GB\nINFO 12-15 15:29:16 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=15.61GiB peak_torch_memory=15.86GiB memory_usage_post_profile=15.71GiB non_torch_memory=0.69GiB kv_cache_size=50.75GiB gpu_memory_utilization=0.85\nINFO 12-15 15:29:16 gpu_executor.py:113] # GPU blocks: 25984, # CPU blocks: 0\nINFO 12-15 15:29:16 gpu_executor.py:117] Maximum concurrency for 1024 tokens per request: 406.00x\nINFO 12-15 15:29:16 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:29:16 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:29:18 model_runner.py:1518] Graph capturing finished in 2 secs, took 0.14 GiB\nengine finished\n[rank0]:[W1215 15:31:54.781518934 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n",
+   "seconds": 174.01715773623437,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:29:02+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 174.01804065704346
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:34:48+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp1-2-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:31:59 __init__.py:31] Found general plugin: tp_decode_probe\nWARNING 12-15 15:31:59 config.py:1865] Casting torch.bfloat16 to torch.float16.\nINFO 12-15 15:32:02 config.py:350] This model supports multiple tasks: {'embedding', 'generate'}. Defaulting to 'generate'.\nINFO 12-15 15:32:02 llm_engine.py:249] Initializing an LLM engine (v0.6.4.post1) with config: model='NousResearch/Meta-Llama-3.1-8B', speculative_config=None, tokenizer='NousResearch/Meta-Llama-3.1-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, override_neuron_config=None, tokenizer_revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=2208, served_model_name=NousResearch/Meta-Llama-3.1-8B, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, chat_template_text_format=string, mm_processor_kwargs=None, pooler_config=None)\nINFO 12-15 15:32:03 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:32:03 selector.py:135] Using Flash Attention backend.\nINFO 12-15 15:32:03 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:32:03 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.66s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:03<00:03,  1.71s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:05<00:01,  1.73s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.18s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.37s/it]\n\nINFO 12-15 15:32:09 model_runner.py:1077] Loading model weights took 14.9888 GB\nINFO 12-15 15:32:10 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=15.61GiB peak_torch_memory=15.86GiB memory_usage_post_profile=15.71GiB non_torch_memory=0.69GiB kv_cache_size=50.75GiB gpu_memory_utilization=0.85\nINFO 12-15 15:32:10 gpu_executor.py:113] # GPU blocks: 25984, # CPU blocks: 0\nINFO 12-15 15:32:10 gpu_executor.py:117] Maximum concurrency for 1024 tokens per request: 406.00x\nINFO 12-15 15:32:10 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:32:10 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:32:12 model_runner.py:1518] Graph capturing finished in 2 secs, took 0.14 GiB\nengine finished\n[rank0]:[W1215 15:34:48.807994566 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n",
+   "seconds": 174.01757903117687,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:31:56+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 174.01840710639954
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:38:20+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp1-3-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:34:53 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:34:53 __init__.py:36] Loaded general plugin: tp_decode_probe\nWARNING 12-15 15:34:53 config.py:1865] Casting torch.bfloat16 to torch.float16.\nINFO 12-15 15:34:56 config.py:350] This model supports multiple tasks: {'generate', 'embedding'}. Defaulting to 'generate'.\nINFO 12-15 15:34:56 llm_engine.py:249] Initializing an LLM engine (v0.6.4.post1) with config: model='NousResearch/Meta-Llama-3.1-8B', speculative_config=None, tokenizer='NousResearch/Meta-Llama-3.1-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, override_neuron_config=None, tokenizer_revision=1f47e50cdbe801ad8a5174156ec3a0655108fb9f, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=2208, served_model_name=NousResearch/Meta-Llama-3.1-8B, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, chat_template_text_format=string, mm_processor_kwargs=None, pooler_config=None)\nINFO 12-15 15:34:57 __init__.py:31] Found general plugin: tp_decode_probe\nINFO 12-15 15:34:57 __init__.py:36] Loaded general plugin: tp_decode_probe\nINFO 12-15 15:34:57 selector.py:135] Using Flash Attention backend.\nINFO 12-15 15:34:57 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:34:57 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:05,  1.73s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:03<00:03,  1.77s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:05<00:01,  1.75s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.21s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.41s/it]\n\nINFO 12-15 15:35:03 model_runner.py:1077] Loading model weights took 14.9888 GB\nINFO 12-15 15:35:04 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=15.61GiB peak_torch_memory=15.86GiB memory_usage_post_profile=15.71GiB non_torch_memory=0.69GiB kv_cache_size=50.75GiB gpu_memory_utilization=0.85\nINFO 12-15 15:35:04 gpu_executor.py:113] # GPU blocks: 25984, # CPU blocks: 0\nINFO 12-15 15:35:04 gpu_executor.py:117] Maximum concurrency for 1024 tokens per request: 406.00x\nINFO 12-15 15:35:04 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:35:04 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:35:06 model_runner.py:1518] Graph capturing finished in 2 secs, took 0.14 GiB\nengine finished\n[rank0]:[W1215 15:38:20.700403108 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n",
+   "seconds": 212.05949518317357,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:34:50+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 212.0603678226471
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:41:33+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp2-0-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:38:33 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:33 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\nINFO 12-15 15:38:33 shm_broadcast.py:236] vLLM message queue communication handle: Handle(connect_ip='127.0.0.1', local_reader_ranks=[1], buffer=<vllm.distributed.device_communicators.shm_broadcast.ShmRingBuffer object at 0x7817753c8b90>, local_subscribe_port=45439, remote_subscribe_port=None)\nINFO 12-15 15:38:33 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:33 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:38:33 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:33 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:06,  2.30s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:04<00:04,  2.32s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:06<00:02,  2.31s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.64s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.88s/it]\n\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:41 model_runner.py:1077] Loading model weights took 7.5122 GB\nINFO 12-15 15:38:41 model_runner.py:1077] Loading model weights took 7.5122 GB\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:41 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.67GiB non_torch_memory=2.12GiB kv_cache_size=57.12GiB gpu_memory_utilization=0.85\nINFO 12-15 15:38:41 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.92GiB non_torch_memory=2.37GiB kv_cache_size=56.87GiB gpu_memory_utilization=0.85\nINFO 12-15 15:38:41 distributed_gpu_executor.py:57] # GPU blocks: 58235, # CPU blocks: 0\nINFO 12-15 15:38:41 distributed_gpu_executor.py:61] Maximum concurrency for 1024 tokens per request: 909.92x\nINFO 12-15 15:38:41 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:38:41 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:41 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:41 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:44 custom_all_reduce.py:224] Registering 715 cuda graph addresses\nINFO 12-15 15:38:44 custom_all_reduce.py:224] Registering 715 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:38:44 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nINFO 12-15 15:38:44 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nengine finished\nINFO 12-15 15:41:33 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=18265)\u001b[0;0m INFO 12-15 15:41:33 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1215 15:41:34.615486022 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+   "seconds": 194.01971137942746,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:38:22+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 194.02019667625427
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:44:20+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp2-1-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:41:46 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:46 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\nINFO 12-15 15:41:46 shm_broadcast.py:236] vLLM message queue communication handle: Handle(connect_ip='127.0.0.1', local_reader_ranks=[1], buffer=<vllm.distributed.device_communicators.shm_broadcast.ShmRingBuffer object at 0x7b939b7c99d0>, local_subscribe_port=56253, remote_subscribe_port=None)\nINFO 12-15 15:41:46 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:46 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:41:47 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:47 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:07,  2.36s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:04<00:04,  2.39s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:07<00:02,  2.36s/it]\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:54 model_runner.py:1077] Loading model weights took 7.5122 GB\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.67s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.93s/it]\n\nINFO 12-15 15:41:55 model_runner.py:1077] Loading model weights took 7.5122 GB\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:55 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.67GiB non_torch_memory=2.12GiB kv_cache_size=57.12GiB gpu_memory_utilization=0.85\nINFO 12-15 15:41:55 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.92GiB non_torch_memory=2.37GiB kv_cache_size=56.87GiB gpu_memory_utilization=0.85\nINFO 12-15 15:41:55 distributed_gpu_executor.py:57] # GPU blocks: 58235, # CPU blocks: 0\nINFO 12-15 15:41:55 distributed_gpu_executor.py:61] Maximum concurrency for 1024 tokens per request: 909.92x\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:55 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:55 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:41:55 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:41:55 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:58 custom_all_reduce.py:224] Registering 715 cuda graph addresses\nINFO 12-15 15:41:59 custom_all_reduce.py:224] Registering 715 cuda graph addresses\nINFO 12-15 15:41:59 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:41:59 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nengine finished\nINFO 12-15 15:44:20 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=18601)\u001b[0;0m INFO 12-15 15:44:20 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1215 15:44:20.756271099 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+   "seconds": 166.01553701236844,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:41:36+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 166.01639461517334
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:47:05+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp2-2-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:32 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\nINFO 12-15 15:44:32 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\nINFO 12-15 15:44:32 shm_broadcast.py:236] vLLM message queue communication handle: Handle(connect_ip='127.0.0.1', local_reader_ranks=[1], buffer=<vllm.distributed.device_communicators.shm_broadcast.ShmRingBuffer object at 0x7075449c9e90>, local_subscribe_port=59909, remote_subscribe_port=None)\nINFO 12-15 15:44:32 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:32 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:44:32 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:32 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:06,  2.32s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:04<00:04,  2.34s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:07<00:02,  2.34s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.66s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.91s/it]\n\nINFO 12-15 15:44:40 model_runner.py:1077] Loading model weights took 7.5122 GB\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:40 model_runner.py:1077] Loading model weights took 7.5122 GB\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:41 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.67GiB non_torch_memory=2.12GiB kv_cache_size=57.12GiB gpu_memory_utilization=0.85\nINFO 12-15 15:44:41 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.92GiB non_torch_memory=2.37GiB kv_cache_size=56.87GiB gpu_memory_utilization=0.85\nINFO 12-15 15:44:41 distributed_gpu_executor.py:57] # GPU blocks: 58235, # CPU blocks: 0\nINFO 12-15 15:44:41 distributed_gpu_executor.py:61] Maximum concurrency for 1024 tokens per request: 909.92x\nINFO 12-15 15:44:41 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:44:41 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:41 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:41 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\nINFO 12-15 15:44:44 custom_all_reduce.py:224] Registering 715 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:44 custom_all_reduce.py:224] Registering 715 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:44:44 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nINFO 12-15 15:44:44 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nengine finished\nINFO 12-15 15:47:05 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=18937)\u001b[0;0m INFO 12-15 15:47:05 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1215 15:47:06.200173600 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+   "seconds": 166.01595280505717,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:44:22+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 166.0168011188507
+ },
+ {
+  "config": "l1-v064-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64,
+   "swap_space": 0
+  },
+  "finished_utc": "2026-12-15T15:50:18+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v064-tp2-3-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "INFO 12-15 15:47:18 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:18 custom_all_reduce_utils.py:242] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json\nINFO 12-15 15:47:18 shm_broadcast.py:236] vLLM message queue communication handle: Handle(connect_ip='127.0.0.1', local_reader_ranks=[1], buffer=<vllm.distributed.device_communicators.shm_broadcast.ShmRingBuffer object at 0x71a1458d4c90>, local_subscribe_port=48965, remote_subscribe_port=None)\nINFO 12-15 15:47:18 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:18 model_runner.py:1072] Starting to load model NousResearch/Meta-Llama-3.1-8B...\nINFO 12-15 15:47:18 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:18 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:06,  2.30s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:04<00:04,  2.32s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:06<00:02,  2.32s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.64s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:07<00:00,  1.89s/it]\n\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:26 model_runner.py:1077] Loading model weights took 7.5122 GB\nINFO 12-15 15:47:26 model_runner.py:1077] Loading model weights took 7.5122 GB\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:27 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.67GiB non_torch_memory=2.12GiB kv_cache_size=57.12GiB gpu_memory_utilization=0.85\nINFO 12-15 15:47:27 worker.py:232] Memory profiling results: total_gpu_memory=79.18GiB initial_memory_usage=8.92GiB peak_torch_memory=8.07GiB memory_usage_post_profile=9.92GiB non_torch_memory=2.37GiB kv_cache_size=56.87GiB gpu_memory_utilization=0.85\nINFO 12-15 15:47:27 distributed_gpu_executor.py:57] # GPU blocks: 58235, # CPU blocks: 0\nINFO 12-15 15:47:27 distributed_gpu_executor.py:61] Maximum concurrency for 1024 tokens per request: 909.92x\nINFO 12-15 15:47:27 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\nINFO 12-15 15:47:27 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:27 model_runner.py:1400] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:27 model_runner.py:1404] If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:30 custom_all_reduce.py:224] Registering 715 cuda graph addresses\nINFO 12-15 15:47:30 custom_all_reduce.py:224] Registering 715 cuda graph addresses\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:47:30 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nINFO 12-15 15:47:30 model_runner.py:1518] Graph capturing finished in 3 secs, took 0.07 GiB\nengine finished\nINFO 12-15 15:50:18 multiproc_worker_utils.py:133] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=19257)\u001b[0;0m INFO 12-15 15:50:18 multiproc_worker_utils.py:240] Worker exiting\n[rank0]:[W1215 15:50:19.471088110 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\n/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+   "seconds": 192.01867350796238,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:47:08+00:00",
+  "timer": false,
+  "vllm_version": "0.6.4.post1",
+  "wall_seconds": 192.01958060264587
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T15:53:51+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp1-0-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(EngineCore pid=19657) INFO 12-15 15:50:40 [utils.py:428] Using LBNHC KV cache layout.\n(EngineCore pid=19657) INFO 12-15 15:50:40 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=19657) INFO 12-15 15:50:46 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c060ec0162/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=19657) INFO 12-15 15:50:46 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.91 s\n(EngineCore pid=19657) INFO 12-15 15:50:47 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.25 s\n(EngineCore pid=19657) INFO 12-15 15:50:47 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 6.84 s in total\n(EngineCore pid=19657) INFO 12-15 15:50:48 [gpu_worker.py:866] Available KV cache memory: 51.4 GiB\n(EngineCore pid=19657) INFO 12-15 15:50:48 [kernel_warmup.py:298] JIT kernel warmup starting.\n(EngineCore pid=19657) INFO 12-15 15:50:48 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=19657) WARNING 12-15 15:50:48 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 20.47it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.05it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 20.64it/s]\nCapturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 12/19 [00:00<00:00, 20.70it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 20.68it/s]\nCapturing CUDA graphs (PIECEWISE):  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 18/19 [00:00<00:00, 21.47it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 21.37it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 49.00it/s]\nCapturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 10/11 [00:00<00:00, 49.40it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 49.51it/s]\n(EngineCore pid=19657) INFO 12-15 15:50:50 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.18 GiB\n(EngineCore pid=19657) INFO 12-15 15:50:50 [gpu_worker.py:1237] Free memory on device (78.48/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 15.09 GiB for consumed memory (weights + non-torch), 0.82 GiB for peak activation, and 0.18 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54835124634` (51.07 GiB) to fit into requested memory, or `--kv-cache-memory=66836430848` (62.25 GiB) to fully utilize gpu memory. Current kv cache memory in use is 51.4 GiB.\n(EngineCore pid=19657) INFO 12-15 15:50:50 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=19657) WARNING 12-15 15:50:51 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 10.18 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(EngineCore pid=19657) INFO 12-15 15:50:51 [extensible_kv_cache.py:710] Memory after warmup: 63.15 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.85 GiB allocated at peak, 0.96 GiB of torch reservation growth); 6536 KV cache blocks (51.06 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 26.79 GiB.\n(EngineCore pid=19657) INFO 12-15 15:50:51 [kv_cache_utils.py:1218] GPU KV cache size: 418,304 tokens, Maximum concurrency for 1,024 tokens per request: 408.50x\n(EngineCore pid=19657) INFO 12-15 15:50:51 [extensible_kv_cache.py:546] Extended KV cache to 6536 blocks (51.06 GiB).\n(EngineCore pid=19657) INFO 12-15 15:50:51 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.32 s (compilation: 6.84 s)\n(EngineCore pid=19657) INFO 12-15 15:50:51 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=19395) INFO 12-15 15:50:51 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=19395) INFO 12-15 15:53:51 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=19657) INFO 12-15 15:53:51 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=19657) INFO 12-15 15:53:51 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=19657) INFO 12-15 15:53:51 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=19657) INFO 12-15 15:53:51 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n",
+   "seconds": 216.02163239987567,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:50:20+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 216.02248334884644
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T15:57:08+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp1-1-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(EngineCore pid=20155) INFO 12-15 15:54:16 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=20155) INFO 12-15 15:54:22 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/5b8fded5c8/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=20155) INFO 12-15 15:54:22 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.70 s\n(EngineCore pid=20155) INFO 12-15 15:54:27 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 5.37 s\n(EngineCore pid=20155) INFO 12-15 15:54:28 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 11.87 s in total\n(EngineCore pid=20155) INFO 12-15 15:54:33 [gpu_worker.py:866] Available KV cache memory: 51.14 GiB\n(EngineCore pid=20155) INFO 12-15 15:54:33 [kernel_warmup.py:298] JIT kernel warmup starting.\n(EngineCore pid=20155) INFO 12-15 15:54:33 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=20155) WARNING 12-15 15:54:33 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 20.48it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.21it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 20.36it/s]\nCapturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 12/19 [00:00<00:00, 19.91it/s]\nCapturing CUDA graphs (PIECEWISE):  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 14/19 [00:00<00:00, 19.45it/s]\nCapturing CUDA graphs (PIECEWISE):  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 16/19 [00:00<00:00, 19.49it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 21.27it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 20.45it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 49.51it/s]\nCapturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 10/11 [00:00<00:00, 48.73it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 48.29it/s]\n(EngineCore pid=20155) INFO 12-15 15:54:39 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.18 GiB\n(EngineCore pid=20155) INFO 12-15 15:54:39 [gpu_worker.py:1237] Free memory on device (78.48/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 15.09 GiB for consumed memory (weights + non-torch), 1.07 GiB for peak activation, and 0.18 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54560356762` (50.81 GiB) to fit into requested memory, or `--kv-cache-memory=66561662976` (61.99 GiB) to fully utilize gpu memory. Current kv cache memory in use is 51.14 GiB.\n(EngineCore pid=20155) INFO 12-15 15:54:39 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=20155) WARNING 12-15 15:54:40 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 10.18 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(EngineCore pid=20155) INFO 12-15 15:54:40 [extensible_kv_cache.py:710] Memory after warmup: 63.15 GiB free, 0.06 GiB committed to the KV cache, 1.07 GiB kept for transient activations (1.07 GiB allocated at peak, 0.96 GiB of torch reservation growth); 6520 KV cache blocks (50.94 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 26.92 GiB.\n(EngineCore pid=20155) INFO 12-15 15:54:40 [kv_cache_utils.py:1218] GPU KV cache size: 417,280 tokens, Maximum concurrency for 1,024 tokens per request: 407.50x\n(EngineCore pid=20155) INFO 12-15 15:54:40 [extensible_kv_cache.py:546] Extended KV cache to 6520 blocks (50.94 GiB).\n(EngineCore pid=20155) INFO 12-15 15:54:40 [core.py:445] init engine (profile, create kv cache, warmup model) took 23.55 s (compilation: 11.87 s)\n(EngineCore pid=20155) INFO 12-15 15:54:40 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=19909) INFO 12-15 15:54:40 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=19909) INFO 12-15 15:57:08 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=20155) INFO 12-15 15:57:08 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=20155) INFO 12-15 15:57:08 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=20155) INFO 12-15 15:57:08 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=20155) INFO 12-15 15:57:08 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n",
+   "seconds": 198.01960108196363,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:53:56+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 198.02059125900269
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:00:13+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp1-2-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(EngineCore pid=20709) INFO 12-15 15:57:34 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=20709) INFO 12-15 15:57:40 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/5b8fded5c8/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=20709) INFO 12-15 15:57:40 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.73 s\n(EngineCore pid=20709) INFO 12-15 15:57:41 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.26 s\n(EngineCore pid=20709) INFO 12-15 15:57:41 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 6.71 s in total\n(EngineCore pid=20709) INFO 12-15 15:57:42 [gpu_worker.py:866] Available KV cache memory: 51.4 GiB\n(EngineCore pid=20709) INFO 12-15 15:57:42 [kernel_warmup.py:298] JIT kernel warmup starting.\n(EngineCore pid=20709) INFO 12-15 15:57:42 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=20709) WARNING 12-15 15:57:42 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 20.46it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 19.86it/s]\nCapturing CUDA graphs (PIECEWISE):  42%|\u2588\u2588\u2588\u2588\u258f     | 8/19 [00:00<00:00, 16.49it/s]\nCapturing CUDA graphs (PIECEWISE):  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 11/19 [00:00<00:00, 18.05it/s]\nCapturing CUDA graphs (PIECEWISE):  68%|\u2588\u2588\u2588\u2588\u2588\u2588\u258a   | 13/19 [00:00<00:00, 18.17it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 18.30it/s]\nCapturing CUDA graphs (PIECEWISE):  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 18/19 [00:00<00:00, 19.35it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 19.13it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 47.85it/s]\nCapturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 10/11 [00:00<00:00, 48.28it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 48.29it/s]\n(EngineCore pid=20709) INFO 12-15 15:57:44 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.18 GiB\n(EngineCore pid=20709) INFO 12-15 15:57:44 [gpu_worker.py:1237] Free memory on device (78.48/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 15.09 GiB for consumed memory (weights + non-torch), 0.82 GiB for peak activation, and 0.18 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54835124634` (51.07 GiB) to fit into requested memory, or `--kv-cache-memory=66836430848` (62.25 GiB) to fully utilize gpu memory. Current kv cache memory in use is 51.4 GiB.\n(EngineCore pid=20709) INFO 12-15 15:57:44 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=20709) WARNING 12-15 15:57:45 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 10.18 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(EngineCore pid=20709) INFO 12-15 15:57:45 [extensible_kv_cache.py:710] Memory after warmup: 63.15 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.85 GiB allocated at peak, 0.96 GiB of torch reservation growth); 6536 KV cache blocks (51.06 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 26.79 GiB.\n(EngineCore pid=20709) INFO 12-15 15:57:45 [kv_cache_utils.py:1218] GPU KV cache size: 418,304 tokens, Maximum concurrency for 1,024 tokens per request: 408.50x\n(EngineCore pid=20709) INFO 12-15 15:57:45 [extensible_kv_cache.py:546] Extended KV cache to 6536 blocks (51.06 GiB).\n(EngineCore pid=20709) INFO 12-15 15:57:45 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.49 s (compilation: 6.71 s)\n(EngineCore pid=20709) INFO 12-15 15:57:45 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=20463) INFO 12-15 15:57:45 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=20463) INFO 12-15 16:00:13 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=20709) INFO 12-15 16:00:13 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=20709) INFO 12-15 16:00:13 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=20709) INFO 12-15 16:00:13 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=20709) INFO 12-15 16:00:13 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n",
+   "seconds": 184.01912595098838,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T15:57:14+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 184.0199956893921
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:03:49+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp1-3-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(EngineCore pid=21207) INFO 12-15 16:00:38 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=21207) INFO 12-15 16:00:44 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c060ec0162/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=21207) INFO 12-15 16:00:44 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.83 s\n(EngineCore pid=21207) INFO 12-15 16:00:44 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.26 s\n(EngineCore pid=21207) INFO 12-15 16:00:45 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 6.77 s in total\n(EngineCore pid=21207) INFO 12-15 16:00:45 [gpu_worker.py:866] Available KV cache memory: 51.4 GiB\n(EngineCore pid=21207) INFO 12-15 16:00:45 [kernel_warmup.py:298] JIT kernel warmup starting.\n(EngineCore pid=21207) INFO 12-15 16:00:45 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=21207) WARNING 12-15 16:00:45 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  11%|\u2588         | 2/19 [00:00<00:00, 19.52it/s]\nCapturing CUDA graphs (PIECEWISE):  21%|\u2588\u2588        | 4/19 [00:00<00:00, 19.50it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 19.43it/s]\nCapturing CUDA graphs (PIECEWISE):  42%|\u2588\u2588\u2588\u2588\u258f     | 8/19 [00:00<00:00, 19.57it/s]\nCapturing CUDA graphs (PIECEWISE):  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 11/19 [00:00<00:00, 20.29it/s]\nCapturing CUDA graphs (PIECEWISE):  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 14/19 [00:00<00:00, 20.26it/s]\nCapturing CUDA graphs (PIECEWISE):  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 17/19 [00:00<00:00, 20.75it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 20.79it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 48.18it/s]\nCapturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 10/11 [00:00<00:00, 48.68it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 48.74it/s]\n(EngineCore pid=21207) INFO 12-15 16:00:47 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.18 GiB\n(EngineCore pid=21207) INFO 12-15 16:00:47 [gpu_worker.py:1237] Free memory on device (78.48/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 15.09 GiB for consumed memory (weights + non-torch), 0.82 GiB for peak activation, and 0.18 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54835124634` (51.07 GiB) to fit into requested memory, or `--kv-cache-memory=66836430848` (62.25 GiB) to fully utilize gpu memory. Current kv cache memory in use is 51.4 GiB.\n(EngineCore pid=21207) INFO 12-15 16:00:48 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=21207) WARNING 12-15 16:00:48 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 10.18 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(EngineCore pid=21207) INFO 12-15 16:00:48 [extensible_kv_cache.py:710] Memory after warmup: 63.15 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.85 GiB allocated at peak, 0.96 GiB of torch reservation growth); 6536 KV cache blocks (51.06 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 26.79 GiB.\n(EngineCore pid=21207) INFO 12-15 16:00:48 [kv_cache_utils.py:1218] GPU KV cache size: 418,304 tokens, Maximum concurrency for 1,024 tokens per request: 408.50x\n(EngineCore pid=21207) INFO 12-15 16:00:48 [extensible_kv_cache.py:546] Extended KV cache to 6536 blocks (51.06 GiB).\n(EngineCore pid=21207) INFO 12-15 16:00:48 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.44 s (compilation: 6.77 s)\n(EngineCore pid=21207) INFO 12-15 16:00:49 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=20961) INFO 12-15 16:00:49 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=20961) INFO 12-15 16:03:49 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=21207) INFO 12-15 16:03:49 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=21207) INFO 12-15 16:03:49 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=21207) INFO 12-15 16:03:49 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=21207) INFO 12-15 16:03:49 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n",
+   "seconds": 216.02153735188767,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:00:18+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 216.02259993553162
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp1-b1-128x512-base",
+  "engine_args": {
+   "disable_log_stats": false,
+   "enable_chunked_prefill": false,
+   "enable_logging_iteration_details": true,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:04:58+00:00",
+  "gpu_indices": [
+   0
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp1-4-plugin-on-timer",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5094): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5095): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5096): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5097): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5098): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5099): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5100): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5101): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5102): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5103): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5104): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5105): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5106): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5107): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5108): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5109): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5110): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5111): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5112): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5113): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5114): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5115): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5116): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5117): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5118): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5119): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.21 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5120): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5121): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5122): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5123): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5124): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.2%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5125): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.0%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5126): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.0%\n(MainProcess pid=21475) INFO 12-15 16:04:57 [loggers.py:209] Engine 000: Iteration(5127): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 6.20 ms, GPU KV cache usage: 0.0%\nengine finished\n(MainProcess pid=21475) INFO 12-15 16:04:58 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=21721) INFO 12-15 16:04:58 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=21721) INFO 12-15 16:04:58 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=21721) INFO 12-15 16:04:58 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=21721) INFO 12-15 16:04:58 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n",
+   "seconds": 68.00837688380852,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:03:54+00:00",
+  "timer": true,
+  "timer_records": 5122,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 68.00930333137512
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:08:30+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp2-0-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(Worker_TP0 pid=22350) WARNING 12-15 16:05:37 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 20.83it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.23it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 19.66it/s]\nCapturing CUDA graphs (PIECEWISE):  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 11/19 [00:00<00:00, 19.51it/s]\nCapturing CUDA graphs (PIECEWISE):  68%|\u2588\u2588\u2588\u2588\u2588\u2588\u258a   | 13/19 [00:00<00:00, 19.45it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 18.89it/s]\nCapturing CUDA graphs (PIECEWISE):  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 17/19 [00:00<00:00, 18.74it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 20.14it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 49.27it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 50.27it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 50.09it/s]\n(Worker_TP1 pid=22351) INFO 12-15 16:05:39 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP1 pid=22351) INFO 12-15 16:05:39 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=22350) INFO 12-15 16:05:39 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP0 pid=22350) INFO 12-15 16:05:39 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=22350) INFO 12-15 16:05:39 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP1 pid=22351) INFO 12-15 16:05:39 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP0 pid=22350) WARNING 12-15 16:05:40 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 9.11 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(Worker_TP0 pid=22350) INFO 12-15 16:05:40 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(Worker_TP1 pid=22351) INFO 12-15 16:05:40 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(EngineCore pid=22127) INFO 12-15 16:05:40 [kv_cache_utils.py:1218] GPU KV cache size: 964,608 tokens, Maximum concurrency for 1,024 tokens per request: 942.00x\n(Worker_TP1 pid=22351) INFO 12-15 16:05:40 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(Worker_TP0 pid=22350) INFO 12-15 16:05:40 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(EngineCore pid=22127) INFO 12-15 16:05:40 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.69 s (compilation: 7.11 s)\n(EngineCore pid=22127) INFO 12-15 16:05:40 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=21924) INFO 12-15 16:05:41 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=21924) INFO 12-15 16:08:30 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=22127) INFO 12-15 16:08:30 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=22127) INFO 12-15 16:08:30 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=22127) INFO 12-15 16:08:30 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=22127) INFO 12-15 16:08:30 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n(EngineCore pid=22127) INFO 12-15 16:08:30 [multiproc_executor.py:615] [shutdown] Executor: waiting for worker exit count=2\n(Worker_TP0 pid=22350) INFO 12-15 16:08:30 [multiproc_executor.py:979] Parent process exited, terminating worker queues\n(EngineCore pid=22127) INFO 12-15 16:08:34 [multiproc_executor.py:622] [shutdown] Executor: all workers exited gracefully\n",
+   "seconds": 216.02269698074088,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:05:02+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 216.02353167533875
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:11:57+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp2-1-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(Worker_TP1 pid=23117) INFO 12-15 16:09:21 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(Worker_TP0 pid=23116) WARNING 12-15 16:09:21 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 21.31it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.58it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 20.56it/s]\nCapturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 12/19 [00:00<00:00, 20.42it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 20.34it/s]\nCapturing CUDA graphs (PIECEWISE):  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 18/19 [00:00<00:00, 21.80it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 21.54it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 49.08it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 50.24it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 50.05it/s]\n(Worker_TP0 pid=23116) INFO 12-15 16:09:27 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP0 pid=23116) INFO 12-15 16:09:27 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP1 pid=23117) INFO 12-15 16:09:27 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP1 pid=23117) INFO 12-15 16:09:27 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=23116) INFO 12-15 16:09:27 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP1 pid=23117) INFO 12-15 16:09:27 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP0 pid=23116) WARNING 12-15 16:09:28 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 9.11 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(Worker_TP0 pid=23116) INFO 12-15 16:09:28 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(Worker_TP1 pid=23117) INFO 12-15 16:09:28 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(EngineCore pid=22893) INFO 12-15 16:09:28 [kv_cache_utils.py:1218] GPU KV cache size: 964,608 tokens, Maximum concurrency for 1,024 tokens per request: 942.00x\n(Worker_TP1 pid=23117) INFO 12-15 16:09:28 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(Worker_TP0 pid=23116) INFO 12-15 16:09:28 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(EngineCore pid=22893) INFO 12-15 16:09:28 [core.py:445] init engine (profile, create kv cache, warmup model) took 23.43 s (compilation: 11.89 s)\n(EngineCore pid=22893) INFO 12-15 16:09:28 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=22690) INFO 12-15 16:09:29 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=22690) INFO 12-15 16:11:57 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=22893) INFO 12-15 16:11:57 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=22893) INFO 12-15 16:11:57 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=22893) INFO 12-15 16:11:57 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=22893) INFO 12-15 16:11:57 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n(EngineCore pid=22893) INFO 12-15 16:11:57 [multiproc_executor.py:615] [shutdown] Executor: waiting for worker exit count=2\n(Worker_TP0 pid=23116) INFO 12-15 16:11:57 [multiproc_executor.py:979] Parent process exited, terminating worker queues\n(EngineCore pid=22893) INFO 12-15 16:12:00 [multiproc_executor.py:622] [shutdown] Executor: all workers exited gracefully\n",
+   "seconds": 206.0198566187173,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:08:38+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 206.02087211608887
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:15:08+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp2-2-plugin-off",
+  "plugin": "off",
+  "probe_active_in_front_end": false,
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(Worker_TP0 pid=23976) WARNING 12-15 16:12:36 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 21.55it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.75it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 20.77it/s]\nCapturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 12/19 [00:00<00:00, 20.17it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 19.63it/s]\nCapturing CUDA graphs (PIECEWISE):  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 17/19 [00:00<00:00, 19.45it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 20.81it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  55%|\u2588\u2588\u2588\u2588\u2588\u258d    | 6/11 [00:00<00:00, 50.57it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 51.47it/s]\n(Worker_TP1 pid=23977) INFO 12-15 16:12:39 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP1 pid=23977) INFO 12-15 16:12:39 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=23976) INFO 12-15 16:12:39 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP0 pid=23976) INFO 12-15 16:12:39 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP1 pid=23977) INFO 12-15 16:12:39 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP0 pid=23976) INFO 12-15 16:12:39 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP1 pid=23977) INFO 12-15 16:12:40 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(Worker_TP0 pid=23976) WARNING 12-15 16:12:40 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 9.11 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(Worker_TP0 pid=23976) INFO 12-15 16:12:40 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(EngineCore pid=23753) INFO 12-15 16:12:40 [kv_cache_utils.py:1218] GPU KV cache size: 964,608 tokens, Maximum concurrency for 1,024 tokens per request: 942.00x\n(Worker_TP1 pid=23977) INFO 12-15 16:12:40 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(Worker_TP0 pid=23976) INFO 12-15 16:12:40 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(EngineCore pid=23753) INFO 12-15 16:12:40 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.35 s (compilation: 6.86 s)\n(EngineCore pid=23753) INFO 12-15 16:12:40 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=23550) INFO 12-15 16:12:40 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=23550) INFO 12-15 16:15:08 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=23753) INFO 12-15 16:15:08 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=23753) INFO 12-15 16:15:08 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=23753) INFO 12-15 16:15:08 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=23753) INFO 12-15 16:15:08 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n(EngineCore pid=23753) INFO 12-15 16:15:08 [multiproc_executor.py:615] [shutdown] Executor: waiting for worker exit count=2\n(Worker_TP0 pid=23976) INFO 12-15 16:15:08 [multiproc_executor.py:979] Parent process exited, terminating worker queues\n(EngineCore pid=23753) INFO 12-15 16:15:12 [multiproc_executor.py:622] [shutdown] Executor: all workers exited gracefully\n(MainProcess pid=23550) WARNING 12-15 16:15:13 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1\n(MainProcess pid=23550) WARNING 12-15 16:15:13 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 23753\n",
+   "seconds": 192.02046131622046,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:12:04+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 192.02134108543396
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:18:42+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp2-3-plugin-on",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(Worker_TP1 pid=24727) INFO 12-15 16:15:50 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.\n(Worker_TP0 pid=24726) WARNING 12-15 16:15:50 [deep_gemm.py:184] DeepGEMM kernels are disabled: DeepGEMM's JIT needs nvcc 12.9 or newer, found 12.8 at /usr/local/cuda/bin/nvcc. Set CUDA_HOME to a newer CUDA toolkit to enable them.\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 3/19 [00:00<00:00, 21.78it/s]\nCapturing CUDA graphs (PIECEWISE):  32%|\u2588\u2588\u2588\u258f      | 6/19 [00:00<00:00, 20.88it/s]\nCapturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 9/19 [00:00<00:00, 20.68it/s]\nCapturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 12/19 [00:00<00:00, 20.29it/s]\nCapturing CUDA graphs (PIECEWISE):  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15/19 [00:00<00:00, 20.12it/s]\nCapturing CUDA graphs (PIECEWISE):  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 18/19 [00:00<00:00, 21.55it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 21.43it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/11 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  45%|\u2588\u2588\u2588\u2588\u258c     | 5/11 [00:00<00:00, 48.04it/s]\nCapturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 10/11 [00:00<00:00, 49.13it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 48.77it/s]\n(Worker_TP1 pid=24727) INFO 12-15 16:15:52 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP1 pid=24727) INFO 12-15 16:15:52 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=24726) INFO 12-15 16:15:52 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.16 GiB\n(Worker_TP0 pid=24726) INFO 12-15 16:15:52 [gpu_worker.py:1237] Free memory on device (77.42/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.55 GiB for consumed memory (weights + non-torch), 0.46 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=63339075994` (58.99 GiB) to fit into requested memory, or `--kv-cache-memory=74199465984` (69.1 GiB) to fully utilize gpu memory. Current kv cache memory in use is 59.29 GiB.\n(Worker_TP0 pid=24726) INFO 12-15 16:15:53 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP1 pid=24727) INFO 12-15 16:15:53 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(Worker_TP1 pid=24727) INFO 12-15 16:15:53 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(Worker_TP0 pid=24726) WARNING 12-15 16:15:53 [extensible_kv_cache.py:679] gpu_memory_utilization=0.85 caps this instance at 67.3 GiB, keeping 9.11 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.\n(Worker_TP0 pid=24726) INFO 12-15 16:15:53 [extensible_kv_cache.py:710] Memory after warmup: 69.64 GiB free, 0.06 GiB committed to the KV cache, 0.69 GiB kept for transient activations (0.62 GiB allocated at peak, 0.69 GiB of torch reservation growth); 15072 KV cache blocks (58.88 GiB) fit within the requested 67.3 GiB. Torch may reserve up to 18.0 GiB.\n(EngineCore pid=24503) INFO 12-15 16:15:53 [kv_cache_utils.py:1218] GPU KV cache size: 964,608 tokens, Maximum concurrency for 1,024 tokens per request: 942.00x\n(Worker_TP1 pid=24727) INFO 12-15 16:15:53 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(Worker_TP0 pid=24726) INFO 12-15 16:15:53 [extensible_kv_cache.py:546] Extended KV cache to 15072 blocks (58.88 GiB).\n(EngineCore pid=24503) INFO 12-15 16:15:53 [core.py:445] init engine (profile, create kv cache, warmup model) took 10.60 s (compilation: 7.04 s)\n(EngineCore pid=24503) INFO 12-15 16:15:54 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=24300) INFO 12-15 16:15:54 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\nengine finished\n(MainProcess pid=24300) INFO 12-15 16:18:42 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=24503) INFO 12-15 16:18:42 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=24503) INFO 12-15 16:18:42 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=24503) INFO 12-15 16:18:42 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=24503) INFO 12-15 16:18:42 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n(EngineCore pid=24503) INFO 12-15 16:18:42 [multiproc_executor.py:615] [shutdown] Executor: waiting for worker exit count=2\n(Worker_TP0 pid=24726) INFO 12-15 16:18:42 [multiproc_executor.py:979] Parent process exited, terminating worker queues\n(EngineCore pid=24503) INFO 12-15 16:18:46 [multiproc_executor.py:622] [shutdown] Executor: all workers exited gracefully\n",
+   "seconds": 214.0206016371958,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:15:16+00:00",
+  "timer": false,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 214.02141952514648
+ },
+ {
+  "config": "l1-v035-llama31-8b-tp2-b1-128x512-base",
+  "engine_args": {
+   "disable_log_stats": false,
+   "distributed_executor_backend": "mp",
+   "enable_chunked_prefill": false,
+   "enable_logging_iteration_details": true,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "gpu_memory_utilization": 0.85,
+   "max_model_len": 1024,
+   "max_num_batched_tokens": 8192,
+   "max_num_seqs": 64
+  },
+  "finished_utc": "2026-12-15T16:19:49+00:00",
+  "gpu_indices": [
+   0,
+   1
+  ],
+  "gpu_memory_used_mb_after": [
+   478,
+   478
+  ],
+  "label": "v035-tp2-4-plugin-on-timer",
+  "plugin": "on",
+  "probe_active_in_front_end": true,
+  "probe_problems": [],
+  "process": {
+   "exit_code": 0,
+   "finished": true,
+   "output_tail": "(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5100): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5101): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5102): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5103): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5104): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5105): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5106): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5107): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5108): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5109): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5110): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5111): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5112): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5113): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5114): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5115): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5116): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5117): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5118): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5119): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5120): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5121): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.13 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5122): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5123): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5124): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.1%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5125): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.0%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5126): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.0%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5127): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, iteration elapsed time: 4.12 ms, GPU KV cache usage: 0.0%\n(MainProcess pid=25066) INFO 12-15 16:19:49 [loggers.py:209] Engine 000: Iteration(5128): 1 context requests, 128 context tokens, 0 generation requests, 0 generation tokens, iteration elapsed time: 7.20 ms, GPU KV cache usage: 0.0%\nengine finished\n(MainProcess pid=25066) INFO 12-15 16:19:49 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(EngineCore pid=25269) INFO 12-15 16:19:49 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=25269) INFO 12-15 16:19:49 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=25269) INFO 12-15 16:19:49 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=25269) INFO 12-15 16:19:49 [core.py:1797] [shutdown] EngineCore: exiting busy loop\n(EngineCore pid=25269) INFO 12-15 16:19:49 [multiproc_executor.py:615] [shutdown] Executor: waiting for worker exit count=2\n(Worker_TP0 pid=25492) INFO 12-15 16:19:49 [multiproc_executor.py:979] Parent process exited, terminating worker queues\n(EngineCore pid=25269) INFO 12-15 16:19:53 [multiproc_executor.py:622] [shutdown] Executor: all workers exited gracefully\n(MainProcess pid=25066) WARNING 12-15 16:19:54 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1\n(MainProcess pid=25066) WARNING 12-15 16:19:54 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 25269\n",
+   "seconds": 66.00844513997436,
+   "timed_out": false
+  },
+  "started_utc": "2026-12-15T16:18:50+00:00",
+  "timer": true,
+  "timer_records": 5123,
+  "vllm_version": "0.35.0",
+  "wall_seconds": 66.00932598114014
+ }
+]

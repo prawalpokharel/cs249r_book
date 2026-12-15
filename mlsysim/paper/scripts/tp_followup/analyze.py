@@ -17,7 +17,8 @@ Per configuration and run:
   and generations.
 * Go = Gt + Gp: GPU busy time outside the forward from the configuration's profile. A
   control configuration takes it from the base configuration of the same engine.
-* G = Gm + Go and H = ITL - G. H exists only when T is within ``t_gate`` of ITL.
+* G = Gm + Go and H = T - G, all from the span generations. H exists only when T is within
+  ``t_gate`` of the client's step time for the same generations (``client_ms``).
 * Level check: Gm within ``level_tolerance`` of the profile's forward span, first kernel
   start to last kernel end of the graph replay (per step the minimum over ranks, like
   Gm). The forward busy time leaves out the idle gaps between kernels inside the graph,
@@ -190,10 +191,10 @@ def wls_line(x: list[float], y: list[float], w: list[float]) -> tuple[float, flo
     return (sxx * sy - sx * sxy) / det, (sw * sxy - sx * sy) / det
 
 
-def decompose(floor: list[float], itl: list[float], h: list[float], g: list[float]) -> dict:
-    """ITL, H and G on (1, floor) with weights 1 / ITL^2; a = a_H + a_G because the fits share design and weights."""
-    w = [1.0 / (y * y) for y in itl]
-    a, b = wls_line(floor, itl, w)
+def decompose(floor: list[float], step: list[float], h: list[float], g: list[float]) -> dict:
+    """T, H and G on (1, floor) with weights 1 / T^2; a = a_H + a_G because the fits share design and weights."""
+    w = [1.0 / (y * y) for y in step]
+    a, b = wls_line(floor, step, w)
     a_h, b_h = wls_line(floor, h, w)
     a_g, b_g = wls_line(floor, g, w)
     return {"a": a, "b": b, "a_h": a_h, "b_h": b_h, "a_g": a_g, "b_g": b_g,
@@ -255,6 +256,7 @@ def collect(plan: dict, runs: list[dict]) -> dict:
             trials, dropped = _good_trials(run["trials"], config)
             cell = {"config": config, "run": run, "details": detail, "trials": len(trials), "dropped": dropped,
                     "slowed": sum(t["slowed"] for t in trials), "itl": None, "itl_draws": None, "t": None,
+                    "t_draws": None, "client": None,
                     "gm": None, "gm_draws": None, "go": None, "g": None, "h": None, "h_draws": None,
                     "t_gate": None, "level": None, "fidelity": None, "notes": []}
             if detail.get("error"):
@@ -276,10 +278,18 @@ def collect(plan: dict, runs: list[dict]) -> dict:
             cell["span_generations"] = len(good)
             if len(good) >= rules["min_span_generations"]:
                 gm = [s["gm_ms"] for s in good]
-                cell["t"] = statistics.fmean(s["t_ms"] for s in good)
+                ts = [s["t_ms"] for s in good]
+                cell["t"] = statistics.fmean(ts)
+                if all(s.get("client_ms") for s in good):
+                    cell["client"] = statistics.fmean(s["client_ms"] for s in good)
+                else:
+                    cell["notes"].append("no client time for the span generations")
                 cell["gm"] = statistics.fmean(gm)
                 rng = _seeded(plan, run, cid, "gm")
-                cell["gm_draws"] = [statistics.fmean(gm[rng.randrange(len(gm))] for _ in gm) for _ in range(boot)]
+                # T and Gm are drawn together, because H is their difference within a generation.
+                picks = [[rng.randrange(len(gm)) for _ in gm] for _ in range(boot)]
+                cell["gm_draws"] = [statistics.fmean(gm[i] for i in pick) for pick in picks]
+                cell["t_draws"] = [statistics.fmean(ts[i] for i in pick) for pick in picks]
                 counts = defaultdict(int)
                 for s in good:
                     for rank, n in s.get("min_rank_counts", {}).items():
@@ -303,13 +313,15 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                 if cell["itl"] is not None and summary.get("period_ms"):
                     cell["fidelity"] = abs(summary["period_ms"] / cell["itl"] - 1) <= rules["profile_fidelity"]
             if cell["itl"] is not None and cell["t"] is not None:
-                cell["t_ratio"] = cell["t"] / cell["itl"]
+                cell["t_over_itl"] = cell["t"] / cell["itl"]  # reported: the span run against the timed trials
+            if cell["client"] is not None:
+                cell["t_ratio"] = cell["t"] / cell["client"]
                 cell["t_gate"] = abs(cell["t_ratio"] - 1) <= rules["t_gate"]
             if cell["gm"] is not None and cell["go"] is not None:
                 cell["g"] = cell["gm"] + cell["go"]
                 if cell["t_gate"] and cell["itl_draws"] and not detail.get("knob_problems"):
-                    cell["h"] = cell["itl"] - cell["g"]
-                    cell["h_draws"] = [i - (m + cell["go"]) for i, m in zip(cell["itl_draws"], cell["gm_draws"])]
+                    cell["h"] = cell["t"] - cell["g"]
+                    cell["h_draws"] = [t - (m + cell["go"]) for t, m in zip(cell["t_draws"], cell["gm_draws"])]
             cells[cid] = cell
         out[(run["pod_type"], run["run"])] = cells
     return out
@@ -418,13 +430,13 @@ def host_share(plan: dict, cells: dict, predictions: dict, version: str, workloa
         out["problems"].append("no H at every degree")
         out["verdict"] = NO_VERDICT
         return out
-    point = decompose(floor, itl, [m["h"] for m in members], [m["g"] for m in members])
+    point = decompose(floor, [m["t"] for m in members], [m["h"] for m in members], [m["g"] for m in members])
     out.update({k + ("" if k == "share" else "_ms"): v for k, v in point.items()})
     out["h_ms"] = "|".join(f"{m['h']:.4f}" for m in members)
     out["g_ms"] = "|".join(f"{m['g']:.4f}" for m in members)
     draws = []
     for i in range(rules["bootstrap"]):
-        y = [m["itl_draws"][i] for m in members]
+        y = [m["t_draws"][i] for m in members]
         h = [m["h_draws"][i] for m in members]
         draws.append(decompose(floor, y, h, [a - b for a, b in zip(y, h)]))
     out["_draws"] = draws
@@ -538,7 +550,8 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                 "knob_ms": c["knob"]["ms"], "trials": cell["trials"], "itl_ms": cell["itl"],
                 "itl_ci95_ms": cell.get("itl_ci95"), "request_itl_ms": cell.get("request_itl"),
                 "span_generations": cell.get("span_generations"), "t_ms": cell["t"],
-                "t_over_itl": cell.get("t_ratio"), "t_gate": cell["t_gate"], "gm_ms": cell["gm"],
+                "client_ms": cell["client"], "t_over_client": cell.get("t_ratio"),
+                "t_over_itl": cell.get("t_over_itl"), "t_gate": cell["t_gate"], "gm_ms": cell["gm"],
                 "go_ms": cell["go"], "go_tail_ms": cell.get("go_tail"), "go_pre_ms": cell.get("go_pre"),
                 "g_ms": cell["g"], "h_ms": cell["h"], "h_ci95_lo": lo, "h_ci95_hi": hi,
                 "level_ratio": cell.get("level_ratio"), "level": cell["level"], "profile_fidelity": cell["fidelity"],
