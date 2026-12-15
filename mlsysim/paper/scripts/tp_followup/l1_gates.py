@@ -210,7 +210,7 @@ def gate_overhead(plan: dict, records: list[dict], field: str, on, off) -> tuple
 def gate_profiles(plan: dict, profiles: list[dict]) -> tuple[bool, dict]:
     wanted = {c["id"] for c in plan["configs"] if c["profile"]}
     good = {p["config_id"] for p in profiles if p.get("summary") and not p.get("error")}
-    return wanted == good, {"missing_or_failed": sorted(wanted - good)}
+    return bool(wanted) and wanted <= good, {"missing_or_failed": sorted(wanted - good)}
 
 
 def gate_path(pod: dict | None) -> tuple[bool, dict]:

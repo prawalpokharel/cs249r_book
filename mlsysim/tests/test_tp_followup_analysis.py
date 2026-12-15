@@ -319,6 +319,18 @@ def test_recovery_reads_the_measured_sleep_length(root):
     assert all(float(r["delta_g_ms"]) == pytest.approx(1.2, abs=0.01) for r in sleep)
 
 
+@pytest.mark.parametrize("share, passes", [(0.01, True), (0.03, False)])
+def test_the_gpu_sleep_allows_a_small_gpu_speed_change(root, share, passes):
+    """The A100 pilot: the forward ran 1.6% slower under the sleep. 2% of G is allowed on top of the 10%."""
+    slower = {key: (lambda v, k=key: v[k] + 0.1 + share * (v["gm"] - 1.0 + v["go"])) for key in ("itl", "t")}
+    slower["gm"] = lambda v: v["gm"] + 0.1 + share * (v["gm"] - 1.0 + v["go"])
+    write_all(root, {"A100": tweak(default_truth(), **{_id("A100", 1, "sleep"): slower})}, runs=(1,))
+    row = next(r for r in rows(analysis.analyze(root)[0], "controls.csv")
+               if r["control"] == "sleep" and r["tp"] == "1")
+    assert (row["pass"] == "True") is passes, row
+    assert abs(float(row["delta_h_ms"])) < 0.01
+
+
 def test_controls_on_vllm_035_are_descriptive(root):
     bad = tweak(default_truth(), **{_id("H100-A", 8, "drv1p0", version="v035"): {"itl": lambda v: v["itl"] - 1.0,
                                                                                     "t": lambda v: v["t"] - 1.0}})

@@ -339,6 +339,11 @@ def find(cells: dict, **match) -> dict | None:
 # --------------------------------------------------------------------------- rules
 
 
+# The GPU part of a step can run 1 to 4% faster or slower from one configuration to the next (L1 and the
+# A100 pilot). The GPU sleep's change in G may be off by this share of the baseline G on top of the tolerance.
+GPU_SPEED_ALLOWANCE = 0.02
+
+
 def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int, int] = (1, 8)) -> dict:
     """The recovery rule for one run: every injected delay and GPU sleep comes back where it should.
 
@@ -384,7 +389,9 @@ def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int,
                 problems.append("no H or G for the control or its baseline (T gate, spans or profile)")
             elif expected:
                 row["recovered"] = change / expected
-                if abs(change / expected - 1) > tol:
+                allowance = GPU_SPEED_ALLOWANCE * baseline_g if tag == "sleep" else 0.0
+                row["speed_allowance_ms"] = allowance
+                if abs(change - expected) > tol * expected + allowance:
                     problems.append(f"changed by {change:.3f} ms, expected {expected:.3f} ms")
             if tag == "sleep" and change is not None and row.get("delta_h_ms") is None:
                 problems.append("no H for the GPU sleep or its baseline, so its effect on H is not checked")

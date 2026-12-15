@@ -248,6 +248,10 @@ def test_jobs_follow_the_plan_order(launch, plan):
     assert chosen and all(c["workload"] == "llama31_8b" and c["tp"] in (1, 8) for c in chosen)
     only = launch.plan_jobs(plan, "run", ["H100-A"], [2], "T", version="v064")
     assert len(only) == 1 and not only[0]["all_configs"] and all("-v064-" in c for c in only[0]["configs"])
+    for job in launch.plan_jobs(plan, "pilot", list(plan["pod_types"]), [1], "T"):
+        # Without a list the pod measures everything its type has, as the A100 pilot did.
+        everything = [c["id"] for c in plan["configs"] if c["pod_type"] == job["pod_type"]]
+        assert not job["all_configs"] and len(job["configs"]) < len(everything)
     l1 = json.loads((DATA / "l1-plan.json").read_text())
     jobs = launch.plan_jobs(l1, "l1", [], [], "T")
     assert [j["name"] for j in jobs] == ["l1-l1-T-run1"] and len(jobs[0]["configs"]) == 32

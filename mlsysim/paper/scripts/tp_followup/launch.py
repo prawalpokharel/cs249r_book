@@ -294,7 +294,8 @@ def plan_jobs(plan: dict, stage: str, pod_types: list[str], runs: list[int], sta
         for run in runs or range(1, (1 if stage != "run" else plan["repeats"]) + 1):
             name = "-".join(p for p in ("" if stage == "run" else stage, pod_type.lower(), stamp, f"run{run}") if p)
             jobs.append({"pod_type": pod_type, "run": run, "name": name, "configs": configs,
-                         "all_configs": len(configs) == len(stage_configs(plan, pod_type, stage))})
+                         # The pod measures its type's whole plan unless it is given a list, so a pilot needs one.
+                         "all_configs": len(configs) == len(stage_configs(plan, pod_type, "run"))})
     return jobs
 
 
@@ -619,7 +620,7 @@ def run_pod(launch: Launch, job: dict, candidate: dict, index: int, state: dict)
             record["fetched"] = fetch_run(target, job["name"], launch.runs_root / job["name"], raw_dir,
                                           args.fetch_minutes, args.trace_minutes)
             state["keep"] = False
-            if args.stage == "l1":  # the guard's delete, asked for now, as the first test's rehearsal did
+            if args.stage in ("l1", "pilot"):  # the guard's delete, asked for now, as the first test's rehearsal did
                 record["self_delete"] = (vast if provider == "vast" else pods).rehearse_self_delete(api, pod_id,
                                                                                                     target)
         else:
