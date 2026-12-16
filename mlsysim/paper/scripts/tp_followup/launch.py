@@ -1198,7 +1198,8 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("--data", type=Path, default=DATA, help=argparse.SUPPRESS)
         sub.add_argument("--stage", choices=sorted(STAGES), default="run")
         sub.add_argument("--fetch-minutes", type=float, default=10, help="time to copy a run's summary files")
-        sub.add_argument("--trace-minutes", type=float, default=20, help="time to copy a run's raw traces")
+        sub.add_argument("--trace-minutes", type=float, default=80,
+                         help="time to copy a run's raw traces. The pod also waits this long for a lost launcher")
         sub.add_argument("--ssh-key", default=str(Path("~/.ssh/id_ed25519").expanduser()))
 
     def chosen(sub):

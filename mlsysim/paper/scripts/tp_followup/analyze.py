@@ -54,12 +54,13 @@ MANIFEST_SCHEMA = "mlsysim-tp-followup-manifest/1"
 RECORD_SCHEMA = "mlsysim-tp-followup-trial/1"
 FILES = ("trials.jsonl", "spans.jsonl", "profiles.jsonl")
 OUTPUTS = ("steps.csv", "host_share.csv", "controls.csv", "device_gap.csv", "versions.csv", "anchors.csv",
-           "profiles.csv", "first_test.csv")
+           "profiles.csv", "first_test.csv", "report.txt")
 F1_DEGREES = (2, 4, 8)
 GAP_PODS = ("A100", "H200")
 DESCRIPTIVE_PODS = ("H100-B",)  # F1 reports its decomposition with no verdict
 REFERENCE_POD = "H100-A"
 NO_VERDICT = "no verdict"
+NOT_RUN = "not run"
 
 
 # --------------------------------------------------------------------------- loading
@@ -233,6 +234,25 @@ def base_of(plan: dict, config: dict) -> str | None:
     return None
 
 
+def missing_notes(run: dict, cid: str, detail: dict) -> list[str]:
+    """Why a configuration has no data or less of it: failed trials, an engine that failed, or no record at all."""
+    def last_line(text) -> str:
+        return (str(text).strip().splitlines() or [""])[-1][:160]
+
+    notes, records = [], [r for r in run["trials"] if r.get("config_id") == cid]
+    failed = [r for r in records if r.get("status") != "ok"]
+    if failed:
+        notes.append(f"{len(failed)} failed trials, the last: {last_line(failed[-1].get('error') or 'no reason')}")
+    engine = detail.get("engine") or {}
+    if engine.get("error"):
+        notes.append("engine failed: " + last_line(engine["error"]))
+    if engine.get("probe_problems"):
+        notes.append("probe check failed: " + last_line(engine["probe_problems"]))
+    if not records:
+        notes.append("not measured in this run")
+    return notes
+
+
 def collect(plan: dict, runs: list[dict]) -> dict:
     """{(pod_type, run index): {config id: cell}} with point values and bootstrap draws."""
     rules, boot = plan["rules"], plan["rules"]["bootstrap"]
@@ -259,6 +279,7 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                     "t_draws": None, "client": None, "g_median": None, "h_median": None,
                     "gm": None, "gm_draws": None, "go": None, "g": None, "h": None, "h_draws": None,
                     "t_gate": None, "level": None, "fidelity": None, "notes": []}
+            cell["notes"] += missing_notes(run, cid, detail)
             if detail.get("error"):
                 cell["notes"].append("engine error: " + detail["error"].strip().splitlines()[-1][:160])
             if detail.get("knob_problems"):
@@ -300,8 +321,9 @@ def collect(plan: dict, runs: list[dict]) -> dict:
             own = profiles.get(cid)
             source = own if config["profile"] else profiles.get(base_of(plan, config))
             summary = (source or {}).get("summary") or {}
-            if source is not None and not summary:
-                cell["notes"].append("profile failed")
+            if cell["itl"] is not None and summary.get("outside_ms") is None:
+                cell["notes"].append("no profile summary, so no Go, G or H" + (
+                    f" ({summary['error']})" if summary.get("error") else ""))
             if summary.get("outside_ms") is not None:
                 cell["go"], cell["go_tail"], cell["go_pre"] = (summary["outside_ms"], summary.get("outside_tail_ms"),
                                                                summary.get("outside_pre_ms"))
@@ -320,7 +342,9 @@ def collect(plan: dict, runs: list[dict]) -> dict:
             if cell["gm"] is not None and cell["go"] is not None:
                 cell["g"] = cell["gm"] + cell["go"]
                 cell["g_median"] = statistics.median(gm) + cell["go"]  # medians: the recovery rule alone uses them
-                if cell["t_gate"] and cell["itl_draws"] and not detail.get("knob_problems"):
+                if detail.get("knob_problems") is None and cell["itl"] is not None:
+                    cell["notes"].append("no knob check recorded, so no H")
+                if cell["t_gate"] and cell["itl_draws"] and detail.get("knob_problems") == []:
                     cell["h"] = cell["t"] - cell["g"]
                     cell["h_median"] = statistics.median(t - m for t, m in zip(ts, gm)) - cell["go"]
                     cell["h_draws"] = [t - (m + cell["go"]) for t, m in zip(cell["t_draws"], cell["gm_draws"])]
@@ -427,6 +451,7 @@ def host_share(plan: dict, cells: dict, predictions: dict, version: str, workloa
             out["problems"].append(f"TP {k}: level check " + ("failed" if m["level"] is False else "has no data"))
     itl = [m["itl"] for m in members]
     out["itl_ms"] = "|".join("" if v is None else f"{v:.4f}" for v in itl)
+    out["t_ms"] = "|".join("" if m["t"] is None else f"{m['t']:.4f}" for m in members)
     out["floor_ms"] = "|".join(f"{v:.4f}" for v in floor)
     if any(v is None for v in itl):
         out["problems"].append("no ITL at every degree")
@@ -530,8 +555,8 @@ def _csv(rows: list[dict], columns: list[str] | None = None) -> str:
 
 STEP_COLUMNS = ["id", "pod_type", "run", "version", "workload", "tp", "batch", "prompt_tokens", "output_tokens",
                 "block", "knob", "knob_ms", "trials", "itl_ms", "itl_ci95_ms", "request_itl_ms", "span_generations",
-                "t_ms", "t_over_itl", "t_gate", "gm_ms", "go_ms", "go_tail_ms", "go_pre_ms", "g_ms", "h_ms",
-                "h_ci95_lo", "h_ci95_hi", "level_ratio", "level", "profile_fidelity", "min_rank", "slowed_trials",
+                "t_ms", "client_ms", "t_over_client", "t_over_itl", "t_gate", "gm_ms", "go_ms", "go_tail_ms", "go_pre_ms", "g_ms", "h_ms",
+                "h_ci95_lo", "h_ci95_hi", "g_median_ms", "h_median_ms", "level_ratio", "level", "profile_fidelity", "min_rank", "slowed_trials",
                 "cpu_loop_s", "cpu_model", "p0_floor_ms", "p2_composed_ms", "measured_over_p2", "notes"]
 
 
@@ -563,6 +588,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                 "client_ms": cell["client"], "t_over_client": cell.get("t_ratio"),
                 "t_over_itl": cell.get("t_over_itl"), "t_gate": cell["t_gate"], "gm_ms": cell["gm"],
                 "go_ms": cell["go"], "go_tail_ms": cell.get("go_tail"), "go_pre_ms": cell.get("go_pre"),
+                "g_median_ms": cell["g_median"], "h_median_ms": cell["h_median"],
                 "g_ms": cell["g"], "h_ms": cell["h"], "h_ci95_lo": lo, "h_ci95_hi": hi,
                 "level_ratio": cell.get("level_ratio"), "level": cell["level"], "profile_fidelity": cell["fidelity"],
                 "min_rank": cell.get("min_rank"), "slowed_trials": cell["slowed"],
@@ -610,6 +636,10 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             report.append(f"  {pod}: {verdict} (share by run: {shares})")
             share_rows.append({"pod_type": pod, "run": "all", "cell": "f1", "workload": "llama31_8b", "batch": 1,
                                "verdict": verdict})
+        else:
+            report.append(f"  {pod}: {NOT_RUN}")
+            share_rows.append({"pod_type": pod, "run": "all", "cell": "f1", "workload": "llama31_8b", "batch": 1,
+                               "verdict": NOT_RUN})
     for pod in ("H100-A", "H100-B"):
         for (p, index), cells in data.items():
             if p != pod:
@@ -636,10 +666,13 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             verdicts.append(gap["verdict"])
             gap_rows.append({"pod_type": pod, "reference": REFERENCE_POD, "run": index, **gap,
                              "problems": "; ".join(gap["problems"])})
+        ran = {p for p, _ in data}
         if verdicts:
             verdict = common_verdict(verdicts, plan["repeats"])
-            gap_rows.append({"pod_type": pod, "reference": REFERENCE_POD, "run": "all", "verdict": verdict})
-            report.append(f"  {pod}: {verdict} (by pair: {', '.join(verdicts)})")
+        else:  # runs on both sides but no common index leave no pair
+            verdict = "undetermined" if {pod, REFERENCE_POD} <= ran else NOT_RUN
+        gap_rows.append({"pod_type": pod, "reference": REFERENCE_POD, "run": "all", "verdict": verdict})
+        report.append(f"  {pod}: {verdict} (by pair: {', '.join(verdicts) or 'none'})")
 
     # ---- F2
     f2_values = [cells[rules["f2_config"]]["itl"] for (p, _), cells in data.items()
@@ -678,8 +711,9 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             row["ratio_ci95_lo"], row["ratio_ci95_hi"] = interval(draws)
             for name, side in (("v064", 0), ("v035", 1)):
                 cells_ = [p[side] for p in pairs]
-                row[f"{name}_h_ms"] = mean(c["h"] for c in cells_)
-                row[f"{name}_g_ms"] = mean(c["g"] for c in cells_)
+                for key in ("h", "g"):  # only the runs where both versions have it
+                    both = [p[side][key] for p in pairs if p[0][key] is not None and p[1][key] is not None]
+                    row[f"{name}_{key}_ms"], row[f"{key}_runs"] = mean(both), len(both)
                 row[f"{name}_over_p2"] = row[f"{name}_itl_ms"] / float(predictions[cells_[0]["config"]["id"]][
                     "p2_composed_ms"])
         version_rows.append(row)
@@ -699,16 +733,16 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                 if p != REFERENCE_POD:
                     continue
                 group = [cells[c["id"]] for c in members]
+                if version == "v035" and all(g["itl"] is None for g in group):
+                    continue  # F3 uses the runs that have 0.35.0
                 if any(g["itl"] is None for g in group):
                     verdicts.append(NO_VERDICT)
                     continue
                 boot = [[g["itl_draws"][i] for g in group] for i in range(rules["bootstrap"])]
                 per_run.append(first.q1_verdict(degrees, floor, [g["itl"] for g in group], boot))
                 verdicts.append(per_run[-1]["verdict"])
-            if not verdicts:
-                continue
             row = {"v064_id": f"q1-{version}-{workload}-b{batch}", "workload": workload, "batch": batch,
-                   "tag": f"q1 {version}", "runs": len(per_run), "q1_verdict": common_verdict(verdicts, plan["repeats"]),
+                   "tag": f"q1 {version}", "runs": len(per_run), "q1_verdict": common_verdict(verdicts, plan["repeats"]) if verdicts else NOT_RUN,
                    "q1_verdict_by_run": "|".join(verdicts)}
             for key in ("fixed_a_ms", "fixed_f", "fixed_max_rel_err", "proportional_max_rel_err", "fixed_a_ci95_lo",
                         "fixed_a_ci95_hi"):
@@ -771,6 +805,22 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                       if r["required"] and not r["pass"]]
             report.append(f"recovery {pod} run {index}: {'pass' if result['pass'] else 'FAIL'}"
                           + (" (" + "; ".join(failed) + ")" if failed else ""))
+    loops = {}
+    for pod in plan["pod_types"]:
+        times = [(c["details"].get("cpu_benchmark") or {}).get("seconds") for (p, _), cells in data.items()
+                 if p == pod for c in cells.values()]
+        times = [t for t in times if t]
+        if times:
+            loops[pod] = statistics.median(times)
+    if loops:
+        report.append("CPU loop, median over configurations: " + ", ".join(f"{p} {t:.3f} s" for p, t in loops.items())
+                      + (f". H100-B over H100-A: {loops['H100-B'] / loops['H100-A']:.3f}"
+                         if {"H100-A", "H100-B"} <= set(loops) else ""))
+    for (pod, index), cells in data.items():
+        lost = [cid for cid, c in cells.items() if c["itl"] is None]
+        if lost:
+            report.append(f"no step time, {pod} run {index}: {len(lost)} of {len(cells)} configurations "
+                          "(the reasons are in steps.csv, notes)")
     outputs = {
         "steps.csv": _csv(step_rows, STEP_COLUMNS),
         "host_share.csv": _csv(share_rows),
@@ -780,6 +830,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
         "anchors.csv": _csv(anchor_rows),
         "profiles.csv": _csv(profile_rows),
         "first_test.csv": _csv(first_rows),
+        "report.txt": "\n".join(report) + "\n",  # F2, the excluded runs and the recovery rule are only here
     }
     return outputs, "\n".join(report)
 

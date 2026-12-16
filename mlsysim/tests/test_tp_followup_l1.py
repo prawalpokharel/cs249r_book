@@ -510,13 +510,13 @@ def test_a_sampler_that_does_not_stop_is_killed(checks):
 PILOT_JOB = "pilot-a100-T-run1"
 
 
-def write_pilot(root: Path, gates, truth=None) -> Path:
+def write_pilot(root: Path, gates, truth=None, edit=None) -> Path:
     """A finished A100 pilot that passes every pilot gate: plan.json's 8B configurations at TP 1 and 8."""
     plan = json.loads((DATA / "plan.json").read_text())
     plan["rules"]["bootstrap"] = 100
     (root / "plan.json").write_text(json.dumps(plan))
     run_dir = synthetic.write_run(root, gates.pilot_plan(plan, "A100"), "A100", 1, truth or synthetic.default_truth(),
-                                  name=PILOT_JOB)
+                                  name=PILOT_JOB, edit=edit)
     (root / "pilot-runs").mkdir()
     run_dir = run_dir.rename(root / "pilot-runs" / PILOT_JOB)
     manifest = json.loads((run_dir / "manifest.json").read_text())
@@ -549,6 +549,7 @@ def test_a_good_pilot_passes_every_pilot_gate(gates, tmp_path, capsys):
 @pytest.mark.parametrize("breakage, gate", [
     ("recovery", "the recovery rule and level check pass on 0.6.4"),
     ("t_gate", "the T gate passes"),
+    ("trials", "the T gate passes"),
     ("collectives", "the bandwidth probe and collectives benchmark run"),
     ("environment", "the environments build"),
 ])
@@ -560,7 +561,14 @@ def test_each_pilot_breakage_fails_its_gate(gates, tmp_path, breakage, gate):
     if breakage == "t_gate":
         truth = synthetic.tweak(truth, **{"a100-v064-llama31-8b-tp1-b64-128x512-base": {
             "t": lambda v: v["itl"] * 1.02}})
-    run_dir = write_pilot(tmp_path, gates, truth)
+    lost = "a100-v064-llama31-8b-tp1-b64-128x512-base"
+
+    def edit(records, spans, profiles, details):
+        for r in records if breakage == "trials" else ():
+            if r["config_id"] == lost:
+                r.update(status="failed", error="boom")
+
+    run_dir = write_pilot(tmp_path, gates, truth, edit)
     if breakage == "collectives":
         manifest = json.loads((run_dir / "manifest.json").read_text())
         manifest["collectives"] = {}
@@ -572,6 +580,15 @@ def test_each_pilot_breakage_fails_its_gate(gates, tmp_path, breakage, gate):
         path.write_text(json.dumps(pod))
     outcome = {name: ok for name, ok, _detail in gates.gates(tmp_path, PILOT_JOB, "pilot")}
     assert [name for name, ok in outcome.items() if not ok] == [gate]
+
+
+def test_a_profile_without_its_times_fails_the_profile_gate(gates):
+    plan = {"configs": [{"id": "a", "profile": True}, {"id": "b", "profile": True}, {"id": "c", "profile": False}]}
+    good = [{"config_id": c, "summary": {"outside_ms": 0.3}} for c in ("a", "b", "extra")]
+    assert gates.gate_profiles(plan, good)[0]
+    for summary in ({"error": "fewer than two graph steps"}, {}, None):
+        assert gates.gate_profiles(plan, [good[0], {"config_id": "b", "summary": summary}]) == (
+            False, {"missing_or_failed": ["b"]})
 
 
 def test_the_pilot_slice_is_the_launchers(gates):

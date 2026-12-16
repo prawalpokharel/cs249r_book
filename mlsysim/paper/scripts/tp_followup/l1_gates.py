@@ -150,8 +150,11 @@ def gate_recovery_and_level(plan: dict, cells: dict, degrees: tuple[int, int] = 
 def gate_t(cells: dict) -> tuple[bool, dict]:
     """Every configuration without a knob, whose H is reported. The knob controls enter the recovery rule."""
     ratios = {cid: c.get("t_ratio") for cid, c in cells.items() if c["config"]["knob"]["kind"] == "none"}
-    return bool(ratios) and all(cells[cid]["t_gate"] is True for cid in ratios), {
-        "t_over_client": ratios, "t_over_itl": {cid: cells[cid].get("t_over_itl") for cid in ratios}}
+    # T is compared with the span run's own client time, so lost trials must be asked for by name.
+    missing = sorted(cid for cid, c in cells.items() if c["itl"] is None or c["t"] is None
+                     or (cid in ratios and c["g"] is not None and c["h"] is None))
+    return bool(ratios) and not missing and all(cells[cid]["t_gate"] is True for cid in ratios), {
+        "missing_trials_spans_or_h": missing, "t_over_client": ratios, "t_over_itl": {cid: cells[cid].get("t_over_itl") for cid in ratios}}
 
 
 def gate_machine(plan: dict, manifest: dict) -> tuple[bool, dict]:
@@ -209,7 +212,8 @@ def gate_overhead(plan: dict, records: list[dict], field: str, on, off) -> tuple
 
 def gate_profiles(plan: dict, profiles: list[dict]) -> tuple[bool, dict]:
     wanted = {c["id"] for c in plan["configs"] if c["profile"]}
-    good = {p["config_id"] for p in profiles if p.get("summary") and not p.get("error")}
+    good = {p["config_id"] for p in profiles
+            if not p.get("error") and (p.get("summary") or {}).get("outside_ms") is not None}
     return bool(wanted) and wanted <= good, {"missing_or_failed": sorted(wanted - good)}
 
 

@@ -92,7 +92,7 @@ def trial_record(config: dict, trial: int, warmup: bool, step_ms: float) -> dict
 
 
 def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str | None = None,
-              name: str | None = None, trials: int = 5, generations: int = 10) -> Path:
+              name: str | None = None, trials: int = 5, generations: int = 10, edit=None) -> Path:
     run_dir = root / "runs" / (name or f"{pod.lower()}-run{run}")
     run_dir.mkdir(parents=True)
     records, spans, profiles, details = [], [], [], {}
@@ -106,7 +106,8 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
             busy = t.get("busy_ms", 0.0) if g == 1 else 0.0  # one generation on a busy host
             spans.append({"config_id": config["id"], "generation": g, "decode_steps": 511, "other_steps": 2,
                           "t_ms": t["t"] * (1 + NOISE[g % 5] / 2) + busy,
-                          "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2) + busy, "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
+                          "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2) + busy,
+                          "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
                           "min_rank_counts": {str(config["tp"] - 1): 511}})
         if config["profile"]:
             profiles.append({"config_id": config["id"], "first_step": 224, "steps": 64, "summary": {
@@ -118,6 +119,8 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
                 "forward_categories_ms": {"gemm": t["span"] * 0.6, "collective": t["span"] * 0.2}}})
         details[config["id"]] = {"knob_problems": [], "cpu_benchmark": {"seconds": 0.5},
                                  **({"sleep_ms": t["sleep_ms"]} if t.get("sleep_ms") else {})}
+    if edit:  # lose or break data before it is hashed
+        edit(records, spans, profiles, details)
     files = {}
     for file, lines in (("trials.jsonl", records), ("spans.jsonl", spans), ("profiles.jsonl", profiles)):
         data = "".join(json.dumps(x, sort_keys=True) + "\n" for x in lines).encode()
@@ -265,6 +268,7 @@ def test_a_gpu_speed_change_between_trials_and_spans_leaves_h_alone(root):
     outputs, _ = analysis.analyze(root)
     one, two = ([r for r in rows(outputs, "steps.csv") if r["id"] == cid and r["run"] == run][0] for run in "12")
     assert two["t_gate"] == "True" and float(two["t_over_itl"]) < float(one["t_over_itl"])
+    assert float(two["t_over_client"]) == pytest.approx(float(two["t_ms"]) / float(two["client_ms"]), abs=1e-4)
     assert float(two["itl_ms"]) == pytest.approx(float(one["itl_ms"]))
     assert float(two["h_ms"]) == pytest.approx(float(one["h_ms"]), abs=1e-3)
 
@@ -473,6 +477,61 @@ def test_f3_and_f4(root):
 
 
 # --------------------------------------------------------------------------- inputs
+
+
+def test_lost_data_is_explained_in_the_results(root):
+    """Nothing disappears silently: failed trials, an empty profile and a missing knob check each leave a note."""
+    def lose(records, spans, profiles, details):
+        for r in records:
+            if r["config_id"] == _id("A100", 4):
+                r.update(status="failed", error="Traceback\nRuntimeError: boom")
+        for p in profiles:
+            if p["config_id"] == _id("A100", 8):
+                p["summary"] = {"error": "fewer than two graph steps"}
+        del details[_id("A100", 2)]["knob_problems"]
+
+    write_run(root, plan_of(root), "A100", 1, default_truth(), edit=lose)
+    outputs, report = analysis.analyze(root)
+    step = {r["id"]: r for r in rows(outputs, "steps.csv")}
+    for tp, words in ((4, "6 failed trials, the last: RuntimeError: boom"), (8, "fewer than two graph steps"),
+                      (2, "no knob check recorded")):
+        assert words in step[_id("A100", tp)]["notes"] and step[_id("A100", tp)]["h_ms"] == ""
+    assert "no step time, A100 run 1: 1 of 17 configurations" in report
+    assert f1_rows(outputs, "A100")["1"]["verdict"] == "no verdict"
+    assert outputs["report.txt"] == report + "\n"
+
+
+def test_missing_pod_types_and_gaps_are_reported_as_not_run(root):
+    write_run(root, plan_of(root), "H100-A", 1, default_truth())
+    outputs, report = analysis.analyze(root)
+    assert f1_rows(outputs, "A100")["all"]["verdict"] == "not run" and "  A100: not run" in report
+    assert {r["pod_type"]: r["verdict"] for r in rows(outputs, "device_gap.csv")} == {"A100": "not run", "H200": "not run"}
+    write_run(root, plan_of(root), "A100", 2, default_truth())  # both ran, but no run index is shared
+    gaps = {r["pod_type"]: r["verdict"] for r in rows(analysis.analyze(root)[0], "device_gap.csv")}
+    assert gaps == {"A100": "undetermined", "H200": "not run"}
+
+
+def test_version_h_compares_the_runs_where_both_versions_have_it(root):
+    new = _id("H100-A", 4, version="v035")
+    slow = default_truth(1.6, 1.9)
+    write_run(root, plan_of(root), "H100-A", 1, default_truth())
+    write_run(root, plan_of(root), "H100-A", 2, tweak(slow, **{new: {"t": lambda v: v["itl"] * 1.02}}))  # no H there
+    row = {r["v035_id"]: r for r in rows(analysis.analyze(root)[0], "versions.csv")}[new]
+    assert row["runs"] == "2" and row["h_runs"] == "1" and row["g_runs"] == "2"
+    assert float(row["v064_h_ms"]) == pytest.approx(float(row["v035_h_ms"]), abs=0.02)
+
+
+@pytest.mark.parametrize("without, verdict", [((2,), "undetermined"), ((1, 2), "not run")])
+def test_f3_uses_the_runs_that_have_vllm_035(root, without, verdict):
+    def drop(records, spans, profiles, details):
+        for lines in (records, spans, profiles):
+            lines[:] = [x for x in lines if "-v035-" not in x["config_id"]]
+
+    for run in (1, 2):
+        write_run(root, plan_of(root), "H100-A", run, default_truth(), edit=drop if run in without else None)
+    q1 = {r["v064_id"]: r for r in rows(analysis.analyze(root)[0], "versions.csv")}
+    assert q1["q1-v035-llama31_8b-b1"]["q1_verdict"] == verdict
+    assert q1["q1-v064-llama31_8b-b1"]["q1_verdict"] not in ("undetermined", "not run", "no verdict")
 
 
 def test_empty_data_folder_gives_headers_and_a_report(root):

@@ -11,8 +11,12 @@ also repeats the first test's main configuration on the same CPU model, and comp
 vLLM 0.6.4.post1 with vLLM 0.35.0 on one machine. Nothing in `../gpu-tp-decode/` is
 changed.
 
-Everything above "Results" was written before any run, including the rehearsal (L1),
-except the dated entries under "Changes after stage 1". It was committed and pushed
+Everything above "Results" was written before any declared run. The first version was
+written before any run, including the rehearsal (L1). The rehearsals then led to the
+changes listed under "Changes after stage 1". Changes 5 to 8 also edited the text of the
+sections they concern: the definition of H and the T gate (5), the recovery rule (6 and
+7), the share fit (5), and the gates and statistics (8). The first version is commit
+d87415d67a. It was committed and pushed
 together with `plan.json`, `l1-plan.json`,
 `predictions.csv` and `../../scripts/tp_followup/analyze.py` with its tests. Every run
 manifest records the plan's SHA-256, and the analysis refuses a run measured under
@@ -266,7 +270,7 @@ reported for profiles whose step period is within 10% of the timed step.
 Statistics follow the first test. Means are taken over trials per run, then over runs.
 Intervals are 95% bootstrap percentile intervals, from the 2.5th to the 97.5th
 percentile of 2,000 resamples. They draw trials within a run for ITL and span
-generations within a run for Gm. Each configuration's draws use their own generator,
+generations within a run for T and Gm, which are drawn together. Each configuration's draws use their own generator,
 seeded from 2208, the pod type, the run and the configuration. Profile times enter as
 measured.
 
@@ -282,7 +286,7 @@ A verdict is made per run, and a cell's verdict comes from its runs in this orde
 - **Fit.** T(k) = a + b x P0(k) over TP 2, 4 and 8, by least squares with weights
   1 / T(k)^2. H(k) and G(k) are fitted with the same design and weights, so
   a = a_H + a_G exactly. The first test's Q1 rule (relative error, f <= 1) is applied
-  too, and the results say whether its bound on f binds.
+  to ITL(k), as in the first test, and the results say whether its bound on f binds.
 - **Host share.** a_H / a with its bootstrap interval. "Mostly GPU" if the upper bound
   is below 0.5, "mostly host" if the lower bound is above 0.5, and "undetermined"
   otherwise.
@@ -376,7 +380,8 @@ bar, with the same configuration in the first test on the same GPU type
    - span counts match the engine's own step count, and no generation has probe
      errors;
    - the recovery rule and the level check pass on 0.6.4.post1;
-   - T is within 1% of the client's step time on every configuration without a knob;
+   - T is within 1% of the client's step time on every configuration without a knob, and
+     every configuration has its trials and span generations;
    - rank 0's step from E to Z agrees with vLLM 0.35.0's iteration timer within 1%
      in mean;
    - the plugin on or off (`VLLM_PLUGINS=""`, in four engines in the order on, off,
@@ -396,7 +401,8 @@ bar, with the same configuration in the first test on the same GPU type
    - the pod type's environments build;
    - every expected process has a heartbeat;
    - the recovery rule and the level check pass on 0.6.4.post1, at TP 1 and 8;
-   - T is within 1% of the client's step time on every configuration without a knob;
+   - T is within 1% of the client's step time on every configuration without a knob, and
+     every configuration has its trials and span generations;
    - profiles summarize on the machine;
    - the bandwidth probe runs on every GPU, and the collectives benchmark at TP 8;
    - the copy-back and self-deletion work.
@@ -524,6 +530,23 @@ I left the gate and its limit as they are.
    other change with a limit moves by 0.02 ms or less. **I chose this after I saw the
    pilot's result.** Every limit is as before, and the results keep the means.
 
+8. **A review before the last pilots.** On 2026-12-15 I had the analysis, the gates and the
+   launcher checked again, and ran the analysis on copies of the pilot data without
+   reading its verdicts. No limit or verdict rule changed. These gaps are closed:
+   - The T gate could pass with every timed trial of a configuration lost, and the
+     profile gate with an empty profile. Both now fail.
+   - H now needs a recorded knob check. Before, a missing check counted as a pass.
+   - A configuration without data now says why in `steps.csv`, and a pod type or a device
+     gap without runs is written as "not run".
+   - `versions.csv` takes H and G from the runs where both versions have them, and F3's
+     Q1 rule skips a run without 0.35.0, as the failure table says.
+   - The results now include the client's step time, T next to the share fit, the medians
+     the recovery rule uses, and the printed report (`report.txt`).
+   - The launcher keeps a finished pod for at least 110 minutes in place of 50
+     (`--trace-minutes`), so a lost connection is less likely to lose a run.
+   - The H100-A pilot uses the second run's layout (TP 8 first, on the highest GPUs),
+     which no rehearsal had tried.
+
 ## Files
 
 - `plan.json`: the declared plan, written by `../../scripts/tp_followup/build_plan.py`
@@ -547,7 +570,7 @@ I left the gate and its limit as they are.
   values behind each L1 gate go to `raw/JOB/l1-gates.json`.
 - `raw/`: the launcher's copies of each pod's logs and raw traces.
 - Analysis output from `../../scripts/tp_followup/analyze.py`: `steps.csv`,
-  `host_share.csv`, `controls.csv`, `device_gap.csv`, `versions.csv`, `anchors.csv`,
+  `report.txt`, `host_share.csv`, `controls.csv`, `device_gap.csv`, `versions.csv`, `anchors.csv`,
   `profiles.csv` and `first_test.csv`.
 
 `.gitignore` keeps `raw/`, the clock sampler files and the cost ledger
