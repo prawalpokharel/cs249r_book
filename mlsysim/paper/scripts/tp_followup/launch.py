@@ -756,8 +756,8 @@ def run_job(launch: Launch, job: dict) -> str:
             say(f"{job['name']}: attempt {attempts} of {launch.args.attempts} failed")
             continue
         host_tries += 1  # not an attempt: the host was wrong, slow, or never came up
-        if outcome != "wrong host" or candidate["provider"] == "vast":
-            excluded.add(place)
+        # A data center's hosts mostly share a CPU model, so the next pod goes to another one.
+        excluded.add(place)
         say(f"{job['name']}: {outcome}, not an attempt ({host_tries} of {launch.args.host_tries} host tries)")
     return "failed"
 

@@ -13,9 +13,9 @@ changed.
 
 Everything above "Results" was written before any declared run. The first version was
 written before any run, including the rehearsal (L1). The rehearsals then led to the
-changes listed under "Changes after stage 1". Changes 5 to 8 also edited the text of the
+changes listed under "Changes after stage 1". Changes 5 to 9 also edited the text of the
 sections they concern: the definition of H and the T gate (5), the recovery rule (6 and
-7), the share fit (5), and the gates and statistics (8). The first version is commit
+7), the share fit (5), the gates and statistics (8), and the choice of data center (9). The first version is commit
 d87415d67a. It was committed and pushed
 together with `plan.json`, `l1-plan.json`,
 `predictions.csv` and `../../scripts/tp_followup/analyze.py` with its tests. Every run
@@ -76,8 +76,9 @@ run of this test is on one platform. RunPod does not list a host's CPU before th
 exists, so the pod checks its CPU model, GPUs and driver before anything is installed. A
 pod on the wrong host is deleted at once, and that does not count as an attempt. Under
 H100-A's CPU-loop fallback (see "Failures"), the loop is timed once the environments
-are built, and a slow host is deleted then. A job gives up after 4 pods that are wrong,
-slow or never come up.
+are built, and a slow host is deleted then. The job leaves that data center out and
+tries or waits for another one. It gives up after 4 pods that are wrong, slow or never
+come up.
 
 | Order | Pod type | Where | CPU | vLLM | Runs |
 | --- | --- | --- | --- | --- | --- |
@@ -546,6 +547,13 @@ I left the gate and its limit as they are.
      (`--trace-minutes`), so a lost connection is less likely to lose a run.
    - The H100-A pilot uses the second run's layout (TP 8 first, on the highest GPUs),
      which no rehearsal had tried.
+
+9. **Data centers with another CPU.** On 2026-12-16 (UTC) I tried the H100-A and H200
+   pilots. Each got 4 pods, and all 8 had a CPU the plan does not take: the 8468 for
+   H100-A, all in EUR-IS-3, and the 8558 for H200, all in EUR-IS-5. Nothing was installed
+   or measured, and the 8 pods cost about $7. The launcher kept asking in the same data
+   center although others had stock. It now leaves a data center out for the rest of the
+   job once a pod there has the wrong CPU. The CPU rules and the fallbacks are as before.
 
 ## Files
 

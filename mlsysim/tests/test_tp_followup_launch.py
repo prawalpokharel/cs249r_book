@@ -314,9 +314,10 @@ def test_run_job_retries(launch, plan, tmp_path, monkeypatch, quiet):
 
     monkeypatch.setattr(launch, "candidates", fake_candidates)
     monkeypatch.setattr(launch, "funds_problem", lambda *a: "")
-    monkeypatch.setattr(launch, "run_pod", script([("slow setup", "A"), ("wrong host", "B"), ("finished", "B")]))
+    monkeypatch.setattr(launch, "run_pod", script([("slow setup", "A"), ("wrong host", "B"), ("finished", "C")]))
     assert launch.run_job(run, job) == "finished"
-    assert seen == [set(), {("runpod", "A")}, {("runpod", "A")}]  # slow: data center left out. Wrong CPU: not
+    # A slow data center and one with the wrong CPU are both left out for the rest of the job.
+    assert seen == [set(), {("runpod", "A")}, {("runpod", "A"), ("runpod", "B")}]
     monkeypatch.setattr(launch, "run_pod", script([("failed", "A"), ("failed", "B")]))
     assert launch.run_job(run, job) == "failed"  # one repeat on a new pod, then stop
     monkeypatch.setattr(launch, "run_pod", script([("no ssh", None)] * 4))
