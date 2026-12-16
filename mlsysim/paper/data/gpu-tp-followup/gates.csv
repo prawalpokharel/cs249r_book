@@ -72,3 +72,15 @@ l1-l1-20261216T044238Z-run1,profiles summarize on the machine,True
 l1-l1-20261216T044238Z-run1,the launch call is timed in every configuration,True
 l1-l1-20261216T044238Z-run1,the bandwidth probe and collectives benchmark run,True
 l1-l1-20261216T044238Z-run1,"the probe, copy-back and self-deletion work",True
+l1-l1-20261216T073808Z-run1,both environments build,True
+l1-l1-20261216T073808Z-run1,every expected process has a heartbeat on each version,True
+l1-l1-20261216T073808Z-run1,span counts match the engine's step count,True
+l1-l1-20261216T073808Z-run1,the recovery rule and level check pass on 0.6.4,True
+l1-l1-20261216T073808Z-run1,the T gate passes,True
+l1-l1-20261216T073808Z-run1,the plugin's rank-0 span agrees with vLLM 0.35.0's iteration timer,True
+l1-l1-20261216T073808Z-run1,the plugin on or off changes the step by less than 1%,False
+l1-l1-20261216T073808Z-run1,the sampler on or off changes the step by less than 1%,True
+l1-l1-20261216T073808Z-run1,profiles summarize on the machine,True
+l1-l1-20261216T073808Z-run1,the launch call is timed in every configuration,True
+l1-l1-20261216T073808Z-run1,the bandwidth probe and collectives benchmark run,True
+l1-l1-20261216T073808Z-run1,"the probe, copy-back and self-deletion work",True

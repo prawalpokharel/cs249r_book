@@ -12,9 +12,8 @@ This test asks three things:
 2. Does the first test's main result, 11.50 ms per step, come out again?
 3. How does the step change from vLLM 0.6.4.post1 to vLLM 0.35.0 on one machine?
 
-**Status.** Four rehearsals and the four pilots are done, and the fourth rehearsal is due
-once more ("Stages", step 5). Their measurements are not results. No declared run has
-started.
+**Status.** The rehearsals and the four pilots are done. Their measurements are not results.
+The declared runs come next, in the order of "Stages", step 6.
 
 The rules below were written before any declared run. The first version, commit
 `8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
@@ -117,10 +116,10 @@ come up.
 
 | Order | Pod type | Where | CPU | vLLM | Runs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | H100-A | Vast.ai machine 160176, or 160308 when 160176 is not free | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
-| 2 | A100 | RunPod Secure, the first test's host type | EPYC 7742 | 0.6.4.post1 | 2 |
-| 3 | H200 | RunPod Secure, the first test's host type | Xeon Platinum 8568Y+ | 0.6.4.post1 | 2 |
-| 4 | H100-B | RunPod Secure, 8x H100 SXM with any other CPU model | another model | 0.6.4.post1 | 2 |
+| 4 | H100-A | Vast.ai machine 160176, or 160308 when 160176 is not free | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
+| 1 | A100 | RunPod Secure, the first test's host type | EPYC 7742 | 0.6.4.post1 | 2 |
+| 2 | H200 | RunPod Secure, the first test's host type | Xeon Platinum 8568Y+ | 0.6.4.post1 | 2 |
+| 3 | H100-B | RunPod Secure, 8x H100 SXM with any other CPU model | another model | 0.6.4.post1 | 2 |
 
 The first test ran its H100 configurations on two Vast.ai machines of one host account:
 160176 (all four 70B runs and one 8B run) and 160308 (the other three runs). On 160176,
@@ -516,16 +515,17 @@ bar, with the same configuration in the first test on the same GPU type
    The fourth L1 failed the recovery rule because its host slowed down, and the code has
    nothing to fix for that. It is measured once more with the same code (change 15). If the
    repeat fails any gate but the plugin overhead, no declared run starts until I have changed
-   the method.
-6. **Declared runs**, in the order of the machine table. Each run is checked with
-   `l1_gates.py --stage run` before the next one starts. That also covers the launch call
-   on A100 and H200, where the declared runs are the first to time it.
+   the method. The repeat passed every other gate and failed the plugin overhead, so the
+   declared runs go ahead.
+6. **Declared runs**, in the order A100, H200, H100-B, H100-A (change 16). Each run is
+   checked with `l1_gates.py --stage run` before the next one starts. That also covers
+   the launch call on A100 and H200, where the declared runs are the first to time it.
 
 GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?ref=feat/mlsysim-tp-decode)
 for this branch has the time of every push.
 
-The rehearsals and pilots have cost about $243. The repeat of the fourth L1 should cost
-about $25 and the eight declared runs $330 to $410, from the pilots' times and prices.
+The rehearsals and pilots have cost about $268. The eight declared runs should cost $330 to
+$410, from the pilots' times and prices.
 The stop is $1,200. Any change after stage 2 is committed and pushed before the next
 run, with its date and reason, under "Changes after stage 1".
 
@@ -552,6 +552,7 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 13 | 12-16 | F1 and the device gap add a declared error to each draw | The intervals came from one engine start and were too narrow | Stricter |
 | 14 | 12-16 | A finished run that fails its checks is repeated once | No rule covered it | New rule |
 | 15 | 12-16 | The fourth L1 is measured once more with the same code | Its host slowed down and it failed the recovery rule ("Rehearsals and pilots") | None. This is change 14's one repeat, for a rehearsal |
+| 16 | 12-16 | H100-A runs last, after A100, H200 and H100-B. It was first | The Vast.ai account does not have the credit for an H100-A run yet | None. Each run has its own pod, and no rule uses the order of the pod types |
 
 Changes 12 to 14 came out of a review of the whole test before the declared runs. I made
 them without reading the pilots' shares or device gaps. The review also removed an unused
@@ -583,7 +584,7 @@ They are part of the host time, so the results keep them in the means and count 
 
 ## Rehearsals and pilots
 
-None of these measurements enters the results. `pods.csv` lists all 27 pods with their
+None of these measurements enters the results. `pods.csv` lists all 28 pods with their
 machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs.
 `../../scripts/tp_followup/records.py` writes both from the launcher's records.
 
@@ -598,13 +599,19 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 | H100-B pilot | 12-15 | RunPod EUR-IS-3, Xeon 8468 | $20.97 | 7 of 7 under the rule of change 7 |
 | H200 pilot | 12-16 | RunPod US-GA-2, Xeon 8568Y+ | $23.76 | 7 of 7 |
 | H100-A pilot | 12-16 | Vast.ai 160176, Xeon 8462Y+ | $32.99 | 7 of 7 |
-| Fourth L1 | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | about $25 | 11 of 12. The recovery rule failed (change 15) |
+| Fourth L1 | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | $24.96 | 11 of 12. The recovery rule failed (change 15) |
+| Fourth L1, repeat | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | about $25 | 11 of 12. The plugin overhead failed |
 | 17 other pods | 12-16 | RunPod, for H100-A and H200 | $15.09 | 16 had a CPU the plan does not take, and one lost its upload. Nothing was measured |
 
 - **Plugin overhead.** The third L1 gave 1.35% on 0.6.4.post1 at TP 1. The GPU ran the same
   step at one of two speeds, about 7.15 or 7.03 ms, and could switch while an engine ran.
   The engines without the plugin were mostly at the faster speed. At the same speed the
   plugin adds about 0.2%. The first two L1 runs passed this gate.
+  The fourth L1 passed it too, and its repeat missed the limit at TP 2 on 0.35.0, where the
+  step was 2.0% shorter with the plugin on. This is again the GPU's two speeds. One engine
+  with the plugin ran at 3.96 ms a step, the other at 4.14 ms, and the two without it at 4.13
+  ms. In every L1 run some engine switched speed while it ran, sometimes with the plugin and
+  sometimes without it. At the same speed the plugin adds about 0.2% here too.
 - **The A100 pilot** also measured TP 2 and 4, because the launcher did not send the pod
   its list of configurations. It now does.
 - **The pilots' probe** had no launch timer. They are not repeated, because change 12 adds
@@ -618,6 +625,7 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
   In the third L1, with the same order of work on the same CPU model, that time was 2%
   shorter. The likely cause is other work on the machine, because the pod had 2 GPUs and
   52 of the machine's 208 CPU threads. I could not see that work, so this is not confirmed.
+  In the repeat the sleep moved H by 0.058 ms at TP 2.
   The declared runs rent all 8 GPUs. The four pilots did too, with every CPU thread of
   their machines, and there the sleep moved H by at most 0.018 ms.
 
