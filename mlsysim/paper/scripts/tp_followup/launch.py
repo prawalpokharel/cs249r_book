@@ -17,7 +17,8 @@ The first test's launchers (runpod_tp_decode.py and vast_tp_decode.py) are impor
 for their API calls, SSH, upload, guard and weight download, and are not changed.
 What this launcher adds, from section 7 of the design:
 
-- Every pod type runs on RunPod Secure Cloud (``PROVIDERS``). Hosts are filtered
+- H100-A runs on the first test's Vast.ai machines (``VAST_MACHINES``), and every other
+  pod type on RunPod Secure Cloud (``PROVIDERS``). Hosts are filtered
   before a pod is created: a CUDA 13 driver and the GPU count. RunPod does not list a
   host's CPU, so the CPU rule of each pod type (``hosts`` in the plan) is checked on
   the pod.
@@ -81,9 +82,10 @@ NO_CAPACITY = re.compile(r"no longer any|instances? .{0,40}available|not have th
 STAGES = {"l1": ("l1-plan.json", "l1-runs"), "pilot": ("plan.json", "pilot-runs"), "run": ("plan.json", "runs")}
 # Every pod type on one provider, so no run of the test moves to another platform. The Vast.ai
 # functions are kept for sweeping and billing any instance of ours left there.
-PROVIDERS = {"H100-A": ("runpod",), "H100-B": ("runpod",), "A100": ("runpod",), "H200": ("runpod",),
+PROVIDERS = {"H100-A": ("vast",), "H100-B": ("runpod",), "A100": ("runpod",), "H200": ("runpod",),
              "L1": ("runpod",)}
 VAST_GPU = {"H100": "H100 SXM"}
+VAST_MACHINES = {"H100-A": (160176, 160308)}  # the first test's H100 machines, the one with its 70B runs first
 MAX_MINUTES = {"H100-A": 420, "H100-B": 200, "A100": 150, "H200": 150, "L1": 360}
 SETUP_LIMIT_MINUTES = 45
 WRONG_HOST, SLOW_SETUP = 75, 76
@@ -258,7 +260,10 @@ def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: se
         if api is None:
             continue
         if provider == "vast":
-            found = vast_offers(api, plan, pod_type, disk_gb, excluded, cpu_rule) or []
+            machines = VAST_MACHINES[pod_type]
+            found = [c for c in vast_offers(api, plan, pod_type, disk_gb, excluded, cpu_rule) or []
+                     if c["place"] in machines]
+            found.sort(key=lambda c: machines.index(c["place"]))
         else:
             one = runpod_candidate(api, plan, pod_type, excluded)
             found = [one] if one else []

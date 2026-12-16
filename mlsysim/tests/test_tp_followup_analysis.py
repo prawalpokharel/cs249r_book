@@ -217,6 +217,18 @@ def test_device_gap_verdicts(root):
     assert gaps[("H200", "all")]["verdict"] == "host does not explain it"
 
 
+def test_the_gap_on_one_platform_is_shown_without_a_verdict(root):
+    write_all(root, {"H100-A": default_truth(0.8, 1.9), "H100-B": default_truth(1.0, 1.9),
+                     "A100": default_truth(1.8, 2.1)})
+    gaps = {(r["reference"], r["run"]): r for r in rows(analysis.analyze(root)[0], "device_gap.csv")
+            if r["pod_type"] == "A100"}
+    assert gaps[("H100-A", "all")]["verdict"] == "host explains the gap"
+    for run in ("1", "2"):
+        assert gaps[("H100-B", run)]["verdict"] == "descriptive"
+        assert float(gaps[("H100-B", run)]["ratio"]) == pytest.approx(0.8, abs=0.02)
+    assert ("H100-B", "all") not in gaps
+
+
 def test_device_gap_is_undetermined_when_a_does_not_differ(root):
     write_all(root, {"H100-A": default_truth(0.8, 1.9), "A100": default_truth(0.9, 1.8)})
     gaps = {(r["pod_type"], r["run"]): r for r in rows(analysis.analyze(root)[0], "device_gap.csv")}

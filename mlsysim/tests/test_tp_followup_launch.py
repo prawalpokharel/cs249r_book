@@ -166,7 +166,7 @@ def test_host_problems(launch, plan):
 
 
 def test_vast_offers_filter_and_rank(launch, plan):
-    # No pod type uses Vast.ai now. Its filter is still checked on a plan that names machines.
+    # The filter alone. ``candidates`` then keeps only the first test's machines for H100-A.
     plan = json.loads(json.dumps(plan))
     plan["hosts"]["H100-A"]["machines"] = [160308, 160176]
     plan["hosts"]["filters"]["min_download_mbps"] = 1000
@@ -225,13 +225,23 @@ def test_runpod_candidate_and_request(launch, plan, tmp_path):
     request = launch.create_request(run, found, "a100-x-run1-p1", "A100")
     assert request["gpu"] == {"id": "NVIDIA A100-SXM4-80GB", "count": 8, "minCudaVersion": "13.0"}
     assert request["dataCenterIds"] == ["US-MO-1"] and request["name"].startswith(launch.PREFIX)
-    # Every pod type goes to RunPod alone, even when Vast.ai has a host that would pass
+    # Every pod type but H100-A goes to RunPod alone, even when Vast.ai has a host that would pass
     vast_api = FakeCloud([offer(160308, "Xeon® Platinum 8462Y+", 27.4)])
     both = {"vast": vast_api, "runpod": FakeCloud()}
-    for pod_type in ("H100-A", "H100-B", "A100", "H200"):
+    for pod_type in ("H100-B", "A100", "H200"):
         assert launch.candidates(both, plan, pod_type, 300, set(), "any")[0]["provider"] == "runpod"
     assert vast_api.calls == []
-    assert {p for providers in launch.PROVIDERS.values() for p in providers} == {"runpod"}
+
+
+def test_h100a_goes_only_to_the_first_tests_machines(launch, plan):
+    cpu = "Xeon® Platinum 8462Y+"
+    offers = [offer(152562, cpu, 26.7, inet=92.0), offer(160308, cpu, 27.3), offer(160176, cpu, 27.4)]
+    both = {"vast": FakeCloud(offers), "runpod": FakeCloud()}
+    found = launch.candidates(both, plan, "H100-A", 300, set())
+    assert [(c["provider"], c["place"]) for c in found] == [("vast", 160176), ("vast", 160308)]
+    assert [c["place"] for c in launch.candidates(both, plan, "H100-A", 300, {("vast", 160176)})] == [160308]
+    # Neither machine is free: the job waits, whatever else Vast.ai or RunPod has.
+    assert launch.candidates({**both, "vast": FakeCloud(offers[:1])}, plan, "H100-A", 300, set(), "any") == []
 
 
 # --------------------------------------------------------------------------- jobs and files
@@ -399,14 +409,14 @@ def test_spend_stop(launch, plan, tmp_path, monkeypatch, quiet):
     assert launch.spent(tmp_path) == (pytest.approx(990.0), pytest.approx(990.0))
     api = FakeCloud()
     run = launch.Launch(make_args(tmp_path), {"runpod": api}, "plan.json", plan, tmp_path, {})
-    candidate = launch.runpod_candidate(api, plan, "H100-A", set())
-    assert "passes the stop of $1000.00" in launch.funds_problem(run, candidate, "H100-A")
-    job = launch.plan_jobs(plan, "run", ["H100-A"], [1], "T")[0]
+    candidate = launch.runpod_candidate(api, plan, "H100-B", set())
+    assert "passes the stop of $1000.00" in launch.funds_problem(run, candidate, "H100-B")
+    job = launch.plan_jobs(plan, "run", ["H100-B"], [1], "T")[0]
     assert launch.run_job(run, job) == "stopped"
     assert ("POST", "/pods") not in {c[:2] for c in api.calls}  # nothing was created
     (tmp_path / launch.BILLED).write_text(json.dumps({"runpod:p1": {"usd": 120.0}}))
     assert launch.spent(tmp_path) == (pytest.approx(120.0), 0.0)  # the provider's own figure replaces the estimate
-    assert launch.funds_problem(run, candidate, "H100-A") == ""
+    assert launch.funds_problem(run, candidate, "H100-B") == ""
 
 
 def run_tar(files: dict[str, bytes]) -> bytes:
@@ -471,7 +481,7 @@ def test_run_pod_records_no_address_and_survives_a_failed_trace_copy(launch, pla
     ssh = FakeSsh(launch, run_files(), traces=False)
     monkeypatch.setattr(launch.pods, "ssh", ssh)
     run = launch.Launch(make_args(tmp_path), {"runpod": api}, "plan.json", plan, tmp_path, {"a.py": b"x"})
-    jobs = launch.plan_jobs(plan, "run", ["H100-A"], [1, 2], "T")
+    jobs = launch.plan_jobs(plan, "run", ["H100-B"], [1, 2], "T")
     assert launch.run_job(run, jobs[0]) == "finished"
     assert launch.run_job(run, jobs[1]) == "finished"  # the chain goes on after a failed trace copy
     record = json.loads((tmp_path / "raw" / jobs[0]["name"] / "p1" / "pod.json").read_text())
@@ -495,7 +505,7 @@ def test_run_pod_slow_setup_is_deleted_and_not_an_attempt(launch, plan, tmp_path
     api = FakeCloud()
     monkeypatch.setattr(launch.pods, "ssh", FakeSsh(launch, run_files(), code=launch.SLOW_SETUP))
     run = launch.Launch(make_args(tmp_path, host_tries=1), {"runpod": api}, "plan.json", plan, tmp_path, {})
-    job = launch.plan_jobs(plan, "run", ["H100-A"], [1], "T")[0]
+    job = launch.plan_jobs(plan, "run", ["H100-B"], [1], "T")[0]
     assert launch.run_job(run, job) == "failed"
     record = json.loads((tmp_path / "raw" / job["name"] / "p1" / "pod.json").read_text())
     assert record["outcome"] == "slow setup" and record["deleted"] and api.deleted == {"rp1"}
@@ -511,12 +521,41 @@ def test_a_local_error_while_copying_keeps_the_pod_for_collect(launch, plan, tmp
 
     monkeypatch.setattr(launch, "manifest_problems", disk_full)
     run = launch.Launch(make_args(tmp_path), {"runpod": api}, "plan.json", plan, tmp_path, {})
-    job = launch.plan_jobs(plan, "run", ["H100-A"], [1], "T")[0]
+    job = launch.plan_jobs(plan, "run", ["H100-B"], [1], "T")[0]
     with pytest.raises(OSError):
         launch.run_job(run, job)
     record = json.loads((tmp_path / "raw" / job["name"] / "p1" / "pod.json").read_text())
     assert record["outcome"] == "left for collect" and record["deleted"] is False and api.deleted == set()
     assert "No space left" in record["error"]
+
+
+def test_h100a_runs_on_vast_with_its_own_guard(launch, plan, tmp_path, monkeypatch, quiet):
+    """H100-A end to end on Vast.ai: the right machine, the guard, the copy-back, the cost and the delete."""
+    cpu = "Xeon® Platinum 8462Y+"
+    api = FakeCloud([{**offer(152562, cpu, 26.7), "inet_down_cost": 0.01}, {**offer(160176, cpu, 27.4),
+                                                                            "inet_down_cost": 0.01}])
+    ssh = FakeSsh(launch, run_files())
+    monkeypatch.setattr(launch.pods, "ssh", ssh)
+    run = launch.Launch(make_args(tmp_path), {"vast": api, "runpod": FakeCloud()}, "plan.json", plan, tmp_path, {})
+    run.public_key = "ssh-ed25519 key"
+    job = launch.plan_jobs(plan, "run", ["H100-A"], [1], "T")[0]
+    assert launch.run_job(run, job) == "finished"
+    record = json.loads((tmp_path / "raw" / job["name"] / "p1" / "pod.json").read_text())
+    assert record["provider"] == "vast" and record["place"] == 160176 and record["deleted"]
+    assert record["request"]["image"] == launch.pods.IMAGE  # the image of the RunPod pods
+    assert api.deleted == {700} and run.apis["runpod"].calls == []
+    assert any("pod-guard" in line for line in ssh.lines)
+    assert any("pod-run" in line and "--guard-minutes 0 " in line for line in ssh.lines)
+    (entry,) = launch.read_ledger(tmp_path)
+    assert entry["rate_usd_per_hour"] == pytest.approx(27.4)
+    assert entry["transfer_usd"] == pytest.approx(0.01 * launch.vast.TRANSFER_GB)
+    for path in tmp_path.rglob("*"):
+        if path.is_file():
+            assert IP not in path.read_text(errors="replace"), path
+    # Credit that does not cover the whole limit creates nothing.
+    poor = launch.Launch(make_args(tmp_path), {"vast": FakeCloud(api.offers, credit=50.0)}, "plan.json", plan, tmp_path, {})
+    assert launch.run_job(poor, job) == "stopped"
+    assert not any("/asks/" in c[1] for c in poor.apis["vast"].calls)
 
 
 def test_a_pod_found_by_name_enters_the_ledger(launch, tmp_path, monkeypatch, quiet):

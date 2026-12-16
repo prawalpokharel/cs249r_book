@@ -673,6 +673,13 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
             verdict = "undetermined" if {pod, REFERENCE_POD} <= ran else NOT_RUN
         gap_rows.append({"pod_type": pod, "reference": REFERENCE_POD, "run": "all", "verdict": verdict})
         report.append(f"  {pod}: {verdict} (by pair: {', '.join(verdicts) or 'none'})")
+    # H100-A is on Vast.ai and the rest on RunPod, so the same gap against H100-B is shown too.
+    for same_platform in DESCRIPTIVE_PODS:
+        for (pod, index), result in sorted(f1.items()):
+            if pod in GAP_PODS and (same_platform, index) in f1:
+                gap = device_gap(plan, f1[(same_platform, index)], result)
+                gap_rows.append({"pod_type": pod, "reference": same_platform, "run": index, **gap,
+                                 "verdict": "descriptive", "problems": "; ".join(gap["problems"])})
 
     # ---- F2
     f2_values = [cells[rules["f2_config"]]["itl"] for (p, _), cells in data.items()

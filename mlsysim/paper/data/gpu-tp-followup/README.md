@@ -13,9 +13,10 @@ changed.
 
 Everything above "Results" was written before any declared run. The first version was
 written before any run, including the rehearsal (L1). The rehearsals then led to the
-changes listed under "Changes after stage 1". Changes 5 to 9 also edited the text of the
+changes listed under "Changes after stage 1". Changes 5 to 10 also edited the text of the
 sections they concern: the definition of H and the T gate (5), the recovery rule (6 and
-7), the share fit (5), the gates and statistics (8), and the choice of data center (9). The first version is commit
+7), the share fit (5), the gates and statistics (8), the choice of data center (9), and H100-A's machine, the
+failure table, the device gap and the limits (10). The first version is commit
 d87415d67a. It was committed and pushed
 together with `plan.json`, `l1-plan.json`,
 `predictions.csv` and `../../scripts/tp_followup/analyze.py` with its tests. Every run
@@ -71,27 +72,31 @@ with the script, and no question here uses them.
 ## Machines
 
 Every host must have 8 GPUs and a driver that supports CUDA 13, because vLLM 0.35.0
-pins torch 2.14.0 built for CUDA 13. Every pod is a RunPod Secure Cloud pod, so every
-run of this test is on one platform. RunPod does not list a host's CPU before the pod
-exists, so the pod checks its CPU model, GPUs and driver before anything is installed. A
-pod on the wrong host is deleted at once, and that does not count as an attempt. Under
-H100-A's CPU-loop fallback (see "Failures"), the loop is timed once the environments
-are built, and a slow host is deleted then. The job leaves that data center out and
+pins torch 2.14.0 built for CUDA 13. H100-A runs on Vast.ai, on the two machines of the
+first test's H100 runs (change 10). Every other pod is a RunPod Secure Cloud pod. RunPod
+does not list a host's CPU before the pod exists, so every pod checks its CPU model, GPUs
+and driver before anything is installed. A pod on the wrong host is deleted at once, and
+that does not count as an attempt. The job leaves that data center or machine out and
 tries or waits for another one. It gives up after 4 pods that are wrong, slow or never
 come up.
 
 | Order | Pod type | Where | CPU | vLLM | Runs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | H100-A | RunPod Secure, 8x H100 SXM with the first test's H100 CPU | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
+| 1 | H100-A | Vast.ai machine 160176, or 160308 when 160176 is not free | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
 | 2 | A100 | RunPod Secure, the first test's host type | EPYC 7742 | 0.6.4.post1 | 2 |
 | 3 | H200 | RunPod Secure, the first test's host type | Xeon Platinum 8568Y+ | 0.6.4.post1 | 2 |
 | 4 | H100-B | RunPod Secure, 8x H100 SXM with any other CPU model | another model | 0.6.4.post1 | 2 |
 
-The first test ran its H100 configurations on Vast.ai machine 160308, because RunPod
-had no 8-GPU H100 pods at the time. Here every GPU type runs on RunPod, so the
-comparisons between GPU types are on one platform. F2 therefore repeats the first
-test's main configuration on the same CPU model and another platform. H100-B differs
-from H100-A in more than the CPU (the machine and its kernel), so its results are
+The first test ran its H100 configurations on two Vast.ai machines of one host account:
+160176 (all four 70B runs and one 8B run) and 160308 (the other three runs). On 160176,
+F2 repeats the first test's main configuration on the same machine. The manifest and the
+launcher's record name the machine of each run.
+
+A device gap against H100-A compares a RunPod pod with a Vast.ai instance. Both are Docker
+containers of the same image with all 8 GPUs of the machine, and they run the same files
+with the same packages. The platform could still matter, so `device_gap.csv` also gives
+each gap against H100-B, which is on RunPod, without a verdict. H100-B differs from
+H100-A in the CPU, the machine, its kernel and the platform, so its results are
 descriptive.
 
 ## Engines
@@ -354,7 +359,7 @@ bar, with the same configuration in the first test on the same GPU type
 
 | Event | What happens |
 | --- | --- |
-| No H100-A host with an 8462Y+ within 24 hours | Any 8x H100 SXM host on RunPod that passes the filters and whose CPU loop is within 10% of 0.51 s. After 72 hours, any 8x H100 SXM host on RunPod that passes the filters. F2 is then descriptive. |
+| Neither H100-A machine is free | The job waits. H100-A goes to another host only after a new entry under "Changes after stage 1" that names it. F2 is descriptive if that host has another CPU. |
 | RunPod has no pods of a type in stock | The job waits for stock. No run moves to another provider. |
 | No host for another pod type within 48 hours | That pod type is reported as not run. The others go ahead. |
 | Environment build or weight download over 45 minutes | The pod is deleted and the job moves to another data center. This is not an attempt. |
@@ -555,6 +560,31 @@ I left the gate and its limit as they are.
    center although others had stock. It now leaves a data center out for the rest of the
    job once a pod there has the wrong CPU. The CPU rules and the fallbacks are as before.
 
+10. **H100-A goes back to the first test's machine.** Stage 1 put every pod type on RunPod,
+    and H100-A needed a host there with the 8462Y+. On 2026-12-16 (UTC) I got H100 pods in
+    five RunPod data centers: 8468 (EUR-IS-3), 8480+ (AP-IN-1 and AP-IN-2), 8570 (CA-MTL-1)
+    and EPYC 9554 (EU-FR-1). None had the 8462Y+. The same day Vast.ai offered machine
+    160176, where the first test ran all four of its 70B runs. Its listing has the same CPU,
+    core count, memory and NVIDIA driver (595.112.13) as then. H100-A now runs on Vast.ai, on
+    160176 or on 160308. I decided this before any H100-A measurement and any declared run.
+    - **What it improves.** F2 can repeat the first test's result on the same machine, and
+      it keeps its pass rule.
+    - **What it costs.** H100-A is no longer on the platform of the other pod types. F1, F3
+      and F4 compare configurations inside one pod, so they do not depend on this. The
+      device gap does, so the same gap against H100-B is now reported next to it.
+    - **The pilot.** H100-A's pilot runs there too, as the second run. Its finished pod waits
+      60 minutes for the launcher, because the credit at Vast.ai covers no more.
+    - The fallbacks to another CPU on RunPod are gone. The plan's file, the predictions,
+      the limits and the verdict rules are unchanged.
+
+11. **Slow generations.** Change 7 says one slow generation came from a busy host. All five
+    L1 and pilot runs since 2026-12-15 have such generations, 34 of 1,070 in all. Each adds
+    0.1 to 0.8 s of host time in total. At batch 64 they come at regular intervals, so a
+    cause inside the engine is more likely, such as Python's garbage collection. I have not
+    tested that. They are part of the host time, so the results keep the means. In a
+    simulation, one such generation in a cell moved the F1 share by at most 4 points, and the
+    interval covered the true share in every case.
+
 ## Files
 
 - `plan.json`: the declared plan, written by `../../scripts/tp_followup/build_plan.py`
@@ -601,7 +631,7 @@ Scripts in `../../scripts/tp_followup/`:
 - `measure.py` (the runner), `profile_summary.py`, `bandwidth.py`, `sampler.py`, and
   the plugin package in `probe/`;
 - `l1_checks.py` and `l1_gates.py` (L1, and the pilot gates);
-- `launch.py` (pods on RunPod, the cost ledger, the address scan).
+- `launch.py` (pods on RunPod and Vast.ai, the cost ledger, the address scan).
 
 The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives.py`,
 `gpu_energy_protocol.py`, `predict_tp_decode.py`, `runpod_tp_decode.py` and
@@ -618,8 +648,9 @@ The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives
 - Gt and Gp come from one 64-step profile window per configuration. They are kernel
   busy times, which the profiler does not distort.
 - H100-B differs from H100-A in more than the CPU, so it is descriptive.
-- F2 compares two platforms. The first test's H100 host was on Vast.ai and this
-  test's is on RunPod, with the same CPU model.
+- H100-A is on Vast.ai and the other pod types are on RunPod. A device gap against H100-A
+  therefore mixes the GPU, the CPU, the machine and the platform, as in the first test.
+  The gaps against H100-B are on one platform and have no verdict.
 
 ## Results
 
