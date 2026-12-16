@@ -13,7 +13,8 @@ This test asks three things:
 3. How does the step change from vLLM 0.6.4.post1 to vLLM 0.35.0 on one machine?
 
 **Status.** The rehearsals and the four pilots are done. Their measurements are not results.
-The declared runs come next, in the order of "Stages", step 6.
+The declared runs have started, in the order of "Stages", step 6. `pods.csv` lists the ones
+that are done. There are no results until all of them are in.
 
 The rules below were written before any declared run. The first version, commit
 `8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
@@ -584,7 +585,7 @@ They are part of the host time, so the results keep them in the means and count 
 
 ## Rehearsals and pilots
 
-None of these measurements enters the results. `pods.csv` lists all 28 pods with their
+None of these measurements enters the results. `pods.csv` lists every pod with its
 machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs.
 `../../scripts/tp_followup/records.py` writes both from the launcher's records.
 
@@ -640,7 +641,7 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 - `first-test-spans.csv`: the span definitions applied to the first test's traces by
   `../../scripts/tp_followup/first_test_spans.py`, one row per run, configuration and
   batch. Its H column is not a result, because its GPU times come from the profiler.
-- `pods.csv`, `gates.csv`: every pod used, and every gate of the finished L1 and pilot runs.
+- `pods.csv`, `gates.csv`: every pod used, and every gate of the finished runs.
 - `runs/<run>/`, one folder per pod run, written by the runner:
   - `manifest.json`, with the GPUs, driver, CPU, environments, board, bandwidth and
     collectives checks, every engine's settings and checks, and the size and SHA-256
