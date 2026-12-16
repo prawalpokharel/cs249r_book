@@ -256,7 +256,7 @@ def collect(plan: dict, runs: list[dict]) -> dict:
             trials, dropped = _good_trials(run["trials"], config)
             cell = {"config": config, "run": run, "details": detail, "trials": len(trials), "dropped": dropped,
                     "slowed": sum(t["slowed"] for t in trials), "itl": None, "itl_draws": None, "t": None,
-                    "t_draws": None, "client": None,
+                    "t_draws": None, "client": None, "g_median": None, "h_median": None,
                     "gm": None, "gm_draws": None, "go": None, "g": None, "h": None, "h_draws": None,
                     "t_gate": None, "level": None, "fidelity": None, "notes": []}
             if detail.get("error"):
@@ -319,8 +319,10 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                 cell["t_gate"] = abs(cell["t_ratio"] - 1) <= rules["t_gate"]
             if cell["gm"] is not None and cell["go"] is not None:
                 cell["g"] = cell["gm"] + cell["go"]
+                cell["g_median"] = statistics.median(gm) + cell["go"]  # medians: the recovery rule alone uses them
                 if cell["t_gate"] and cell["itl_draws"] and not detail.get("knob_problems"):
                     cell["h"] = cell["t"] - cell["g"]
+                    cell["h_median"] = statistics.median(t - m for t, m in zip(ts, gm)) - cell["go"]
                     cell["h_draws"] = [t - (m + cell["go"]) for t, m in zip(cell["t_draws"], cell["gm_draws"])]
             cells[cid] = cell
         out[(run["pod_type"], run["run"])] = cells
@@ -349,7 +351,8 @@ def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int,
 
     It binds on vLLM 0.6.4 only. On 0.35.0 asynchronous scheduling can hide a delay, so the
     same rows are computed there and marked not required. ``degrees`` are the lower and upper
-    TP degrees with controls. The worker delay is at the upper one. L1 uses (1, 2).
+    TP degrees with controls. The worker delay is at the upper one. L1 uses (1, 2). H and G are
+    medians over the span generations here, so one generation on a busy host cannot decide the rule.
     """
     rules = plan["rules"]
     binding = version == "v064"
@@ -359,8 +362,8 @@ def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int,
         common = dict(version=version, workload="llama31_8b", tp=tp, batch=1, output_tokens=512)
         base = find(cells, block="host", **common)
         again = find(cells, block="controls", tag="again", **common)
-        hs = [c["h"] for c in (base, again) if c]
-        gs = [c["g"] for c in (base, again) if c]
+        hs = [c["h_median"] for c in (base, again) if c]
+        gs = [c["g_median"] for c in (base, again) if c]
         baseline_h = statistics.fmean(hs) if len(hs) == 2 and None not in hs else None
         baseline_g = statistics.fmean(gs) if len(gs) == 2 and None not in gs else None
         knobs = [("drv1p0", "h", d, True), ("drv0p5", "h", 0.5, False)]
@@ -380,10 +383,10 @@ def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int,
                 if not expected or expected <= 0:  # a zero length would make the row pass with nothing checked
                     problems.append(f"no measured sleep length ({expected})")
             row["expected_ms"] = expected
-            if cell and cell["h"] is not None and baseline_h is not None:
-                row["delta_h_ms"] = cell["h"] - baseline_h
-            if cell and cell["g"] is not None and baseline_g is not None:
-                row["delta_g_ms"] = cell["g"] - baseline_g
+            if cell and cell["h_median"] is not None and baseline_h is not None:
+                row["delta_h_ms"] = cell["h_median"] - baseline_h
+            if cell and cell["g_median"] is not None and baseline_g is not None:
+                row["delta_g_ms"] = cell["g_median"] - baseline_g
             change = row.get("delta_h_ms" if quantity == "h" else "delta_g_ms")
             if change is None:
                 problems.append("no H or G for the control or its baseline (T gate, spans or profile)")

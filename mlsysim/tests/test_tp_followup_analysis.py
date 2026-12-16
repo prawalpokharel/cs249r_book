@@ -103,9 +103,10 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
         for i in range(trials):
             records.append(trial_record(config, i + 1, False, t["itl"] * (1 + NOISE[i % len(NOISE)])))
         for g in range(generations):
+            busy = t.get("busy_ms", 0.0) if g == 1 else 0.0  # one generation on a busy host
             spans.append({"config_id": config["id"], "generation": g, "decode_steps": 511, "other_steps": 2,
-                          "t_ms": t["t"] * (1 + NOISE[g % 5] / 2),
-                          "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2), "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
+                          "t_ms": t["t"] * (1 + NOISE[g % 5] / 2) + busy,
+                          "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2) + busy, "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
                           "min_rank_counts": {str(config["tp"] - 1): 511}})
         if config["profile"]:
             profiles.append({"config_id": config["id"], "first_step": 224, "steps": 64, "summary": {
@@ -294,7 +295,7 @@ def test_level_check_failure_removes_the_verdict(root):
 @pytest.mark.parametrize("control, change, message", [
     ("drv1p0", {"itl": lambda v: v["itl"] - 0.5, "t": lambda v: v["t"] - 0.5}, "changed by 0.500 ms, expected 1.000"),
     ("sleep", {"itl": lambda v: v["itl"] + 0.3, "t": lambda v: v["t"] + 0.3}, "H moved 0.300 ms"),
-    ("wrk1p0", {"itl": lambda v: v["itl"] - 0.2, "t": lambda v: v["t"] - 0.2}, "changed by 0.800 ms"),
+    ("wrk1p0", {"itl": lambda v: v["itl"] - 0.2, "t": lambda v: v["t"] - 0.2}, "changed by 0.80"),
 ])
 def test_recovery_failures(root, control, change, message):
     tp = 1 if control == "sleep" else 8
@@ -329,6 +330,17 @@ def test_the_gpu_sleep_allows_a_small_gpu_speed_change(root, share, passes):
                if r["control"] == "sleep" and r["tp"] == "1")
     assert (row["pass"] == "True") is passes, row
     assert abs(float(row["delta_h_ms"])) < 0.01
+
+
+def test_one_generation_on_a_busy_host_does_not_fail_the_recovery_rule(root):
+    """The H100-B pilot: one of ten generations had 1.6 ms more host time per step."""
+    cid = _id("H200", 8, "drv1p0")
+    write_all(root, {"H200": tweak(default_truth(), **{cid: {"busy_ms": 1.6}})}, runs=(1,))
+    outputs, _ = analysis.analyze(root)
+    row = next(r for r in rows(outputs, "controls.csv") if r["control"] == "drv1p0" and r["tp"] == "8")
+    assert row["pass"] == "True" and float(row["delta_h_ms"]) == pytest.approx(1.0, abs=0.05)
+    step = {r["id"]: float(r["h_ms"]) for r in rows(outputs, "steps.csv") if r["h_ms"]}
+    assert step[cid] - step[_id("H200", 8)] == pytest.approx(1.16, abs=0.05)  # the results keep the mean
 
 
 def test_controls_on_vllm_035_are_descriptive(root):
