@@ -529,6 +529,11 @@ bar, with the same configuration in the first test on the same GPU type
    under the limit of 0.9 ms, and the other delays were within the rule. There is no third
    run. Run 1's 8B cell has no F1 verdict, which H100-B never had because it is
    descriptive, and the repeat's other results are used.
+   H100-B run 2 failed the recovery rule as well (`h100-b-20261216T175736Z-run2`), on the GPUs
+   of run 1's repeat. At TP 8 the 1.0 ms driver and worker delays came back as 0.886 and
+   0.874 ms, and the GPU sleep moved H by -0.120 ms. Change 14's one repeat replaces it.
+   In the A100 and H200 runs and the H100-A pilot, no delay at TP 8 came back more than
+   0.065 ms off, and the sleep moved H by at most 0.041 ms.
 
 GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?ref=feat/mlsysim-tp-decode)
 for this branch has the time of every push.
