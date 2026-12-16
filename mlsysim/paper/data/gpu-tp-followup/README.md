@@ -533,8 +533,10 @@ bar, with the same configuration in the first test on the same GPU type
    repeat fails any gate but the plugin overhead, no declared run starts until I have changed
    the method. The repeat passed every other gate and failed the plugin overhead, so the
    declared runs go ahead.
-6. **Declared runs**, in the order A100, H200, H100-B, H100-A (change 16). Each run is
-   checked with `l1_gates.py --stage run` before the next one starts. That also covers
+6. **Declared runs**, in the order A100, H200, H100-B, H100-A (change 16), except that
+   H100-A does not wait for the repeat of H100-B run 2 and the two may run at the same time
+   (change 20). Each run is checked with `l1_gates.py --stage run` before the next one
+   starts. That also covers
    the launch call on A100 and H200, where the declared runs are the first to time it.
    H100-B run 1 failed the recovery rule (`h100-b-20261216T153506Z-run1`). At TP 8 the GPU
    sleep moved H by 0.103 ms, over the limit of 0.1 ms. The other delays at TP 8 came back
@@ -585,6 +587,7 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 17 | 12-16 | The launcher can be limited to named data centers (`--centers`). The H200 runs use US-GA-2, where the pilot ran. H100-B run 2 uses AP-JP-1 or AP-IN-2, where run 1 and its repeat downloaded fast | The first H200 pod, in EUR-IS-4, was still downloading vLLM at the 45-minute limit and measured nothing. A new launcher did not know to avoid it | None on the rules. It made one machine for both H200 runs more likely, and they did have the same one ("Limits"). The same can happen with H100-B |
 | 18 | 12-16 | One extra run each of A100 and H200, on another machine ("Machines") | The two declared runs of each type had one machine, so they could not show how much the result differs between machines | None. The extra runs enter no verdict |
 | 19 | 12-16 | H100-A runs on machine 160176 only. 160308 was the second choice | 160176 ran F2's main configuration in the first test, and the pilot ran there. On 160308, F2 would have compared two machines | Stricter |
+| 20 | 12-16 | H100-A run 1 starts before the repeat of H100-B run 2, and the repeat may run at the same time as an H100-A run | No H100-B host was in stock from 19:08 to 20:17 UTC. By 20:20 UTC all 8 GPUs of 160176 were free, and H100-A can run nowhere else (change 19) | None. Each run has its own pod, the two are on different providers, and no rule uses the order. H100-A run 1 is still checked before run 2 starts |
 
 I decided on change 18 while H100-B run 2 was being measured. Of the finished runs I had read
 which checks passed, how much of each added delay came back, and the machine's details. I had
