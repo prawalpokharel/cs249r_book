@@ -1,0 +1,62 @@
+job,gate,pass
+l1-l1-20261212T020657Z-run1,both environments build,True
+l1-l1-20261212T020657Z-run1,every expected process has a heartbeat on each version,True
+l1-l1-20261212T020657Z-run1,span counts match the engine's step count,True
+l1-l1-20261212T020657Z-run1,the recovery rule and level check pass on 0.6.4,False
+l1-l1-20261212T020657Z-run1,the T gate passes,False
+l1-l1-20261212T020657Z-run1,the plugin's rank-0 span agrees with vLLM 0.35.0's iteration timer,True
+l1-l1-20261212T020657Z-run1,the plugin on or off changes the step by less than 1%,True
+l1-l1-20261212T020657Z-run1,the sampler on or off changes the step by less than 1%,True
+l1-l1-20261212T020657Z-run1,profiles summarize on the machine,True
+l1-l1-20261212T020657Z-run1,the bandwidth probe and collectives benchmark run,True
+l1-l1-20261212T020657Z-run1,"the probe, copy-back and self-deletion work",True
+l1-l1-20261215T043322Z-run1,both environments build,True
+l1-l1-20261215T043322Z-run1,every expected process has a heartbeat on each version,True
+l1-l1-20261215T043322Z-run1,span counts match the engine's step count,True
+l1-l1-20261215T043322Z-run1,the recovery rule and level check pass on 0.6.4,False
+l1-l1-20261215T043322Z-run1,the T gate passes,False
+l1-l1-20261215T043322Z-run1,the plugin's rank-0 span agrees with vLLM 0.35.0's iteration timer,True
+l1-l1-20261215T043322Z-run1,the plugin on or off changes the step by less than 1%,True
+l1-l1-20261215T043322Z-run1,the sampler on or off changes the step by less than 1%,True
+l1-l1-20261215T043322Z-run1,profiles summarize on the machine,True
+l1-l1-20261215T043322Z-run1,the bandwidth probe and collectives benchmark run,True
+l1-l1-20261215T043322Z-run1,"the probe, copy-back and self-deletion work",True
+l1-l1-20261215T133019Z-run1,both environments build,True
+l1-l1-20261215T133019Z-run1,every expected process has a heartbeat on each version,True
+l1-l1-20261215T133019Z-run1,span counts match the engine's step count,True
+l1-l1-20261215T133019Z-run1,the recovery rule and level check pass on 0.6.4,True
+l1-l1-20261215T133019Z-run1,the T gate passes,True
+l1-l1-20261215T133019Z-run1,the plugin's rank-0 span agrees with vLLM 0.35.0's iteration timer,True
+l1-l1-20261215T133019Z-run1,the plugin on or off changes the step by less than 1%,False
+l1-l1-20261215T133019Z-run1,the sampler on or off changes the step by less than 1%,True
+l1-l1-20261215T133019Z-run1,profiles summarize on the machine,True
+l1-l1-20261215T133019Z-run1,the bandwidth probe and collectives benchmark run,True
+l1-l1-20261215T133019Z-run1,"the probe, copy-back and self-deletion work",True
+pilot-a100-20261215T204728Z-run1,the environments build,True
+pilot-a100-20261215T204728Z-run1,every expected process has a heartbeat on each version,True
+pilot-a100-20261215T204728Z-run1,the recovery rule and level check pass on 0.6.4,True
+pilot-a100-20261215T204728Z-run1,the T gate passes,True
+pilot-a100-20261215T204728Z-run1,profiles summarize on the machine,True
+pilot-a100-20261215T204728Z-run1,the bandwidth probe and collectives benchmark run,True
+pilot-a100-20261215T204728Z-run1,the copy-back and self-deletion work,False
+pilot-h100-b-20261215T215514Z-run1,the environments build,True
+pilot-h100-b-20261215T215514Z-run1,every expected process has a heartbeat on each version,True
+pilot-h100-b-20261215T215514Z-run1,the recovery rule and level check pass on 0.6.4,True
+pilot-h100-b-20261215T215514Z-run1,the T gate passes,True
+pilot-h100-b-20261215T215514Z-run1,profiles summarize on the machine,True
+pilot-h100-b-20261215T215514Z-run1,the bandwidth probe and collectives benchmark run,True
+pilot-h100-b-20261215T215514Z-run1,the copy-back and self-deletion work,True
+pilot-h200-20261216T014521Z-run1,the environments build,True
+pilot-h200-20261216T014521Z-run1,every expected process has a heartbeat on each version,True
+pilot-h200-20261216T014521Z-run1,the recovery rule and level check pass on 0.6.4,True
+pilot-h200-20261216T014521Z-run1,the T gate passes,True
+pilot-h200-20261216T014521Z-run1,profiles summarize on the machine,True
+pilot-h200-20261216T014521Z-run1,the bandwidth probe and collectives benchmark run,True
+pilot-h200-20261216T014521Z-run1,the copy-back and self-deletion work,True
+pilot-h100-a-20261216T025609Z-run2,the environments build,True
+pilot-h100-a-20261216T025609Z-run2,every expected process has a heartbeat on each version,True
+pilot-h100-a-20261216T025609Z-run2,the recovery rule and level check pass on 0.6.4,True
+pilot-h100-a-20261216T025609Z-run2,the T gate passes,True
+pilot-h100-a-20261216T025609Z-run2,profiles summarize on the machine,True
+pilot-h100-a-20261216T025609Z-run2,the bandwidth probe and collectives benchmark run,True
+pilot-h100-a-20261216T025609Z-run2,the copy-back and self-deletion work,True
