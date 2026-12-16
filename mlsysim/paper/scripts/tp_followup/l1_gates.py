@@ -3,6 +3,7 @@
 
     python paper/scripts/tp_followup/l1_gates.py JOB [--data paper/data/gpu-tp-followup]
     python paper/scripts/tp_followup/l1_gates.py JOB --stage pilot
+    python paper/scripts/tp_followup/l1_gates.py JOB --stage run     (or --stage other)
 
 JOB is a job name. An L1 run folder is l1-runs/JOB (measure.py's and l1_checks.py's
 files), a pilot's is pilot-runs/JOB, and the pod records are under raw/JOB. One line
@@ -16,6 +17,9 @@ l1_checks.py, so it has the gates that need no check engines: environments,
 heartbeats, the recovery rule and level check at TP 1 and 8, the T gate, profiles,
 the bandwidth probe and collectives, and the copy-back. L1 and pilot measurements never
 enter the results.
+
+For a declared run (runs/JOB) and a run on another machine (other-runs/JOB) it prints only
+which of the README's checks failed and whether the run is repeated.
 """
 
 from __future__ import annotations
@@ -39,7 +43,8 @@ TIMER_LIMIT = 0.01  # the plugin's rank-0 span and vLLM 0.35.0's timer: within 1
 L1_DEGREES = (1, 2)
 PILOT_DEGREES = (1, 8)  # the pilot's 8B degrees, as launch.py chooses them
 STAGES = {"l1": ("l1-plan.json", "l1-runs", "l1-gates.json"), "pilot": ("plan.json", "pilot-runs", "pilot-gates.json"),
-          "run": ("plan.json", "runs", "run-gates.json")}
+          "run": ("plan.json", "runs", "run-gates.json"), "other": ("plan.json", "other-runs", "other-gates.json")}
+CHECKED = ("run", "other")  # the stages whose runs get the README's checks, and no result printed
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -243,7 +248,7 @@ def gates(data: Path, job: str, stage: str = "l1") -> list[tuple[str, bool, dict
     plan = json.loads(plan_path.read_text())
     pod, run_dir, _partial = job_files(data, job, folder)
     run, problems, _notes = analyze.load_run(run_dir, plan, analyze.protocol.sha256_file(plan_path))
-    if stage == "run":  # the README's repeat rule: which checks failed, and no result
+    if stage in CHECKED:  # the README's repeat rule: which checks failed, and no result
         if run is not None:
             with (data / "predictions.csv").open() as handle:
                 predictions = {r["id"]: r for r in csv.DictReader(handle)}
@@ -310,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage", choices=sorted(STAGES), default="l1")
     args = parser.parse_args(argv)
     _plan, folder, saved = STAGES[args.stage]
-    if args.stage == "run" and not (args.data / folder / args.job / "manifest.json").is_file():
+    if args.stage in CHECKED and not (args.data / folder / args.job / "manifest.json").is_file():
         raise SystemExit(f"{folder}/{args.job} has no manifest, so nothing is decided: check the name. "
                          "A run that did not finish follows the README's table, not this check")
     if job_files(args.data, args.job, folder)[2]:
@@ -318,10 +323,11 @@ def main(argv: list[str] | None = None) -> int:
     results = gates(args.data, args.job, args.stage)
     for name, ok, detail in results:
         print(f"{'pass' if ok else 'FAIL'}: {name}")
-        if args.stage == "run":
+        if args.stage in CHECKED:
             print("\n".join(f"  {p}" for p in detail["failed"]) if not ok else "  no repeat")
             if not ok:
-                print("  " + _repeat_note(args.data / folder, args.job))
+                print("  " + (_repeat_note(args.data / folder, args.job) if args.stage == "run"
+                              else "a run on another machine is not repeated (change 18)"))
     target = args.data / "raw" / args.job / saved
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps([{"gate": n, "pass": ok, "detail": d} for n, ok, d in results], indent=1,

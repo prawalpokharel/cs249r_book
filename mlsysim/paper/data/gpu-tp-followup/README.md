@@ -49,11 +49,12 @@ From `mlsysim/`, with the repository's Python environment:
 python paper/scripts/tp_followup/build_plan.py --check
 python paper/scripts/predict_tp_decode.py --data paper/data/gpu-tp-followup --check
 python paper/scripts/tp_followup/analyze.py --check
+python paper/scripts/tp_followup/other_machines.py --check
 python -m pytest tests/test_tp_followup_*.py
 ```
 
-The third command needs the declared runs, so it reports every output as stale until
-then.
+The third and fourth commands need the finished runs, so they report their outputs as stale
+until then.
 
 ## What the first test left open
 
@@ -107,8 +108,8 @@ with the script, and no question here uses them.
 ## Machines
 
 Every host must have 8 GPUs and a driver that supports CUDA 13, because vLLM 0.35.0
-pins torch 2.14.0 built for CUDA 13. H100-A runs on Vast.ai, on the two machines of the
-first test's H100 runs (change 10). Every other pod is a RunPod Secure Cloud pod. RunPod
+pins torch 2.14.0 built for CUDA 13. H100-A runs on Vast.ai, on the machine of the first
+test's 70B H100 runs (changes 10 and 19). Every other pod is a RunPod Secure Cloud pod. RunPod
 does not list a host's CPU before the pod exists, so every pod checks its CPU model, GPUs
 and driver before anything is installed. A pod on the wrong host is deleted at once, and
 that does not count as an attempt. The job leaves that data center or machine out and
@@ -117,7 +118,7 @@ come up.
 
 | Order | Pod type | Where | CPU | vLLM | Runs |
 | --- | --- | --- | --- | --- | --- |
-| 4 | H100-A | Vast.ai machine 160176, or 160308 when 160176 is not free | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
+| 4 | H100-A | Vast.ai machine 160176 | Xeon Platinum 8462Y+ | 0.6.4.post1 and 0.35.0, two environments in one pod | 2 |
 | 1 | A100 | RunPod Secure, the first test's host type | EPYC 7742 | 0.6.4.post1 | 2 |
 | 2 | H200 | RunPod Secure, the first test's host type | Xeon Platinum 8568Y+ | 0.6.4.post1 | 2 |
 | 3 | H100-B | RunPod Secure, 8x H100 SXM with any other CPU model | another model | 0.6.4.post1 | 2 |
@@ -128,6 +129,20 @@ F2 repeats the first test's main configuration on the same machine, so it shows 
 the result repeats there and says nothing about other machines. Each manifest has the
 UUIDs of its GPUs. The report uses them to say whether the two runs of a pod type had the
 same machine, and whether the first test ran on it.
+
+The two A100 runs had one machine, and so did the two H200 runs. Change 18 adds one more run
+of each type on another machine:
+
+- The pod goes to a data center that had no declared run of its type, so its GPUs are
+  others. The CPU model and the plan are the same.
+- The run goes into `other-runs/`. `analyze.py` does not read that folder, so the extra runs
+  change no verdict. `other_machines.py` puts each one next to the two declared runs in
+  `other_machines.csv`, without a verdict or a bar.
+- It gets the same checks as a declared run. There is one attempt and no repeat, and Results
+  says which checks it failed, if any. Results reports both runs whatever they show.
+- It can run at the same time as an H100-A run, which is on another machine and provider.
+- If no such machine is in stock before the last declared run is finished, or the credit
+  does not cover the run, it is reported as not run.
 
 A device gap against H100-A compares a RunPod pod with a Vast.ai instance. Both are Docker
 containers of the same image with all 8 GPUs of the machine, and they run the same files
@@ -452,7 +467,7 @@ bar, with the same configuration in the first test on the same GPU type
 
 | Event | What happens |
 | --- | --- |
-| Neither H100-A machine is free | The job waits. H100-A goes to another host only after a new entry under "Changes after stage 1" that names it. F2 is descriptive if that host has another CPU. |
+| The H100-A machine is not free | The job waits. H100-A goes to another host only after a new entry under "Changes after stage 1" that names it. F2 is descriptive if that host has another CPU. |
 | RunPod has no pods of a type in stock | The job waits for stock. No run moves to another provider. |
 | No host for another pod type within 48 hours | That pod type is reported as not run. The others go ahead. |
 | Environment build or weight download over 45 minutes | The pod is deleted and the job moves to another data center. This is not an attempt. |
@@ -539,7 +554,7 @@ GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?r
 for this branch has the time of every push.
 
 The rehearsals and pilots have cost about $268. The eight declared runs should cost $330 to
-$410, from the pilots' times and prices.
+$410, from the pilots' times and prices. The two extra runs of change 18 should add about $50.
 The stop is $1,200. Any change after stage 2 is committed and pushed before the next
 run, with its date and reason, under "Changes after stage 1".
 
@@ -568,6 +583,12 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 15 | 12-16 | The fourth L1 is measured once more with the same code | Its host slowed down and it failed the recovery rule ("Rehearsals and pilots") | None. This is change 14's one repeat, for a rehearsal |
 | 16 | 12-16 | H100-A runs last, after A100, H200 and H100-B. It was first | The Vast.ai account does not have the credit for an H100-A run yet | None. Each run has its own pod, and no rule uses the order of the pod types |
 | 17 | 12-16 | The launcher can be limited to named data centers (`--centers`). The H200 runs use US-GA-2, where the pilot ran. H100-B run 2 uses AP-JP-1 or AP-IN-2, where run 1 and its repeat downloaded fast | The first H200 pod, in EUR-IS-4, was still downloading vLLM at the 45-minute limit and measured nothing. A new launcher did not know to avoid it | None on the rules. It made one machine for both H200 runs more likely, and they did have the same one ("Limits"). The same can happen with H100-B |
+| 18 | 12-16 | One extra run each of A100 and H200, on another machine ("Machines") | The two declared runs of each type had one machine, so they could not show how much the result differs between machines | None. The extra runs enter no verdict |
+| 19 | 12-16 | H100-A runs on machine 160176 only. 160308 was the second choice | 160176 ran F2's main configuration in the first test, and the pilot ran there. On 160308, F2 would have compared two machines | Stricter |
+
+I decided on change 18 while H100-B run 2 was being measured. Of the finished runs I had read
+which checks passed, how much of each added delay came back, and the machine's details. I had
+not read any step time, share or device gap.
 
 Changes 12 to 14 came out of a review of the whole test before the declared runs. I made
 them without reading the pilots' shares or device gaps. The review also removed an unused
@@ -669,10 +690,11 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 - `l1-runs/`, `pilot-runs/`: the same for L1 and the pilots. An L1 run also has
   `l1-checks.jsonl`, `l1-spans.jsonl` and `l1-engines.json` from `l1_checks.py`. The
   values behind each L1 gate go to `raw/JOB/l1-gates.json`.
+- `other-runs/`: the same for the extra runs of change 18.
 - `raw/`: the launcher's copies of each pod's logs and raw traces.
 - Analysis output from `../../scripts/tp_followup/analyze.py`: `steps.csv`,
   `report.txt`, `host_share.csv`, `controls.csv`, `device_gap.csv`, `versions.csv`, `anchors.csv`,
-  `profiles.csv` and `first_test.csv`.
+  `profiles.csv` and `first_test.csv`. From `other_machines.py`: `other_machines.csv`.
 
 `.gitignore` keeps `raw/`, the clock sampler files and the cost ledger out of this
 repository, because they have account balances and pod logs. No committed file has an IP
@@ -680,7 +702,8 @@ address: `python paper/scripts/tp_followup/launch.py scan` searches for them.
 
 Scripts in `../../scripts/tp_followup/`:
 
-- `build_plan.py` (the plans), `analyze.py` (the analysis), `first_test_spans.py`;
+- `build_plan.py` (the plans), `analyze.py` (the analysis), `other_machines.py` (the extra
+  runs), `first_test_spans.py`;
 - `measure.py` (the runner), `profile_summary.py`, `bandwidth.py`, `sampler.py`, and
   the plugin package in `probe/`;
 - `l1_checks.py` and `l1_gates.py` (L1, and the pilot gates);
@@ -701,7 +724,8 @@ So are the functions of its `analyze_tp_decode.py`.
 - Two runs per pod type. The H200 device gap is likely to be undetermined.
 - The two A100 runs had the same 8 GPUs, and so did the two H200 runs. Their agreement shows
   how much two runs on one machine differ. It says nothing about other machines of the type.
-  The pilots of both types ran on other machines, but pilots do not enter the results.
+  The pilots of both types ran on other machines, but pilots do not enter the results. The
+  extra runs of change 18 add one other machine per type, which is still a small sample.
 - Gt and Gp come from one 64-step profile window per configuration. They are the busy
   times of kernels. On 0.35.0 the forward span in the same profiles is between 3% shorter
   and 3% longer than without the profiler, so a small effect on Gt and Gp is possible too.

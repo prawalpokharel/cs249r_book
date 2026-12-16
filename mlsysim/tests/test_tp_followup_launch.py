@@ -221,15 +221,14 @@ def test_runpod_candidate_and_request(launch, plan, tmp_path):
     assert vast_api.calls == []
 
 
-def test_h100a_goes_only_to_the_first_tests_machines(launch, plan):
+def test_h100a_goes_only_to_the_machine_of_the_first_tests_70b_runs(launch, plan):
     cpu = "Xeon® Platinum 8462Y+"
     offers = [offer(152562, cpu, 26.7, inet=92.0), offer(160308, cpu, 27.3), offer(160176, cpu, 27.4)]
     both = {"vast": FakeCloud(offers), "runpod": FakeCloud()}
     found = launch.candidates(both, plan, "H100-A", 300, set())
-    assert [(c["provider"], c["place"]) for c in found] == [("vast", 160176), ("vast", 160308)]
-    assert [c["place"] for c in launch.candidates(both, plan, "H100-A", 300, {("vast", 160176)})] == [160308]
-    # Neither machine is free: the job waits, whatever else Vast.ai or RunPod has.
-    assert launch.candidates({**both, "vast": FakeCloud(offers[:1])}, plan, "H100-A", 300, set()) == []
+    assert [(c["provider"], c["place"]) for c in found] == [("vast", 160176)]
+    # It is not free: the job waits, whatever else Vast.ai or RunPod has.
+    assert launch.candidates({**both, "vast": FakeCloud(offers[:2])}, plan, "H100-A", 300, set()) == []
 
 
 # --------------------------------------------------------------------------- jobs and files
@@ -712,7 +711,7 @@ def test_ledger_estimates_a_pod_still_running(launch, tmp_path):
     assert launch.spent(tmp_path, now) == (pytest.approx(30.0), pytest.approx(30.0))
 
 
-@pytest.mark.parametrize("stage, given, expected", [("l1", None, 1), ("pilot", None, 1), ("run", None, 2),
+@pytest.mark.parametrize("stage, given, expected", [("l1", None, 1), ("pilot", None, 1), ("run", None, 2), ("other", None, 1),
                                                     ("l1", 2, 2)])
 def test_attempts_default_by_stage(launch, monkeypatch, stage, given, expected):
     seen = {}
@@ -720,6 +719,14 @@ def test_attempts_default_by_stage(launch, monkeypatch, stage, given, expected):
     argv = ["run", "--stage", stage, "--pod-types", "H100-A", "--stop-usd", "100"]
     launch.main(argv + (["--attempts", str(given)] if given else []))
     assert seen["attempts"] == expected
+
+
+def test_the_other_stage_measures_every_configuration_once_into_its_own_folder(launch):
+    plan = json.loads((launch.DATA / "plan.json").read_text())
+    (job,) = launch.plan_jobs(plan, "other", ["A100"], [], "S")
+    assert (job["name"], job["run"], job["all_configs"]) == ("other-a100-S-run1", 1, True)
+    assert job["configs"] == launch.plan_jobs(plan, "run", ["A100"], [1], "S")[0]["configs"]
+    assert launch.STAGES["other"] == ("plan.json", "other-runs")
 
 
 def test_sweep_touches_only_this_launchers_pods(launch, monkeypatch, capsys):

@@ -888,3 +888,59 @@ def test_reduced_traces_give_the_same_summary(tmp_path):
     other.write_bytes(gzip.compress(json.dumps({"traceEvents": fakes.trace_events(0.0, 30.0)}).encode()))
     assert spans.reduce_trace(other, tmp_path / "other-reduced.json.gz") is None
     assert len(spans.profile_summary.load(tmp_path / "other-reduced.json.gz")) == len(fakes.trace_events(0.0, 30.0))
+
+
+def _gpus(run_dir: Path, machine: str) -> None:
+    path = run_dir / "manifest.json"
+    manifest = json.loads(path.read_text())
+    manifest["gpus"] = [{"uuid": f"GPU-{machine}-{i}"} for i in range(8)]
+    path.write_text(json.dumps(manifest))
+
+
+def _other_run(root: Path, truth, machine: str = "b", name: str = "other-h200") -> Path:
+    run_dir = write_run(root, plan_of(root), "H200", 1, truth, name=name)
+    _gpus(run_dir, machine)
+    (root / "other-runs").mkdir(exist_ok=True)
+    return run_dir.rename(root / "other-runs" / name)
+
+
+def test_a_run_on_another_machine_is_compared_and_changes_no_verdict(root):
+    others = _load("tp_followup_other_machines", FOLLOW / "other_machines.py")
+    plan = plan_of(root)
+    for run in (1, 2):
+        _gpus(write_run(root, plan, "H200", run, default_truth(0.8 + 0.1 * run, 1.9)), "a")
+    before = analysis.analyze(root)[0]
+    _other_run(root, default_truth(1.25, 1.9))
+    assert analysis.analyze(root)[0] == before
+    text, report = others.compare(root)
+    table = {(r["quantity"], r["config"]): r for r in csv.DictReader(io.StringIO(text))}
+    row = table[("a_h_ms", "f1")]
+    assert float(row["run1"]) == pytest.approx(0.9, abs=0.02) and float(row["run2"]) == pytest.approx(1.0, abs=0.02)
+    assert float(row["declared_spread"]) == pytest.approx(0.1, abs=0.005)
+    assert float(row["other_minus_declared"]) == pytest.approx(0.3, abs=0.005)
+    assert float(table[("h_ms", _id("H200", 4))]["other_minus_declared"]) == pytest.approx(0.3, abs=0.005)
+    assert len([c for q, c in table if q == "t_ms"]) == len([c for c in plan["configs"] if c["pod_type"] == "H200"])
+    assert "Checks: passed" in report
+
+
+def test_an_extra_run_on_the_same_machine_is_left_out(root):
+    others = _load("tp_followup_other_machines", FOLLOW / "other_machines.py")
+    _gpus(write_run(root, plan_of(root), "H200", 1, default_truth()), "a")
+    _other_run(root, default_truth(), machine="a")
+    text, report = others.compare(root)
+    assert len(text.splitlines()) == 1 and "it has GPUs of h200-run1" in report
+
+
+def test_the_gate_on_an_extra_run_names_failed_checks_and_asks_for_no_repeat(root, capsys):
+    gates = _load("tp_followup_l1_gates", FOLLOW / "l1_gates.py")
+    _other_run(root, _failing(default_truth()))
+    assert gates.main(["other-h200", "--data", str(root), "--stage", "other"]) == 1
+    out = capsys.readouterr().out
+    assert "recovery rule failed" in out and "is not repeated" in out
+
+
+def test_other_machines_check_finds_a_stale_table(root):
+    others = _load("tp_followup_other_machines", FOLLOW / "other_machines.py")
+    assert others.main(["--data", str(root), "--check"]) == 1
+    assert others.main(["--data", str(root)]) == 0
+    assert others.main(["--data", str(root), "--check"]) == 0

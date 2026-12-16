@@ -10,14 +10,15 @@
     python paper/scripts/tp_followup/launch.py scan            # IP addresses in the data folder, before a commit
 
 Stages: ``l1`` (l1-plan.json, a 2x H100 machine, into l1-runs/), ``pilot`` (plan.json,
-the 8B configurations at TP 1 and 8, into pilot-runs/) and ``run`` (plan.json, every
-configuration, into runs/). Pod types go in the plan's declared order.
+the 8B configurations at TP 1 and 8, into pilot-runs/), ``run`` (plan.json, every
+configuration, into runs/) and ``other`` (the same, on a machine the declared runs did not
+have, into other-runs/). Pod types go in the plan's declared order.
 
 The first test's launchers (runpod_tp_decode.py and vast_tp_decode.py) are imported
 for their API calls, SSH, upload, guard and weight download, and are not changed.
 What this launcher adds:
 
-- H100-A runs on the first test's Vast.ai machines (``VAST_MACHINES``), and every other
+- H100-A runs on one of the first test's Vast.ai machines (``VAST_MACHINES``), and every other
   pod type on RunPod Secure Cloud (``PROVIDERS``). Hosts are filtered
   before a pod is created: a CUDA 13 driver and the GPU count. RunPod does not list a
   host's CPU, so the CPU rule of each pod type (``hosts`` in the plan) is checked on
@@ -80,13 +81,14 @@ PREFIX = "tp-followup-"
 # document its wording, so any other refusal is treated as before.
 NO_CAPACITY = re.compile(r"no longer any|instances? .{0,40}available|not have the resources|could not find any"
                          r"|capacity|out of stock|sold out", re.IGNORECASE)
-STAGES = {"l1": ("l1-plan.json", "l1-runs"), "pilot": ("plan.json", "pilot-runs"), "run": ("plan.json", "runs")}
+STAGES = {"l1": ("l1-plan.json", "l1-runs"), "pilot": ("plan.json", "pilot-runs"), "run": ("plan.json", "runs"),
+          "other": ("plan.json", "other-runs")}
 # H100-A is on Vast.ai and every other pod type on RunPod. Each pod type has one provider, so no
 # job moves to another one.
 PROVIDERS = {"H100-A": ("vast",), "H100-B": ("runpod",), "A100": ("runpod",), "H200": ("runpod",),
              "L1": ("runpod",)}
 VAST_GPU = {"H100": "H100 SXM"}
-VAST_MACHINES = {"H100-A": (160176, 160308)}  # the first test's H100 machines, the one with its 70B runs first
+VAST_MACHINES = {"H100-A": (160176,)}  # the machine of the first test's 70B H100 runs and of the pilot (change 19)
 MAX_MINUTES = {"H100-A": 420, "H100-B": 200, "A100": 150, "H200": 150, "L1": 360}
 SETUP_LIMIT_MINUTES = 45
 WRONG_HOST, SLOW_SETUP = 75, 76
