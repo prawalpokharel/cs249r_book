@@ -79,3 +79,19 @@ workloads. `../scripts/build_measured_gpu_energy.py` turns them into
 `mlsysim/engine/data/measured_gpu_energy.yaml`, the table behind the opt-in
 `mlsysim.engine.measured_energy` helpers. They return the measured standby
 power and cold-start energy, and a power model calibrated on these runs.
+
+# Measured tensor-parallel decode
+
+`gpu-tp-decode/` is a declared test of decode latency and GPU board energy for
+Llama-3.1-8B, Llama-2-13B and Llama-3.1-70B on 1 to 8 H100, H200 and A100 GPUs of one
+machine, with vLLM 0.6.4.post1. It compares both with MLSys·im predictions written before
+any run, and tests the fixed per-step cost that the paper's Benchmark 2b suggests.
+`../scripts/measure_tp_decode.py` measures and `../scripts/analyze_tp_decode.py` writes
+the summaries. `gpu-tp-decode/README.md` has the rules, the changes made after measuring
+began, and the results.
+
+`gpu-tp-followup/` is a second declared test. It measures how much of that fixed cost is
+host time, repeats the main configuration on the same machine, and compares vLLM
+0.6.4.post1 with 0.35.0. Its scripts are in `../scripts/tp_followup/`. It has no results
+yet. The folder has the plans, the predictions, and the data of the rehearsals and
+pilots, which never enter the results.

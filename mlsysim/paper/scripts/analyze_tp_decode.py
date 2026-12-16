@@ -695,6 +695,12 @@ def main(argv=None) -> int:
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
+    missing = [p.parent.name for p in sorted((args.data / "runs").glob("*/manifest.json"))
+               if not (p.parent / "trials.jsonl").exists()]
+    if missing:  # a checkout without the raw data would replace every result with an empty table
+        print(f"{len(missing)} runs have no trials.jsonl ({missing[0]}, ...). It is part of the raw data, which is "
+              "not in this repository. Nothing was written.", file=sys.stderr)
+        return 1
     outputs, report = analyze(args.data)
     print(report)
     stale = []

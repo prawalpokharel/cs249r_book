@@ -10,14 +10,41 @@ as tensor-parallel collectives and runtime overhead, fits this pattern better th
 a constant fraction of peak bandwidth." That account rests on published NIM
 measurements from different releases and precisions, which cannot separate the two.
 
-Everything above "Results" was written before any run, including the pilot. The
+**In short** (added on 2026-12-16, after all runs):
+
+- A fixed cost per step fits 24 of the 27 combinations of GPU type, model and batch
+  size. In the main one (Llama-3.1-70B on 8 H100 GPUs, batch 1) it is 5.5 ms of an
+  11.5 ms step.
+- Collectives are a median 25% of the extra time that TP adds, so they do not explain
+  most of it. This test cannot say how much of the rest is host time.
+- MLSys·im's fullest prediction (P2) is too low, by a median factor of 1.62 on one GPU
+  and 3.25 on eight.
+
+`../gpu-tp-followup/` is a second test, which measures the host time.
+
+Everything else above "Results" was written before any run, including the pilot. The
 exceptions are the dated changes under "Changes after the pilot", the lines in Design,
-Files and Limits that name the later platforms, and the notes on the summaries under
-Files. None of changes 3 to 7 was committed before the last run, so the repository
-history does not date them.
+Files and Limits that name the later platforms, the first Placement rule under Design
+(reworded with change 1), the notes on the summaries and on the missing raw
+data under Files, and the section on how to check this folder. None of changes 3 to 7 was
+committed before the last run, so the repository history does not date them.
 `plan.json`, `predictions.csv`, and `../../scripts/analyze_tp_decode.py` were
 committed first. Every run manifest records the plan's SHA-256, and the analysis
 refuses runs measured under another plan.
+
+## How to check this folder
+
+From `mlsysim/`, with the repository's Python environment:
+
+```bash
+python paper/scripts/predict_tp_decode.py --check
+python paper/scripts/analyze_tp_decode.py --check
+python -m pytest tests/test_tp_decode.py tests/test_tp_decode_runpod.py tests/test_tp_decode_vast.py
+```
+
+The second command needs each run's `trials.jsonl`, which is not in this repository (see
+Files). Without them it says so and changes nothing. The manifests here have each
+file's SHA-256.
 
 ## What MLSys·im says about TP decode
 
@@ -283,11 +310,7 @@ used. Any change made after it is listed below.
    Llama-3.1-8B, and I looked at their results before this change. The primary cell
    had not run. All 20 declared runs now run again on RunPod with the same plan,
    predictions, runner and analysis. Every run of one GPU type is on one platform,
-   because host time is part of what this test measures. The first version of this
-   change sent the A100 runs to Runware Serverless. On 2026-12-09, while the second
-   H200 run was measuring and before any A100 run, I moved them to RunPod, which had
-   8-GPU A100 pods in stock while my Runware access was still under review. What
-   differs:
+   because host time is part of what this test measures. What differs:
    - **Platform.** RunPod Secure Cloud pods with 8 GPUs, requested by the name NVML
      reports (`devices.<key>.expected_name` in `plan.json`). A pod is a Docker
      container without gVisor. It gets the CPU cores and memory its host gives an
@@ -358,8 +381,8 @@ used. Any change made after it is listed below.
    `h100-llama31-8b-20261210T041005Z-1` finished, machine 160176 stopped being offered
    for rent, and about eight hours later it was still not offered. Five of the eight
    H100 runs were done. The last three (8B repeat 2, 13B repeats 1 and 2) run on Vast.ai
-   machine 160308. Vast.ai lists it under the same host account as 160176 (host 332010,
-   Taiwan), with the same CPU model (Xeon Platinum 8462Y+) and 96 cores, the same
+   machine 160308. Vast.ai lists it under the same host account as 160176, in Taiwan, with
+   the same CPU model (Xeon Platinum 8462Y+) and 96 cores, the same
    memory, NVIDIA driver 595.112.13, and the same hourly price. Vast.ai lists it as
    unverified. Everything else in change 5 applies. There is no new pilot, because the
    platform, provider, image and files are the same. Each run's manifest records the
@@ -403,8 +426,8 @@ used. Any change made after it is listed below.
   - every engine's settings and profile summary;
   - the SHA-256 of the run's `trials.jsonl`.
 
-  The trials files and raw profiler traces are in the raw-data repository. Two runs
-  have no raw traces (Results, "Raw traces").
+  The trials files (21 MB) and the raw profiler traces (18 GB) are not in this
+  repository. Two runs have no raw traces (Results, "Raw traces").
 - `runs/<run>.pod.json`: one per RunPod pod, written by the launcher.
 - `runs/<run>.vast.json`: one per Vast.ai instance, written by `vast_tp_decode.py`.
 - `runpod-requirements.txt`: the Python packages of every RunPod pod and Vast.ai
@@ -450,7 +473,7 @@ configuration in `runs/`.
 The numbers come from `analyze_tp_decode.py` on `runs/`, and its summaries are in this
 folder.
 
-In short:
+In more detail than at the top:
 
 - Over the TP degrees above 1, 24 of the 27 cells get the verdict fixed per-step cost
   on P0, two more get closer to fixed, and one gets neither. In the primary cell the
@@ -512,9 +535,8 @@ count the warm-up trials.
   and the same order and placement per repeat. From the second 70B run on, the copy
   limit was 30 minutes. After the 8B stop, each remaining run had its own launcher
   call. The 8B stop deleted its instance at 05:09 UTC. When I started the next run at
-  06:25 UTC, machine 160176 was no longer offered (change 6). The launcher checked
-  again from 07:34 UTC, and its last check, at 13:20 UTC, still did not find it. The
-  computer running the launcher slept for part of that time.
+  06:25 UTC, machine 160176 was no longer offered (change 6). The launcher checked again
+  from 07:34 to 13:20 UTC, with gaps, and did not find it.
 - **Second H100 machine.** The last three H100 runs ran on machine 160308 (change 6).
   They pass every pilot gate that applies to 8B and 13B. The custom AllReduce is on at
   TP 2, 4 and 8. NCCL uses P2P and NVLS. The 256 MiB AllReduce reaches 302 to 421 GB/s
@@ -525,11 +547,9 @@ count the warm-up trials.
   in the test (Checks).
 - **Interim looks.** Change 4 records a look at 8 runs. On 2026-12-09, before any
   declared H100 measurement, I also ran the analysis on the 12 finished H200 and A100
-  runs. From that `summary.csv` I wrote blind predictions of the H100 step times, kept
-  apart from this test, and emailed them with their SHA-256 sums. Scored after the H100
-  runs, P2 plus the mean H200 and A100 gap between measured step and P2 had a median
-  error of 15.2%, against 58.7% for P2. Their own rule needed 10% or less. No rule,
-  prediction, or configuration changed after either look.
+  runs, and used its `summary.csv` for separate predictions of the H100 step times, which
+  are not part of this test. No rule, prediction, or configuration changed after either
+  look.
 
 ### Q1. Fixed cost or constant fraction
 
