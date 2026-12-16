@@ -319,8 +319,9 @@ def test_v064_spans_events_and_heartbeat(env, monkeypatch):
     assert out["rank"] == 0 and len(out["steps"]) == 4
     prefill, *decode = out["steps"]
     assert prefill[1] is None and prefill[2] is None and prefill[4] == 0  # eager: no L, no X
-    for (t_e, t_l, t_x, t_z, replays) in decode:
-        assert replays == 1
+    assert prefill[5] is None
+    for (t_e, t_l, t_x, t_z, replays, launch) in decode:
+        assert replays == 1 and launch >= 0.0
         assert t_l - t_e == pytest.approx(0.05) and t_x - t_l == pytest.approx(2.0)
         assert t_z - t_x == pytest.approx(0.2)
     periods = [b[1] - a[1] for a, b in zip(decode, decode[1:])]
@@ -349,7 +350,7 @@ def test_v064_driver_delay_and_gpu_sleep(env, monkeypatch):
     _generation(engine, worker.model_runner, 2)
     assert time.perf_counter() - start >= 3 * 0.002  # three engine steps, 2 ms each
     out = worker.tp_probe_collect()
-    for t_e, t_l, t_x, t_z, _ in out["steps"][1:]:
+    for t_e, t_l, t_x, t_z, _, _ in out["steps"][1:]:
         assert t_x - t_l == pytest.approx(3.0)  # 2 ms forward + 1 ms sleep inside the span
     slot = e.ctl.slot(1)
     assert slot["sleeps"] == 2 and e.ctl.slot(0)["delays"] == 3
@@ -437,7 +438,7 @@ def test_v035_steps_span_execute_to_sample(env, monkeypatch):
     replays = [s[4] for s in out["steps"]]
     assert replays == [3, 1, 1, 1, 1]
     assert out["steps"][3][3] is None and out["steps"][4][3] is not None
-    t_e, t_l, t_x, t_z, _ = out["steps"][1]
+    t_e, t_l, t_x, t_z, _, _ = out["steps"][1]
     assert t_x - t_l == pytest.approx(2.0) and t_z - t_x == pytest.approx(0.2)
     slots = e.ctl.slots()
     assert slots[1]["multi_replay"] == 1 and slots[1]["steps"] == 5 and slots[1]["spans"] == 5

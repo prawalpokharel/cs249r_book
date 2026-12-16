@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The L1-only checks of the follow-up TP decode test (design section 8).
+"""The L1-only checks of the follow-up TP decode test (README, Stages).
 
     python l1_checks.py --plan l1-plan.json --out RUN_DIR --python v064=PY --python v035=PY
 

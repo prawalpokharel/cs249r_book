@@ -108,6 +108,7 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
                           "t_ms": t["t"] * (1 + NOISE[g % 5] / 2) + busy,
                           "client_ms": t.get("client", t["itl"]) * (1 + NOISE[g % 5] / 2) + busy,
                           "gm_ms": t["gm"] * (1 + NOISE[(g + 2) % 5]),
+                          "launch_ms": t.get("launch", 0.2),
                           "min_rank_counts": {str(config["tp"] - 1): 511}})
         if config["profile"]:
             profiles.append({"config_id": config["id"], "first_step": 224, "steps": 64, "summary": {
@@ -116,6 +117,7 @@ def write_run(root: Path, plan: dict, pod: str, run: int, truth, cpu_model: str 
                 "steps": 64, "forward_span_min_ms": t["span"], "forward_busy_ms": t["span"] / 1.08,
                 "outside_ms": t["go"], "outside_tail_ms": t["go"] * 0.8,
                 "outside_pre_ms": t["go"] * 0.2, "period_ms": t["itl"],
+                "launch_call_ms": 0.4, "launch_wait_ms": 0.4, "launch_wait_share": t.get("wait_share", 1.0),
                 "forward_categories_ms": {"gemm": t["span"] * 0.6, "collective": t["span"] * 0.2}}})
         details[config["id"]] = {"knob_problems": [], "cpu_benchmark": {"seconds": 0.5},
                                  **({"sleep_ms": t["sleep_ms"]} if t.get("sleep_ms") else {})}
@@ -206,6 +208,84 @@ def test_f1_verdicts_follow_the_share_interval(root):
     assert all(r["pass"] == "True" for r in rows(outputs, "controls.csv") if r["required"] == "True")
 
 
+def test_f1_needs_the_same_verdict_with_the_launch_wait(root):
+    # H is 1.1 of 2.7 ms, so "mostly GPU". With a 0.6 ms launch wait it is 1.7, so "mostly host".
+    def slow_launch(a_h, a_g, **more):
+        truth = default_truth(a_h, a_g)
+        return lambda config: {**truth(config), "launch": 0.6, **more}
+
+    write_all(root, {"H100-A": slow_launch(1.1, 1.6), "A100": slow_launch(0.5, 2.2),
+                     "H200": slow_launch(1.1, 1.6, wait_share=0.0)})
+    outputs, report = analysis.analyze(root)
+    h100, a100, h200 = (f1_rows(outputs, pod) for pod in ("H100-A", "A100", "H200"))
+    assert h100["1"]["share_by_interval"] == "mostly GPU"
+    assert h100["1"]["share_launch_by_interval"] == "mostly host"
+    assert h100["1"]["verdict"] == "undetermined" and h100["all"]["verdict"] == "undetermined"
+    assert float(h100["1"]["share_launch"]) == pytest.approx(1.7 / 2.7, abs=0.01)
+    assert a100["all"]["verdict"] == "mostly GPU"  # 0.5 and 1.1 of 2.7 are both below half
+    assert h200["all"]["verdict"] == "mostly GPU"  # the GPU starts at once, so the GPU waits for nothing
+    assert float(h200["1"]["share_launch"]) == pytest.approx(float(h200["1"]["share"]), abs=1e-6)
+    assert "with the launch wait" in report
+    step = next(r for r in rows(outputs, "steps.csv") if r["id"] == _id("H100-A", 2) and r["run"] == "1")
+    assert float(step["launch_ms"]) == pytest.approx(0.6) and float(step["w_ms"]) == pytest.approx(0.6)
+    gm, level = float(step["gm_ms"]), float(step["level_ratio"])
+    assert float(step["level_less_wait"]) == pytest.approx(level * (gm - 0.6) / gm) and step["level"] == "True"
+
+
+def test_the_report_says_which_runs_shared_a_machine(root, tmp_path):
+    plan = plan_of(root)
+    first_run = tmp_path / "gpu-tp-decode-runs" / "h100-llama31-70b-1"
+    first_run.mkdir(parents=True)
+    gpus = {m: [{"uuid": f"GPU-{m}-{i}"} for i in range(8)] for m in ("one", "two")}
+    (first_run / "manifest.json").write_text(json.dumps({"gpus": gpus["one"]}))
+    runs = [{"pod_type": p, "run": i, "manifest": {"gpus": gpus[m]}}
+            for p, i, m in (("H100-A", 1, "one"), ("H100-A", 2, "one"), ("A100", 1, "two"), ("A100", 2, "one"))]
+    assert analysis.machine_lines(plan, runs, first_run.parent) == [
+        "  H100-A: same machine in every run; first-test runs on it: h100-llama31-70b-1",
+        "  A100: not the same machine in every run; first-test runs on it: h100-llama31-70b-1"]
+
+
+def test_slow_generations_are_counted_and_leave_the_median_share(root):
+    busy = _id("H100-A", 4)
+    truth = tweak(default_truth(0.8, 1.9), **{busy: {"busy_ms": 1.0}})  # 1 ms in each of 511 steps is 0.5 s
+    write_run(root, plan_of(root), "H100-A", 1, truth)
+    outputs, report = analysis.analyze(root)
+    step = {r["id"]: r for r in rows(outputs, "steps.csv")}
+    assert step[busy]["slow_generations"] == "1" and step[_id("H100-A", 2)]["slow_generations"] == "0"
+    row = f1_rows(outputs, "H100-A")["1"]
+    assert float(row["share_of_medians"]) == pytest.approx(0.8 / 2.7, abs=0.005)
+    assert float(row["share"]) != pytest.approx(float(row["share_of_medians"]), abs=0.002)
+    assert "slow span generations" in report and "1 of 440" in report
+
+
+def test_f1_without_a_launch_time_gets_no_verdict(root):
+    def drop(records, spans, profiles, details):
+        for span in spans:
+            if span["config_id"] == _id("H100-A", 4):
+                del span["launch_ms"]
+
+    write_run(root, plan_of(root), "H100-A", 1, default_truth(), edit=drop)
+    row = f1_rows(analysis.analyze(root)[0], "H100-A")["1"]
+    assert row["verdict"] == "no verdict" and "no launch time" in row["problems"] and row["share"]
+
+
+def test_the_share_interval_covers_the_declared_level_errors(root):
+    write_run(root, plan_of(root), "H100-A", 1, default_truth(0.8, 1.9))
+    row = f1_rows(analysis.analyze(root)[0], "H100-A")["1"]
+    width = float(row["share_ci95_hi"]) - float(row["share_ci95_lo"])
+    assert 0.06 < width < 0.25  # the generations alone give under 0.03
+
+
+def test_device_gap_needs_the_same_verdict_with_the_launch_wait(root):
+    # a_H 0.8 -> 1.1 of a 1.0 ms gap. A launch wait that is 0.6 ms longer on the A100 makes it 0.9.
+    h100, a100 = default_truth(0.8, 1.9), default_truth(1.1, 2.6)
+    write_all(root, {"H100-A": h100, "A100": lambda config: {**a100(config), "launch": 0.8}})
+    gaps = {r["run"]: r for r in rows(analysis.analyze(root)[0], "device_gap.csv") if r["pod_type"] == "A100"}
+    assert float(gaps["1"]["ratio"]) == pytest.approx(0.3, abs=0.03)
+    assert float(gaps["1"]["ratio_launch"]) == pytest.approx(0.9, abs=0.03)
+    assert gaps["all"]["verdict"] == "undetermined"
+
+
 def test_device_gap_verdicts(root):
     # A100: a_H 0.8 -> 1.8, a_G 1.9 -> 2.1, so the host makes 1.0 of the 1.2 ms gap.
     # H200: a_H 0.8 -> 0.82, a_G 1.9 -> 1.5, so the host explains almost none of it.
@@ -240,10 +320,11 @@ def test_a_pod_type_left_with_one_run_is_undetermined(root):
     # Section 9: a second failure leaves the pod type with one run, and its verdicts are "undetermined".
     plan = plan_of(root)
     write_all(root, {"H100-A": default_truth(0.8, 1.9)})
-    write_run(root, plan, "A100", 1, default_truth(1.8, 2.1))
+    truth = default_truth(1.8, 2.1)  # a share of 1.8 / 3.9, with a launch wait too short to change it
+    write_run(root, plan, "A100", 1, lambda config: {**truth(config), "launch": 0.0})
     outputs, report = analysis.analyze(root)
     a100 = f1_rows(outputs, "A100")
-    assert a100["1"]["verdict"] == "mostly GPU" and a100["all"]["verdict"] == "undetermined"  # share 1.8 / 3.9
+    assert a100["1"]["verdict"] == "mostly GPU" and a100["all"]["verdict"] == "undetermined"
     gaps = {(r["pod_type"], r["run"]): r for r in rows(outputs, "device_gap.csv")}
     assert gaps[("A100", "1")]["verdict"] == "host explains the gap"
     assert gaps[("A100", "all")]["verdict"] == "undetermined"
@@ -565,13 +646,79 @@ def test_broken_runs_are_excluded(root):
     manifest = json.loads((stale / "manifest.json").read_text())
     manifest["plan_sha256"] = "0" * 64
     (stale / "manifest.json").write_text(json.dumps(manifest))
-    runs, excluded, _ = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"))
+    runs, excluded, _ = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"), PREDICTIONS)
     assert [r["name"] for r in runs] == [good.name]
     reasons = dict(excluded)
     assert reasons["empty"] == ["manifest.json missing"]
     assert reasons["changed"] == ["spans.jsonl does not match its manifest hash"]
     assert "repeats h200-run1" in reasons["twin"][0]
     assert reasons["stale"] == ["plan hash differs from plan.json"]
+
+
+def _failing(truth):
+    """A run whose driver delay did not come back, so its recovery rule fails."""
+    def values(config):
+        out = truth(config)
+        if config["knob"]["kind"] == "driver_delay":
+            out = {**out, "itl": out["itl"] + 0.5, "t": out["t"] + 0.5}
+        return out
+    return values
+
+
+def test_a_run_that_failed_its_checks_is_replaced_by_its_one_repeat(root):
+    plan = plan_of(root)
+    for name, minute, truth in (("a-first", 0, _failing(default_truth())), ("b-repeat", 1, default_truth(0.9, 1.9)),
+                                ("c-again", 2, default_truth(1.0, 1.9))):
+        run_dir = write_run(root, plan, "H200", 1, truth, name=name)
+        manifest = json.loads((run_dir / "manifest.json").read_text())
+        manifest["started_utc"] = f"2026-12-20T00:0{minute}:00Z"
+        (run_dir / "manifest.json").write_text(json.dumps(manifest))
+    runs, excluded, _ = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"), PREDICTIONS)
+    assert [r["name"] for r in runs] == ["b-repeat"]
+    reasons = {name: problems[0] for name, problems in excluded}
+    assert reasons["a-first"] == "failed its checks and was repeated by b-repeat: recovery rule failed"
+    assert reasons["c-again"].startswith("repeats b-repeat")
+
+
+def test_a_repeat_is_not_used_when_the_first_run_passed(root):
+    plan = plan_of(root)
+    write_run(root, plan, "H200", 1, default_truth(), name="a-first")
+    write_run(root, plan, "H200", 1, default_truth(1.2, 1.5), name="b-repeat")
+    runs, excluded, _ = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"), PREDICTIONS)
+    assert [r["name"] for r in runs] == ["a-first"] and excluded[0][0] == "b-repeat"
+
+
+def test_the_run_gate_names_failed_checks_and_no_result(root):
+    plan = plan_of(root)
+    gates = _load("tp_followup_l1_gates", FOLLOW / "l1_gates.py")
+    write_run(root, plan, "H200", 1, default_truth(), name="good")
+    write_run(root, plan, "H200", 2, _failing(default_truth()), name="bad")
+    assert gates.gates(root, "good", "run")[0][1:] == (True, {"failed": []})
+    name, ok, detail = gates.gates(root, "bad", "run")[0]
+    assert not ok and detail == {"failed": ["recovery rule failed"]}
+
+
+def test_the_run_gate_says_what_to_do_next(root, capsys):
+    plan = plan_of(root)
+    gates = _load("tp_followup_l1_gates", FOLLOW / "l1_gates.py")
+    for minute, (name, truth) in enumerate((("first", _failing(default_truth())), ("repeat", _failing(default_truth())),
+                                            ("other", default_truth()))):
+        run_dir = write_run(root, plan, "H200", 2 if name == "other" else 1, truth, name=name)
+        manifest = json.loads((run_dir / "manifest.json").read_text())
+        manifest["started_utc"] = f"2026-12-20T00:0{minute}:00Z"
+        (run_dir / "manifest.json").write_text(json.dumps(manifest))
+
+    def said(job):
+        code = gates.main([job, "--data", str(root), "--stage", "run"])
+        return code, capsys.readouterr().out.splitlines()
+
+    assert said("first") == (1, ["FAIL: the run's checks", "  recovery rule failed", "  repeat this run once on a new pod"])
+    assert said("repeat") == (1, ["FAIL: the run's checks", "  recovery rule failed",
+                                  "  this run already repeats first, so there is no further repeat"])
+    assert said("other") == (0, ["pass: the run's checks", "  no repeat"])
+    with pytest.raises(SystemExit, match="has no manifest"):
+        gates.main(["mistyped", "--data", str(root), "--stage", "run"])
+    assert not (root / "raw" / "mistyped").exists()
 
 
 def test_lines_after_the_last_manifest_are_ignored(root):
@@ -583,7 +730,7 @@ def test_lines_after_the_last_manifest_are_ignored(root):
     manifest = json.loads((run_dir / "manifest.json").read_text())
     del manifest["finished_utc"]
     (run_dir / "manifest.json").write_text(json.dumps(manifest))
-    runs, excluded, notes = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"))
+    runs, excluded, notes = analysis.load_runs(root, plan, protocol.sha256_file(root / "plan.json"), PREDICTIONS)
     assert len(runs) == 1 and not excluded
     assert any("bytes after the last manifest are ignored" in n for n in notes)
     assert any("did not finish" in n for n in notes)

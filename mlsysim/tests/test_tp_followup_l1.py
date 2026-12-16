@@ -363,11 +363,11 @@ def test_a_good_job_passes_every_gate(gates, checks, tmp_path, capsys):
     write_job(tmp_path, checks)
     assert gates.main([JOB, "--data", str(tmp_path)]) == 0
     printed = capsys.readouterr().out.splitlines()
-    assert len(printed) == 11 and all(line.startswith("pass: ") for line in printed)
+    assert len(printed) == 12 and all(line.startswith("pass: ") for line in printed)
     assert not any(ch.isdigit() for line in printed for ch in line.replace("0.6.4", "").replace("0.35.0", "")
                    .replace("1%", "").replace("rank-0", ""))  # only pass or fail, no measurement
     saved = json.loads((tmp_path / "raw" / JOB / "l1-gates.json").read_text())
-    assert [g["pass"] for g in saved] == [True] * 11
+    assert [g["pass"] for g in saved] == [True] * 12
 
 
 @pytest.mark.parametrize("breakage, gate", [
@@ -458,7 +458,9 @@ def test_each_breakage_fails_its_gate(gates, checks, tmp_path, breakage, gate):
     pod_path.write_text(json.dumps(pod))
     outcome = results(gates, tmp_path)
     assert outcome[gate] is False
-    assert [name for name, ok in outcome.items() if not ok] == [gate]
+    # without a profile there is no idle share for the launch call either
+    also = ["the launch call is timed in every configuration"] if breakage == "profile" else []
+    assert [name for name, ok in outcome.items() if not ok] == [gate, *also]
 
 
 def test_a_job_whose_files_do_not_load(gates, checks, tmp_path):
@@ -480,7 +482,7 @@ def test_a_failed_pod_is_gated_from_its_partial_copy(gates, checks, tmp_path, ca
     printed = capsys.readouterr().out.splitlines()
     assert printed[0].startswith("note: no pod finished")
     assert [x for x in printed[1:] if x.startswith("FAIL")] == ["FAIL: the probe, copy-back and self-deletion work"]
-    assert len(printed) == 12
+    assert len(printed) == 13
 
 
 def test_a_sampler_that_does_not_stop_is_killed(checks):
@@ -540,10 +542,11 @@ def test_a_good_pilot_passes_every_pilot_gate(gates, tmp_path, capsys):
     assert printed == ["pass: the environments build", "pass: every expected process has a heartbeat on each version",
                        "pass: the recovery rule and level check pass on 0.6.4", "pass: the T gate passes",
                        "pass: profiles summarize on the machine",
+                       "pass: the launch call is timed in every configuration",
                        "pass: the bandwidth probe and collectives benchmark run",
                        "pass: the copy-back and self-deletion work"]
     saved = json.loads((tmp_path / "raw" / PILOT_JOB / "pilot-gates.json").read_text())
-    assert len(saved) == 7 and not (tmp_path / "raw" / PILOT_JOB / "l1-gates.json").exists()
+    assert len(saved) == 8 and not (tmp_path / "raw" / PILOT_JOB / "l1-gates.json").exists()
 
 
 @pytest.mark.parametrize("breakage, gate", [
@@ -580,6 +583,36 @@ def test_each_pilot_breakage_fails_its_gate(gates, tmp_path, breakage, gate):
         path.write_text(json.dumps(pod))
     outcome = {name: ok for name, ok, _detail in gates.gates(tmp_path, PILOT_JOB, "pilot")}
     assert [name for name, ok in outcome.items() if not ok] == [gate]
+
+
+@pytest.mark.parametrize("change", [{"launch_ms": None}, {"launch_ms": 50.0}])
+def test_a_missing_or_impossible_launch_time_fails_its_gate(gates, tmp_path, change):
+    def edit(records, spans, profiles, details):
+        next(s for s in spans if s["config_id"].endswith("tp8-b1-128x512-again")).update(change)
+
+    write_pilot(tmp_path, gates, synthetic.default_truth(), edit)
+    outcome = {name: ok for name, ok, _detail in gates.gates(tmp_path, PILOT_JOB, "pilot")}
+    assert [name for name, ok in outcome.items() if not ok] == ["the launch call is timed in every configuration"]
+
+
+def test_records_lists_pods_and_gates_without_addresses_or_balances(tmp_path, capsys):
+    records = _load("tp_followup_records", FOLLOW / "records.py")
+    assert records.main(["--data", str(tmp_path)]) == 1 and not (tmp_path / "pods.csv").exists()
+    for job, pod, outcome, created in (("pilot-x", "p2", "finished", "2026-12-16T02:00:00Z"),
+                                       ("pilot-x", "p1", "wrong host", "2026-12-16T01:00:00Z")):
+        folder = tmp_path / "raw" / job / pod
+        folder.mkdir(parents=True)
+        (folder / "pod.json").write_text(json.dumps({
+            "id": f"id-{pod}", "provider": "runpod", "place": "US-MO-1", "stage": "pilot", "pod_type": "A100", "run": 1,
+            "outcome": outcome, "created_utc": created, "deleted_utc": "2026-12-16T02:30:00Z",
+            "balance_before": 123.45, "host": "203.0.113.9", "pod_side": {"host_check": {"cpu_model": "EPYC 7742"}}}))
+    (tmp_path / "raw" / "pilot-x" / "pilot-gates.json").write_text(json.dumps([{"gate": "g", "pass": False}]))
+    (tmp_path / "ledger-billed.json").write_text(json.dumps({"runpod:id-p1": {"usd": 0.777}}))
+    assert records.main(["--data", str(tmp_path)]) == 0
+    pods = (tmp_path / "pods.csv").read_text()
+    assert pods.splitlines()[1].endswith("EPYC 7742,wrong host,2026-12-16T01:00:00Z,2026-12-16T02:30:00Z,90,0.78")
+    assert "203.0.113.9" not in pods and "123.45" not in pods
+    assert (tmp_path / "gates.csv").read_text().splitlines() == ["job,gate,pass", "pilot-x,g,False"]
 
 
 def test_a_profile_without_its_times_fails_the_profile_gate(gates):

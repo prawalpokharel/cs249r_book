@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the follow-up's span definitions to the first test's profiles (design section 7).
+"""Apply the follow-up's span definitions to the first test's profiles.
 
     python paper/scripts/tp_followup/first_test_spans.py
 
@@ -15,7 +15,7 @@ adds the span view of the same steps:
   times with CUDA events around the replay.
 * span over busy: forward span over forward busy time. The gap is idle time between
   kernels inside the graph. It decides which profile quantity the level check
-  compares with Gm (design section 3).
+  compares with Gm (README, Step spans).
 * launch to kernel: rank 0's median time from the start of cudaGraphLaunch to the
   graph's first kernel. The profiler slows the host, so this is an upper bound.
 * H: the run's measured ITL minus (forward span + Go), the follow-up's decomposition
@@ -198,6 +198,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--only", help="a regular expression on run names")
     args = parser.parse_args(argv)
+    if args.only and args.out == OUT:
+        parser.error("--only gives part of the table, so it needs --out")
+    missing = [p.parent.name for p in sorted((args.first / "runs").glob("*/manifest.json"))
+               if not (p.parent / "trials.jsonl").exists()
+               or not (args.first / "raw" / p.parent.name / "profiles.tar").exists()]
+    if missing and not args.only:  # a checkout without the raw data would replace the table with an empty one
+        print(f"{len(missing)} runs have no raw data ({missing[0]}, ...), which is not in this repository. "
+              "Nothing was written.", file=sys.stderr)
+        return 1
     plan_path = args.first / "plan.json"
     plan = json.loads(plan_path.read_text())
     runs, _excluded = first.load_runs(args.first, plan, protocol.sha256_file(plan_path))

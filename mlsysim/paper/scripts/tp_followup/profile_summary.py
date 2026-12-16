@@ -19,6 +19,11 @@ Per step it gives, in ms:
   other ranks it also waits for a slower host.
 * ``outside_tail`` (Gt) and ``outside_pre`` (Gp): ``outside`` split at the last
   device-to-host copy of the gap, which ends sampling.
+* ``launch_call``, ``launch_wait``, ``launch_wait_share``: on the rank with the shortest
+  forward span, the host time in the graph launch call, the time the GPU is idle between the
+  start of that call and the graph's first kernel, and their ratio (at most 1), as medians. A
+  ratio of 1 means the GPU idles for the whole call. The profiler makes the call longer, so
+  the analysis uses only the ratio.
 * ``period``: rank 0's time from one forward block's start to the next.
 
 Profiles give kernel durations correctly even when the profiler slows the host, so
@@ -27,7 +32,9 @@ only busy times are taken from them. Means are over the steps of the window.
 
 from __future__ import annotations
 
+import bisect
 import gzip
+import itertools
 import json
 import statistics
 from collections import defaultdict
@@ -79,7 +86,7 @@ def union_us(intervals: list[tuple[float, float]]) -> float:
 def rank_steps(events: list[dict]) -> list[dict]:
     """Forward blocks in time order, each with the outside activities that follow it."""
     activity = [e for e in events if e.get("ph") == "X" and e.get("cat") in ACTIVITY]
-    launches = {e["args"]["correlation"] for e in events
+    launches = {e["args"]["correlation"]: e for e in events
                 if e.get("ph") == "X" and e.get("cat") in ("cuda_runtime", "cuda_driver")
                 and "GraphLaunch" in e.get("name", "") and "correlation" in e.get("args", {})}
     blocks = defaultdict(list)
@@ -89,6 +96,10 @@ def rank_steps(events: list[dict]) -> list[dict]:
         (blocks[corr] if corr in launches else outside).append(e)
     ordered = sorted(blocks.values(), key=lambda es: min(float(e["ts"]) for e in es))
     outside.sort(key=lambda e: float(e["ts"]))
+    # The latest end of any earlier GPU activity, to see whether the GPU was idle when a launch began.
+    timeline = sorted((float(e["ts"]), float(e["ts"]) + float(e.get("dur", 0.0))) for e in activity)
+    starts = [a for a, _ in timeline]
+    latest = list(itertools.accumulate((b for _, b in timeline), max))
     steps = []
     for i, es in enumerate(ordered):
         start = min(float(e["ts"]) for e in es)
@@ -99,6 +110,11 @@ def rank_steps(events: list[dict]) -> list[dict]:
         step = {"start": start, "end": end, "span": end - start,
                 "busy": union_us([(float(e["ts"]), float(e["ts"]) + float(e.get("dur", 0.0))) for e in es]),
                 "categories": {c: by_cat.get(c, 0.0) for c in CATEGORIES}}
+        launch = launches[es[0]["args"]["correlation"]]
+        step["launch_call"] = float(launch.get("dur", 0.0))
+        before = bisect.bisect_left(starts, start)
+        idle_from = max(float(launch["ts"]), latest[before - 1]) if before else float(launch["ts"])
+        step["launch_wait"] = max(0.0, start - idle_from)
         if i + 1 < len(ordered):
             nxt = min(float(e["ts"]) for e in ordered[i + 1])
             step["next_start"] = nxt
@@ -125,11 +141,17 @@ def summarize(paths: list[Path]) -> dict:
     order = sorted(ranks)
     forward_busy, forward_span, outside, tail, pre, period, gap_idle = [], [], [], [], [], [], []
     coll_rank0, coll_min, categories = [], [], defaultdict(list)
+    launch_call, launch_wait, launch_share = [], [], []
     for i in range(n):
         busy = {r: ranks[r][i]["busy"] for r in order}
         least = min(busy, key=busy.get)
         forward_busy.append(busy[least])
         forward_span.append(min(ranks[r][i]["span"] for r in order))
+        last = min((ranks[r][i] for r in order), key=lambda s: s["span"])
+        launch_call.append(last["launch_call"])
+        launch_wait.append(last["launch_wait"])
+        if last["launch_call"] > 0:  # the part of the launch call with the GPU idle
+            launch_share.append(min(1.0, max(0.0, last["launch_wait"] / last["launch_call"])))
         for c, v in ranks[least][i]["categories"].items():
             categories[c].append(v)
         if i + 1 >= n:
@@ -173,6 +195,8 @@ def summarize(paths: list[Path]) -> dict:
         period_median_ms=statistics.median(period) / 1000.0, gap_idle_rank0_ms=ms(gap_idle),
         gap_collectives_rank0_ms=ms(coll_rank0), gap_collectives_min_ms=ms(coll_min),
         forward_categories_ms={c: ms(v) for c, v in categories.items()},
+        launch_call_ms=statistics.median(launch_call) / 1000.0, launch_wait_ms=statistics.median(launch_wait) / 1000.0,
+        launch_wait_share=statistics.median(launch_share) if launch_share else None,
     )
     return out
 

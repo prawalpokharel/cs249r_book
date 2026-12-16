@@ -17,15 +17,20 @@ Per configuration and run:
   and generations.
 * Go = Gt + Gp: GPU busy time outside the forward from the configuration's profile. A
   control configuration takes it from the base configuration of the same engine.
-* G = Gm + Go and H = T - G, all from the span generations. H exists only when T is within
+* W: the time the GPU waits for the graph launch call (README, change 12). It is the call's
+  part of Gm in the span generations (``measure.span_summary``), times the share of the call
+  with the GPU idle in the profile.
+* G = Gm + Go and H = T - G, all from the span generations. H + W is H with the wait counted
+  as host time. H exists only when T is within
   ``t_gate`` of the client's step time for the same generations (``client_ms``).
 * Level check: Gm within ``level_tolerance`` of the profile's forward span, first kernel
   start to last kernel end of the graph replay (per step the minimum over ranks, like
   Gm). The forward busy time leaves out the idle gaps between kernels inside the graph,
   which X - L contains, so it is reported and not used here.
 
-Bootstrap: ``bootstrap`` draws per configuration and run. Trials are resampled for ITL
-and span generations for Gm. Profile times enter as measured. Each configuration's
+Bootstrap: ``bootstrap`` draws per configuration and run. Trials are resampled for ITL.
+Span generations are resampled for T, Gm and the launch time together. F1 and the device gap
+add a declared error of H and G (``level_errors``). Profile times enter as measured. Each configuration's
 draws use their own generator seeded from the plan seed, the run and the configuration.
 """
 
@@ -59,6 +64,8 @@ F1_DEGREES = (2, 4, 8)
 GAP_PODS = ("A100", "H200")
 DESCRIPTIVE_PODS = ("H100-B",)  # F1 reports its decomposition with no verdict
 REFERENCE_POD = "H100-A"
+# A span generation is slow when its host time exceeds its configuration's median by this much in total.
+SLOW_GENERATION_S = 0.1
 NO_VERDICT = "no verdict"
 NOT_RUN = "not run"
 
@@ -136,9 +143,15 @@ def load_run(run_dir: Path, plan: dict, plan_sha: str) -> tuple[dict | None, lis
     return run, [], notes
 
 
-def load_runs(root: Path, plan: dict, plan_sha: str) -> tuple[list[dict], list[tuple[str, list[str]]], list[str]]:
+def load_runs(root: Path, plan: dict, plan_sha: str, predictions: dict
+              ) -> tuple[list[dict], list[tuple[str, list[str]]], list[str]]:
+    """The runs to use, the ones left out with the reason, and notes.
+
+    A run index measured twice follows the README's repeat rule: the first run is used if it
+    passed its checks, else the second, whatever the second shows.
+    """
     runs, excluded, notes = [], [], []
-    seen = {}
+    same = defaultdict(list)
     folder = root / "runs"
     for run_dir in sorted(p for p in folder.iterdir() if p.is_dir()) if folder.is_dir() else []:
         run, problems, run_notes = load_run(run_dir, plan, plan_sha)
@@ -146,12 +159,18 @@ def load_runs(root: Path, plan: dict, plan_sha: str) -> tuple[list[dict], list[t
         if run is None:
             excluded.append((run_dir.name, problems))
             continue
-        key = (run["pod_type"], run["run"])
-        if key in seen:
-            excluded.append((run_dir.name, [f"repeats {seen[key]} ({key[0]} run {key[1]})"]))
-            continue
-        seen[key] = run_dir.name
-        runs.append(run)
+        same[(run["pod_type"], run["run"])].append(run)
+    for (pod, index), group in same.items():
+        group.sort(key=lambda r: (r["manifest"].get("started_utc") or "", r["name"]))
+        failed = run_problems(plan, collect(plan, group[:1])[(pod, index)], predictions) if len(group) > 1 else []
+        used = group[1] if failed else group[0]
+        runs.append(used)
+        for run in group:
+            if run is used:
+                continue
+            reason = (f"failed its checks and was repeated by {used['name']}: " + "; ".join(failed)
+                      if failed and run is group[0] else f"repeats {used['name']} ({pod} run {index})")
+            excluded.append((run["name"], [reason]))
     order = {name: pod["order"] for name, pod in plan["pod_types"].items()}
     runs.sort(key=lambda r: (order[r["pod_type"]], r["run"]))
     return runs, excluded, notes
@@ -165,6 +184,26 @@ def cpu_key(name: str | None) -> str | None:
     /proc/cpuinfo differ in case and wording between hosts with the same CPU."""
     found = re.search(r"(?<![\w.])(\d{4,5}[A-Z]{0,2}\+?)(?!\w)", (name or "").upper())
     return found.group(1) if found else None
+
+
+def gpu_ids(manifest: dict) -> frozenset:
+    """The UUIDs of a run's GPUs, which name its machine: two runs with the same eight had the same one."""
+    return frozenset(g["uuid"] for g in manifest.get("gpus") or [] if isinstance(g, dict) and g.get("uuid"))
+
+
+def machine_lines(plan: dict, runs: list[dict], first_runs: Path) -> list[str]:
+    """Per pod type: whether its runs had the same GPUs, and which runs of the first test had them too."""
+    earlier = {p.parent.name: gpu_ids(json.loads(p.read_text())) for p in sorted(first_runs.glob("*/manifest.json"))}
+    lines = []
+    for pod in plan["pod_types"]:
+        ids = [(r["run"], gpu_ids(r["manifest"])) for r in runs if r["pod_type"] == pod]
+        if not ids or not all(s for _, s in ids):
+            continue
+        same = "one run" if len(ids) == 1 else (
+            "same machine in every run" if len({s for _, s in ids}) == 1 else "not the same machine in every run")
+        found = [name for name, s in earlier.items() if s and any(s == mine for _, mine in ids)]
+        lines.append(f"  {pod}: {same}; first-test runs on it: {', '.join(found) or 'none'}")
+    return lines
 
 
 def mean(values) -> float | None:
@@ -278,6 +317,7 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                     "slowed": sum(t["slowed"] for t in trials), "itl": None, "itl_draws": None, "t": None,
                     "t_draws": None, "client": None, "g_median": None, "h_median": None,
                     "gm": None, "gm_draws": None, "go": None, "g": None, "h": None, "h_draws": None,
+                    "launch": None, "w": None, "w_draws": None, "wait_share": None,
                     "t_gate": None, "level": None, "fidelity": None, "notes": []}
             cell["notes"] += missing_notes(run, cid, detail)
             if detail.get("error"):
@@ -306,11 +346,16 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                 else:
                     cell["notes"].append("no client time for the span generations")
                 cell["gm"] = statistics.fmean(gm)
+                host_s = [(t - m) * s["decode_steps"] / 1000.0 for t, m, s in zip(ts, gm, good)]
+                cell["slow"] = sum(x - statistics.median(host_s) >= SLOW_GENERATION_S for x in host_s)
                 rng = _seeded(plan, run, cid, "gm")
                 # T and Gm are drawn together, because H is their difference within a generation.
                 picks = [[rng.randrange(len(gm)) for _ in gm] for _ in range(boot)]
                 cell["gm_draws"] = [statistics.fmean(gm[i] for i in pick) for pick in picks]
                 cell["t_draws"] = [statistics.fmean(ts[i] for i in pick) for pick in picks]
+                launch = [s.get("launch_ms") for s in good]
+                if None not in launch:
+                    cell["launch"] = statistics.fmean(launch)
                 counts = defaultdict(int)
                 for s in good:
                     for rank, n in s.get("min_rank_counts", {}).items():
@@ -348,6 +393,13 @@ def collect(plan: dict, runs: list[dict]) -> dict:
                     cell["h"] = cell["t"] - cell["g"]
                     cell["h_median"] = statistics.median(t - m for t, m in zip(ts, gm)) - cell["go"]
                     cell["h_draws"] = [t - (m + cell["go"]) for t, m in zip(cell["t_draws"], cell["gm_draws"])]
+                cell["wait_share"] = summary.get("launch_wait_share")
+                if cell["launch"] is not None and cell["wait_share"] is not None:
+                    cell["w"] = cell["launch"] * cell["wait_share"]
+                    if cell.get("level_ratio"):  # reported without a limit (README, "Level check")
+                        cell["level_less_wait"] = cell["level_ratio"] * (1 - cell["w"] / cell["gm"])
+                    cell["w_draws"] = [cell["wait_share"] * statistics.fmean(launch[i] for i in pick)
+                                       for pick in picks]
             cells[cid] = cell
         out[(run["pod_type"], run["run"])] = cells
     return out
@@ -365,9 +417,22 @@ def find(cells: dict, **match) -> dict | None:
 # --------------------------------------------------------------------------- rules
 
 
-# The GPU part of a step can run 1 to 4% faster or slower from one configuration to the next (L1 and the
-# A100 pilot). The GPU sleep's change in G may be off by this share of the baseline G on top of the tolerance.
+# The GPU part of a step can run up to 2.4% faster in one configuration than in its repeat (L1 and the
+# pilots). The GPU sleep's change in G may be off by this share of the baseline G on top of the tolerance.
 GPU_SPEED_ALLOWANCE = 0.02
+
+
+def level_errors(plan: dict, run: dict, cell: dict) -> tuple[list[float], list[float]]:
+    """Per draw, an error of H against G and a change of G, for what resampling generations cannot show.
+
+    The recovery rule accepts an H that is off by ``sleep_h_tolerance_ms`` and a G that moves by
+    ``GPU_SPEED_ALLOWANCE``. Each limit is taken as two standard deviations of a normal error,
+    drawn for each configuration and run.
+    """
+    rng = _seeded(plan, run, cell["config"]["id"], "level")
+    sd_h, sd_g = plan["rules"]["sleep_h_tolerance_ms"] / 2, GPU_SPEED_ALLOWANCE * cell["g"] / 2
+    boot = range(plan["rules"]["bootstrap"])
+    return [rng.gauss(0.0, sd_h) for _ in boot], [rng.gauss(0.0, sd_g) for _ in boot]
 
 
 def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int, int] = (1, 8)) -> dict:
@@ -435,7 +500,11 @@ def recovery(plan: dict, cells: dict, version: str = "v064", degrees: tuple[int,
 
 def host_share(plan: dict, cells: dict, predictions: dict, version: str, workload: str, batch: int,
                gates: bool) -> dict | None:
-    """F1 for one run: the fits, the share a_H / a with its interval, the Q1 rule, and the verdict."""
+    """F1 for one run: the fits, the share a_H / a with its interval, the Q1 rule, and the verdict.
+
+    The share is computed twice: with H, and with H + W (``_launch``), where W is the time the GPU
+    waits for the graph launch call. A verdict needs both to agree.
+    """
     rules = plan["rules"]
     members = [find(cells, block="main70b" if workload == "llama31_70b" else "host", version=version,
                     workload=workload, tp=tp, batch=batch, output_tokens=512) for tp in F1_DEGREES]
@@ -467,32 +536,59 @@ def host_share(plan: dict, cells: dict, predictions: dict, version: str, workloa
         return out
     point = decompose(floor, [m["t"] for m in members], [m["h"] for m in members], [m["g"] for m in members])
     out.update({k + ("" if k == "share" else "_ms"): v for k, v in point.items()})
+    middle = decompose(floor, [m["h_median"] + m["g_median"] for m in members], [m["h_median"] for m in members],
+                       [m["g_median"] for m in members])
+    out["share_of_medians"] = middle["share"]  # reported: slow generations do not move it
     out["h_ms"] = "|".join(f"{m['h']:.4f}" for m in members)
     out["g_ms"] = "|".join(f"{m['g']:.4f}" for m in members)
-    draws = []
-    for i in range(rules["bootstrap"]):
-        y = [m["t_draws"][i] for m in members]
-        h = [m["h_draws"][i] for m in members]
-        draws.append(decompose(floor, y, h, [a - b for a, b in zip(y, h)]))
+    errors = [level_errors(plan, m["run"], m) for m in members]
+    steps = [[m["t_draws"][i] + e[1][i] for m, e in zip(members, errors)] for i in range(rules["bootstrap"])]
+    hosts = [[m["h_draws"][i] + e[0][i] for m, e in zip(members, errors)] for i in range(rules["bootstrap"])]
+    draws = [decompose(floor, y, h, [a - b for a, b in zip(y, h)]) for y, h in zip(steps, hosts)]
     out["_draws"] = draws
     out["share_ci95_lo"], out["share_ci95_hi"] = interval([d["share"] for d in draws])
     out["a_ci95_lo"], out["a_ci95_hi"] = interval([d["a"] for d in draws])
     out["a_h_ci95_lo"], out["a_h_ci95_hi"] = interval([d["a_h"] for d in draws])
     threshold = rules["share_threshold"]
-    by_interval = ("mostly GPU" if out["share_ci95_hi"] < threshold else
-                   "mostly host" if out["share_ci95_lo"] > threshold else "undetermined")
-    out["share_by_interval"] = by_interval
+
+    def by_interval(low: float, high: float) -> str:
+        return "mostly GPU" if high < threshold else "mostly host" if low > threshold else "undetermined"
+
+    out["share_by_interval"] = by_interval(out["share_ci95_lo"], out["share_ci95_hi"])
+    if any(m["w"] is None for m in members):
+        out["problems"].append("no launch time at every degree")
+        out["verdict"] = NO_VERDICT if gates else out["share_by_interval"]
+        return out
+    out["w_ms"] = "|".join(f"{m['w']:.4f}" for m in members)
+    launch = [decompose(floor, y, [a + m["w_draws"][i] for a, m in zip(h, members)],
+                        [b - a - m["w_draws"][i] for a, b, m in zip(h, y, members)])
+              for i, (y, h) in enumerate(zip(steps, hosts))]
+    point = decompose(floor, [m["t"] for m in members], [m["h"] + m["w"] for m in members],
+                      [m["g"] - m["w"] for m in members])
+    out["_draws_launch"], out["a_h_launch_ms"], out["share_launch"] = launch, point["a_h"], point["share"]
+    out["share_launch_ci95_lo"], out["share_launch_ci95_hi"] = interval([d["share"] for d in launch])
+    out["share_launch_by_interval"] = by_interval(out["share_launch_ci95_lo"], out["share_launch_ci95_hi"])
     if gates and out["problems"]:
         out["verdict"] = NO_VERDICT
     else:
-        out["verdict"] = by_interval
+        out["verdict"] = (out["share_by_interval"] if out["share_by_interval"] == out["share_launch_by_interval"]
+                          else "undetermined")
     return out
 
 
+def run_problems(plan: dict, cells: dict, predictions: dict) -> list[str]:
+    """Why a run gets no F1 verdict: the T gate, the level check, the recovery rule, or missing data.
+
+    It names the failed checks and never a share, so it can decide on a repeat before any result is read.
+    """
+    share = host_share(plan, cells, predictions, "v064", "llama31_8b", 1, gates=True)
+    problems = list(share["problems"]) if share else ["the F1 configurations are not in the plan"]
+    return problems + ([] if recovery(plan, cells)["pass"] else ["recovery rule failed"])
+
+
 def common_verdict(verdicts: list[str], runs_needed: int) -> str:
-    """The runs' common verdict. A run without one leaves the cell without one (section 6). Fewer
-    runs than the plan's repeats, as when a pod type is left with one run, give "undetermined"
-    (section 9)."""
+    """The runs' common verdict. A run without one leaves the cell without one. Fewer
+    runs than the plan's repeats, as when a pod type is left with one run, give "undetermined"."""
     if not verdicts or NO_VERDICT in verdicts:
         return NO_VERDICT
     if len(verdicts) < runs_needed:
@@ -501,7 +597,10 @@ def common_verdict(verdicts: list[str], runs_needed: int) -> str:
 
 
 def device_gap(plan: dict, reference: dict, other: dict) -> dict:
-    """Paired runs: the share of the difference in a that the difference in a_H explains."""
+    """Paired runs: the share of the difference in a that the difference in a_H explains.
+
+    As in F1, it is computed with H and with H + W, and a verdict needs both to agree.
+    """
     out = {"problems": []}
     for name, f1 in (("reference", reference), ("other", other)):
         if f1 is None or "_draws" not in f1:
@@ -514,21 +613,26 @@ def device_gap(plan: dict, reference: dict, other: dict) -> dict:
     out["delta_a_ms"] = other["a_ms"] - reference["a_ms"]
     out["delta_a_h_ms"] = other["a_h_ms"] - reference["a_h_ms"]
     out["ratio"] = out["delta_a_h_ms"] / out["delta_a_ms"] if out["delta_a_ms"] else math.nan
-    pairs = list(zip(reference["_draws"], other["_draws"]))
-    da = [o["a"] - r["a"] for r, o in pairs]
-    ratio = [(o["a_h"] - r["a_h"]) / d if d else math.nan for (r, o), d in zip(pairs, da)]
-    out["delta_a_ci95_lo"], out["delta_a_ci95_hi"] = interval(da)
-    out["ratio_ci95_lo"], out["ratio_ci95_hi"] = interval(ratio)
     threshold = plan["rules"]["share_threshold"]
-    if out["delta_a_ci95_lo"] <= 0 <= out["delta_a_ci95_hi"]:
-        verdict = "undetermined"
-    elif out["ratio_ci95_lo"] >= threshold:
-        verdict = "host explains the gap"
-    elif out["ratio_ci95_hi"] < threshold:
-        verdict = "host does not explain it"
-    else:
-        verdict = "undetermined"
-    out["verdict"] = NO_VERDICT if out["problems"] else verdict
+    verdicts = []
+    for end in ("", "_launch"):
+        if f"_draws{end}" not in reference or f"_draws{end}" not in other:
+            out["problems"].append("a run has no launch time")
+            break
+        pairs = list(zip(reference[f"_draws{end}"], other[f"_draws{end}"]))
+        da = [o["a"] - r["a"] for r, o in pairs]
+        ratio = [(o["a_h"] - r["a_h"]) / d if d else math.nan for (r, o), d in zip(pairs, da)]
+        if not end:
+            out["delta_a_ci95_lo"], out["delta_a_ci95_hi"] = interval(da)
+        elif out["delta_a_ms"]:
+            out["ratio_launch"] = (other["a_h_launch_ms"] - reference["a_h_launch_ms"]) / out["delta_a_ms"]
+        low, high = interval(ratio)
+        out[f"ratio{end}_ci95_lo"], out[f"ratio{end}_ci95_hi"] = low, high
+        verdicts.append("undetermined" if out["delta_a_ci95_lo"] <= 0 <= out["delta_a_ci95_hi"] else
+                        "host explains the gap" if low >= threshold else
+                        "host does not explain it" if high < threshold else "undetermined")
+    out["verdict"] = (NO_VERDICT if out["problems"] else
+                      verdicts[0] if len(set(verdicts)) == 1 else "undetermined")
     return out
 
 
@@ -555,8 +659,9 @@ def _csv(rows: list[dict], columns: list[str] | None = None) -> str:
 
 STEP_COLUMNS = ["id", "pod_type", "run", "version", "workload", "tp", "batch", "prompt_tokens", "output_tokens",
                 "block", "knob", "knob_ms", "trials", "itl_ms", "itl_ci95_ms", "request_itl_ms", "span_generations",
-                "t_ms", "client_ms", "t_over_client", "t_over_itl", "t_gate", "gm_ms", "go_ms", "go_tail_ms", "go_pre_ms", "g_ms", "h_ms",
-                "h_ci95_lo", "h_ci95_hi", "g_median_ms", "h_median_ms", "level_ratio", "level", "profile_fidelity", "min_rank", "slowed_trials",
+                "slow_generations", "t_ms", "client_ms", "t_over_client", "t_over_itl", "t_gate", "gm_ms", "go_ms", "go_tail_ms",
+                "go_pre_ms", "g_ms", "h_ms", "h_ci95_lo", "h_ci95_hi", "launch_ms", "launch_wait_share", "w_ms",
+                "g_median_ms", "h_median_ms", "level_ratio", "level_less_wait", "level", "profile_fidelity", "min_rank", "slowed_trials",
                 "cpu_loop_s", "cpu_model", "p0_floor_ms", "p2_composed_ms", "measured_over_p2", "notes"]
 
 
@@ -565,12 +670,22 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
     plan = json.loads(plan_path.read_text())
     plan_sha = protocol.sha256_file(plan_path)
     predictions = {r["id"]: r for r in csv.DictReader(io.StringIO((root / "predictions.csv").read_text()))}
-    runs, excluded, notes = load_runs(root, plan, plan_sha)
+    runs, excluded, notes = load_runs(root, plan, plan_sha, predictions)
     data = collect(plan, runs)
     rules = plan["rules"]
     report = [f"runs used: {len(runs)}; excluded: {len(excluded)}"]
     report += [f"  excluded {name}: {'; '.join(p[:3])}" for name, p in excluded]
     report += [f"  note {n}" for n in notes]
+    machines = machine_lines(plan, runs, root.parent / "gpu-tp-decode" / "runs")
+    report += ["Machines, by the UUIDs of their GPUs:", *machines] if machines else []
+    apart = [f"{pod} run {index} {cid} ({100 * (cell['t_over_itl'] - 1):+.1f}%)" for (pod, index), cells in data.items()
+             for cid, cell in cells.items() if cell.get("t_over_itl") and abs(cell["t_over_itl"] - 1) > 0.01]
+    if runs:
+        report.append(f"span period more than 1% from the timed step: {len(apart)}" + "".join(f"\n  {a}" for a in apart))
+        report.append(f"slow span generations ({SLOW_GENERATION_S} s or more over the configuration's median host time): "
+                      + str(sum(cell.get("slow") or 0 for cells in data.values() for cell in cells.values()))
+                      + " of " + str(sum(cell.get("span_generations") or 0 for cells in data.values()
+                                         for cell in cells.values())))
 
     # ---- steps.csv: every configuration in every run
     step_rows = []
@@ -584,13 +699,16 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                 "output_tokens": c["output_tokens"], "block": c["block"], "knob": c["knob"]["kind"],
                 "knob_ms": c["knob"]["ms"], "trials": cell["trials"], "itl_ms": cell["itl"],
                 "itl_ci95_ms": cell.get("itl_ci95"), "request_itl_ms": cell.get("request_itl"),
-                "span_generations": cell.get("span_generations"), "t_ms": cell["t"],
+                "span_generations": cell.get("span_generations"), "slow_generations": cell.get("slow"),
+                "t_ms": cell["t"],
                 "client_ms": cell["client"], "t_over_client": cell.get("t_ratio"),
                 "t_over_itl": cell.get("t_over_itl"), "t_gate": cell["t_gate"], "gm_ms": cell["gm"],
                 "go_ms": cell["go"], "go_tail_ms": cell.get("go_tail"), "go_pre_ms": cell.get("go_pre"),
                 "g_median_ms": cell["g_median"], "h_median_ms": cell["h_median"],
+                "launch_ms": cell["launch"], "launch_wait_share": cell["wait_share"], "w_ms": cell["w"],
                 "g_ms": cell["g"], "h_ms": cell["h"], "h_ci95_lo": lo, "h_ci95_hi": hi,
-                "level_ratio": cell.get("level_ratio"), "level": cell["level"], "profile_fidelity": cell["fidelity"],
+                "level_ratio": cell.get("level_ratio"),
+                "level_less_wait": cell.get("level_less_wait"), "level": cell["level"], "profile_fidelity": cell["fidelity"],
                 "min_rank": cell.get("min_rank"), "slowed_trials": cell["slowed"],
                 "cpu_loop_s": (cell["details"].get("cpu_benchmark") or {}).get("seconds"),
                 "cpu_model": (cell["run"]["manifest"].get("cpu_benchmark_start") or {}).get("cpu_model"),
@@ -622,7 +740,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
                 result["problems"].append("recovery rule failed")
                 if result.get("verdict") != NO_VERDICT:
                     result["verdict"] = NO_VERDICT
-            if pod in DESCRIPTIVE_PODS:  # section 6, F2: H100-B's 8B cell is descriptive
+            if pod in DESCRIPTIVE_PODS:  # declared as descriptive
                 result["verdict"] = "descriptive"
             f1[(pod, index)] = result
             per_run.append(result)
@@ -631,8 +749,10 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
         if per_run:
             verdict = "descriptive" if pod in DESCRIPTIVE_PODS else common_verdict(
                 [r.get("verdict", NO_VERDICT) for r in per_run], plan["repeats"])
-            shares = " ".join(f"{r['share']:.3f} [{r['share_ci95_lo']:.3f}, {r['share_ci95_hi']:.3f}]"
-                              if "share" in r else "n/a" for r in per_run)
+            shares = " ".join(
+                (f"{r['share']:.3f} [{r['share_ci95_lo']:.3f}, {r['share_ci95_hi']:.3f}]" if "share" in r else "n/a")
+                + (f", with the launch wait {r['share_launch']:.3f} [{r['share_launch_ci95_lo']:.3f}, "
+                   f"{r['share_launch_ci95_hi']:.3f}]" if "share_launch" in r else "") for r in per_run)
             report.append(f"  {pod}: {verdict} (share by run: {shares})")
             share_rows.append({"pod_type": pod, "run": "all", "cell": "f1", "workload": "llama31_8b", "batch": 1,
                                "verdict": verdict})
@@ -661,7 +781,7 @@ def analyze(root: Path) -> tuple[dict[str, str], str]:
         verdicts = []
         for (p, index), result in sorted(f1.items()):
             if p != pod or (REFERENCE_POD, index) not in data:
-                continue  # no pair: H100-A has no run with this index, which leaves fewer pairs (section 9)
+                continue  # no pair: H100-A has no run with this index, which leaves fewer pairs
             gap = device_gap(plan, f1.get((REFERENCE_POD, index)), result)
             verdicts.append(gap["verdict"])
             gap_rows.append({"pod_type": pod, "reference": REFERENCE_POD, "run": index, **gap,

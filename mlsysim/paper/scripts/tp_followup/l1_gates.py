@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the L1 or pilot gates of the follow-up TP decode test as pass or FAIL (design section 8).
+"""Print the L1 or pilot gates of the follow-up TP decode test as pass or FAIL (README, Stages).
 
     python paper/scripts/tp_followup/l1_gates.py JOB [--data paper/data/gpu-tp-followup]
     python paper/scripts/tp_followup/l1_gates.py JOB --stage pilot
@@ -21,6 +21,7 @@ enter the results.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import statistics
 import sys
@@ -37,7 +38,8 @@ OVERHEAD_LIMIT = 0.01  # plugin and sampler: less than 1% of the step
 TIMER_LIMIT = 0.01  # the plugin's rank-0 span and vLLM 0.35.0's timer: within 1%
 L1_DEGREES = (1, 2)
 PILOT_DEGREES = (1, 8)  # the pilot's 8B degrees, as launch.py chooses them
-STAGES = {"l1": ("l1-plan.json", "l1-runs", "l1-gates.json"), "pilot": ("plan.json", "pilot-runs", "pilot-gates.json")}
+STAGES = {"l1": ("l1-plan.json", "l1-runs", "l1-gates.json"), "pilot": ("plan.json", "pilot-runs", "pilot-gates.json"),
+          "run": ("plan.json", "runs", "run-gates.json")}
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -217,6 +219,14 @@ def gate_profiles(plan: dict, profiles: list[dict]) -> tuple[bool, dict]:
     return bool(wanted) and wanted <= good, {"missing_or_failed": sorted(wanted - good)}
 
 
+def gate_launch(cells: dict) -> tuple[bool, dict]:
+    """Every configuration has the host time in the graph launch call, and its part with the GPU idle."""
+    missing = sorted(cid for cid, c in cells.items() if c["launch"] is None or c["w"] is None)
+    # The GPU waits for the call inside the span X - L, so the wait can never be the longer one.
+    impossible = sorted(cid for cid, c in cells.items() if c["w"] is not None and not 0 <= c["w"] < c["gm"])
+    return bool(cells) and not missing and not impossible, {"missing": missing, "impossible": impossible}
+
+
 def gate_path(pod: dict | None) -> tuple[bool, dict]:
     pod = pod or {}
     fetched = pod.get("fetched") or {}
@@ -233,6 +243,13 @@ def gates(data: Path, job: str, stage: str = "l1") -> list[tuple[str, bool, dict
     plan = json.loads(plan_path.read_text())
     pod, run_dir, _partial = job_files(data, job, folder)
     run, problems, _notes = analyze.load_run(run_dir, plan, analyze.protocol.sha256_file(plan_path))
+    if stage == "run":  # the README's repeat rule: which checks failed, and no result
+        if run is not None:
+            with (data / "predictions.csv").open() as handle:
+                predictions = {r["id"]: r for r in csv.DictReader(handle)}
+            problems = analyze.run_problems(plan, analyze.collect(plan, [run])[(run["pod_type"], run["run"])],
+                                            predictions)
+        return [("the run's checks", not problems, {"failed": problems})]
     if stage == "pilot":
         pod_type = (pod or {}).get("pod_type") or (run or {}).get("pod_type")
         if pod_type not in plan["pod_types"]:
@@ -251,6 +268,7 @@ def gates(data: Path, job: str, stage: str = "l1") -> list[tuple[str, bool, dict
             ("the recovery rule and level check pass on 0.6.4", *gate_recovery_and_level(plan, cells, PILOT_DEGREES)),
             ("the T gate passes", *gate_t(cells)),
             ("profiles summarize on the machine", *gate_profiles(plan, run["profiles"])),
+            ("the launch call is timed in every configuration", *gate_launch(cells)),
             ("the bandwidth probe and collectives benchmark run", *gate_machine(plan, run["manifest"])),
             ("the copy-back and self-deletion work", *gate_path(pod)),
         ]
@@ -267,10 +285,22 @@ def gates(data: Path, job: str, stage: str = "l1") -> list[tuple[str, bool, dict
         ("the sampler on or off changes the step by less than 1%", *gate_overhead(plan, records, "sampler", True,
                                                                                     False)),
         ("profiles summarize on the machine", *gate_profiles(plan, run["profiles"])),
+        ("the launch call is timed in every configuration", *gate_launch(cells)),
         ("the bandwidth probe and collectives benchmark run", *gate_machine(plan, run["manifest"])),
         ("the probe, copy-back and self-deletion work", *gate_path(pod)),
     ]
     return out
+
+
+def _repeat_note(folder: Path, job: str) -> str:
+    """What a failed check means under the one-repeat rule: a repeat, or nothing if this run is the repeat."""
+    mine = json.loads((folder / job / "manifest.json").read_text())
+    for path in sorted(folder.glob("*/manifest.json")):
+        other = json.loads(path.read_text())
+        if (path.parent.name != job and (other.get("pod_type"), other.get("run")) == (mine.get("pod_type"), mine.get("run"))
+                and (other.get("started_utc") or "") < (mine.get("started_utc") or "")):
+            return f"this run already repeats {path.parent.name}, so there is no further repeat"
+    return "repeat this run once on a new pod"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -280,11 +310,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage", choices=sorted(STAGES), default="l1")
     args = parser.parse_args(argv)
     _plan, folder, saved = STAGES[args.stage]
+    if args.stage == "run" and not (args.data / folder / args.job / "manifest.json").is_file():
+        raise SystemExit(f"{folder}/{args.job} has no manifest, so nothing is decided: check the name. "
+                         "A run that did not finish follows the README's table, not this check")
     if job_files(args.data, args.job, folder)[2]:
         print("note: no pod finished, so these gates read the last failed pod's partial copy")
     results = gates(args.data, args.job, args.stage)
-    for name, ok, _detail in results:
+    for name, ok, detail in results:
         print(f"{'pass' if ok else 'FAIL'}: {name}")
+        if args.stage == "run":
+            print("\n".join(f"  {p}" for p in detail["failed"]) if not ok else "  no repeat")
+            if not ok:
+                print("  " + _repeat_note(args.data / folder, args.job))
     target = args.data / "raw" / args.job / saved
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps([{"gate": n, "pass": ok, "detail": d} for n, ok, d in results], indent=1,

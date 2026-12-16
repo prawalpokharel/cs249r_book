@@ -200,6 +200,24 @@ def test_span_summary_takes_the_minimum_rank_per_step():
     assert "different step counts" in measure.span_summary(ranks, n)["error"]
 
 
+def test_span_summary_finds_the_launch_calls_part_of_gm():
+    # The kernels take 5.0 ms on both ranks and end together. Rank 0 launches first with a 0.7 ms call,
+    # rank 1 launches 0.1 ms later with a 0.4 ms call and waits 0.2 ms inside the graph. Gm is rank 1's
+    # 5.6 ms. Without the calls the shortest span is rank 0's 5.0 ms, so the call's part of Gm is 0.6 ms.
+    measure = _load("tp_followup_measure_plain", FOLLOW / "measure.py")
+    n = 10
+    ranks = [{"rank": r, "steps": [[*s, call] for s in _rank_steps([span] * n, 0.1, 7.0, n, prefill=False)]}
+             for r, span, call in ((0, 5.7, 0.7), (1, 5.6, 0.4))]
+    out = measure.span_summary(ranks, n)
+    assert out["gm_ms"] == pytest.approx(5.6) and out["min_rank_counts"] == {"0": 0, "1": n}
+    assert out["launch_ms"] == pytest.approx(0.6)
+    assert out["launch_ms_by_rank"] == {"0": pytest.approx(0.7), "1": pytest.approx(0.4)}
+    one = measure.span_summary(ranks[:1], n)
+    assert one["launch_ms"] == pytest.approx(0.7)  # at TP 1 it is the call itself
+    ranks[0]["steps"][3][5] = None
+    assert measure.span_summary(ranks, n)["launch_ms"] is None
+
+
 def test_span_summary_uses_the_longest_decode_run():
     """L1 (2026-12-12): vLLM 0.35.0 at batch 64 ran one decode step between its prefill chunks."""
     measure = _load("tp_followup_measure_plain3", FOLLOW / "measure.py")

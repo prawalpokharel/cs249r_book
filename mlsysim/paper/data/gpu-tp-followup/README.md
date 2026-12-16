@@ -1,27 +1,58 @@
 # Tensor-parallel decode follow-up: host time, replication and engine version
 
 This test follows the tensor-parallel (TP) decode test in `../gpu-tp-decode/`. That
-test found a fixed per-step cost in 24 of 27 cells, well above MLSys·im's predictions.
-It could not say what the fixed cost is made of. Its host-time measurement failed,
-because the profiled steps included the trace export and came to 4 to 334 times the
-timed step.
+test found a fixed per-step cost in 24 of 27 cells, well above MLSys·im's predictions,
+and could not say what the cost is made of. Its host-time measurement failed, because
+the profiled steps included the trace export.
 
-This test measures how much of the fixed cost is host time on the critical path. It
-also repeats the first test's main configuration on the same CPU model, and compares
-vLLM 0.6.4.post1 with vLLM 0.35.0 on one machine. Nothing in `../gpu-tp-decode/` is
-changed.
+This test asks three things:
 
-Everything above "Results" was written before any declared run. The first version was
-written before any run, including the rehearsal (L1). The rehearsals then led to the
-changes listed under "Changes after stage 1". Changes 5 to 10 also edited the text of the
-sections they concern: the definition of H and the T gate (5), the recovery rule (6 and
-7), the share fit (5), the gates and statistics (8), the choice of data center (9), and H100-A's machine, the
-failure table, the device gap and the limits (10). The first version is commit
-d87415d67a. It was committed and pushed
-together with `plan.json`, `l1-plan.json`,
-`predictions.csv` and `../../scripts/tp_followup/analyze.py` with its tests. Every run
-manifest records the plan's SHA-256, and the analysis refuses a run measured under
-another plan.
+1. How much of the fixed cost is time the GPU waits for the host (the CPU and the
+   serving software)?
+2. Does the first test's main result, 11.50 ms per step, come out again?
+3. How does the step change from vLLM 0.6.4.post1 to vLLM 0.35.0 on one machine?
+
+**Status.** Three rehearsals and the four pilots are done, and one more rehearsal is due
+("Stages", step 5). Their measurements are not results. No declared run has started.
+
+The rules below were written before any declared run. The first version, commit
+`8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
+tests. Commit `d87415d67a`, an hour later and before any run, moved every pod type to
+RunPod, changed both plans and raised the estimate and the stop. The rehearsals then led
+to the changes in "Changes after stage 1", and the sections below give the rules as they
+are now. Every run's manifest records the SHA-256 of `plan.json`, and the analysis
+refuses a run measured under another plan.
+
+## Terms
+
+| Term | Meaning |
+| --- | --- |
+| TP k | One model split over k GPUs of one machine |
+| Step | One decode step, which gives each request in the batch one token |
+| ITL | Inter-token latency, the time of one step, from the timed trials |
+| P0 | MLSys·im's floor for a step: weights over k times the memory bandwidth |
+| P2 | MLSys·im's fullest prediction: its serving model's step divided over k GPUs, plus AllReduces |
+| a | The fixed cost: the part of the step that does not shrink as k grows, from a fit |
+| T | The time of one step, from GPU events in separate "span" generations |
+| G | The GPU's working time in a step |
+| H | T - G, the host time on the critical path |
+| W | The time the GPU waits for the host's graph launch call, which G includes |
+| Cell | One pod type, model and batch, over TP 2, 4 and 8 |
+| L1 | The rehearsal on a pod with 2 GPUs, before the pilots |
+
+## How to check this folder
+
+From `mlsysim/`, with the repository's Python environment:
+
+```bash
+python paper/scripts/tp_followup/build_plan.py --check
+python paper/scripts/predict_tp_decode.py --data paper/data/gpu-tp-followup --check
+python paper/scripts/tp_followup/analyze.py --check
+python -m pytest tests/test_tp_followup_*.py
+```
+
+The third command needs the declared runs, so it reports every output as stale until
+then.
 
 ## What the first test left open
 
@@ -65,6 +96,9 @@ any run by the first test's script, unchanged:
 python paper/scripts/predict_tp_decode.py --data paper/data/gpu-tp-followup
 ```
 
+Run it with `--check` to compare. Without `--check` it writes both files again, with a new
+commit and date in `predictions.provenance.json`.
+
 `predictions.provenance.json` records the SHA-256 of the plan and of the script, the
 package version and the commit the package was read from. The energy columns come
 with the script, and no question here uses them.
@@ -89,8 +123,10 @@ come up.
 
 The first test ran its H100 configurations on two Vast.ai machines of one host account:
 160176 (all four 70B runs and one 8B run) and 160308 (the other three runs). On 160176,
-F2 repeats the first test's main configuration on the same machine. The manifest and the
-launcher's record name the machine of each run.
+F2 repeats the first test's main configuration on the same machine, so it shows how well
+the result repeats there and says nothing about other machines. Each manifest has the
+UUIDs of its GPUs. The report uses them to say whether the two runs of a pod type had the
+same machine, and whether the first test ran on it.
 
 A device gap against H100-A compares a RunPod pod with a Vast.ai instance. Both are Docker
 containers of the same image with all 8 GPUs of the machine, and they run the same files
@@ -183,6 +219,21 @@ Per configuration and run:
 - **G = Gm + Go** is the GPU time on the critical path.
 - **H = T - G** is the host time on the critical path. T and Gm come from the same span
   generations.
+- **W** is the time the GPU waits for the graph launch call (change 12). On 0.6.4.post1 the
+  GPU has nothing left to do when L is recorded. It starts on the graph only when the
+  host's launch call returns, so Gm includes that call. The A100 at TP 1 is the exception:
+  its GPU starts 0.02 ms into the call.
+
+  The probe times the call C with the host's clock on every rank in every span step. The
+  ranks' calls take different times, so the call's part of Gm is the minimum over ranks of
+  X - L less the minimum over ranks of X - L - C. The profile gives the share of the call
+  with the GPU idle, and W is the product of the two. In the pilots' traces this is within
+  0.015 ms of the wait read from the kernels' own start times, in all 24 base profiles.
+  H + W is the host time with that wait counted as host time.
+
+  In the pilots' traces of Llama-3.1-8B at TP 8 and batch 1, with the profiler running, the
+  wait is 0.28 ms on H100-A, 0.45 ms on H100-B, 0.63 ms on A100 and 0.79 ms on H200. H
+  alone is therefore too low by a different amount on each GPU type.
 
 A span generation counts when rank 0 is present, every rank recorded the same number
 of steps, and at least the output tokens minus 2 decode steps follow each other. H
@@ -224,8 +275,8 @@ difference also shows drift.
 **Recovery rule**, per run, on vLLM 0.6.4.post1: the 1.0 ms driver delay at TP 1 and
 8, the 1.0 ms worker delay at TP 8, and the GPU sleep at TP 1 and 8 must each come
 within 10% of the expected change. The GPU sleep's change in G is allowed another 2% of
-the baseline G (see change 6 below). H and G are medians over the span generations in
-this rule alone (see change 7). The GPU sleep must also leave H within 0.1 ms, so
+the baseline G (change 6). H and G are medians over the span generations in this rule
+alone (change 7). The GPU sleep must also leave H within 0.1 ms, so
 it needs H as well as G. Every check needs H or G on the control, on its base
 configuration and on the repeated zero-delay configuration. The 0.5 ms driver delay is
 reported without a bar. On 0.35.0, asynchronous scheduling
@@ -241,6 +292,13 @@ profiles from 18 runs). On their 103 multi-GPU profiles, forward span over forwa
 busy time was 1.001 to 1.029 on A100, 1.015 to 1.090 on H100 and 1.018 to 1.098 on
 H200. A check against busy time
 would have failed 27 of the 103 multi-GPU profiles with nothing wrong.
+
+The check does not test G - W, the GPU time that goes with H + W. On 0.6.4.post1 Gm
+includes the launch call and the profile's forward span does not, yet the two agree within
+3% in the L1 and pilot runs. The profiler seems to lengthen the graph by about as much as
+the call adds. `steps.csv` therefore also gives (Gm - W) / forward span
+(`level_less_wait`), without a limit. With the pilots' waits, read under the profiler, it
+would be 0.62 to 0.86 at TP 8 and batch 1.
 
 ### Profiles
 
@@ -275,10 +333,25 @@ reported for profiles whose step period is within 10% of the timed step.
 
 Statistics follow the first test. Means are taken over trials per run, then over runs.
 Intervals are 95% bootstrap percentile intervals, from the 2.5th to the 97.5th
-percentile of 2,000 resamples. They draw trials within a run for ITL and span
-generations within a run for T and Gm, which are drawn together. Each configuration's draws use their own generator,
-seeded from 2208, the pod type, the run and the configuration. Profile times enter as
-measured.
+percentile of 2,000 resamples. They draw trials within a run for ITL. Span generations
+within a run are drawn for T, Gm and the launch call together. Each configuration's draws
+use their own generator, seeded from 2208, the pod type, the run and the configuration.
+Profile times enter as measured.
+
+Resampling the generations of one engine start shows only how much they differ from each
+other. F1 and the device gap therefore also add a declared measurement error to every
+draw (change 13): a normal error in H with a standard deviation of 0.05 ms, and one in G
+of 1% of G. The error in H moves time between H and G and leaves T unchanged. The sizes
+are half the limits the recovery rule allows, 0.1 ms and 2%.
+
+In the L1 and pilot runs on 0.6.4.post1, 10 configurations were measured twice in one
+engine. From those pairs, the standard deviation of one value is 0.035 ms for H and 0.7%
+for G. At TP 8 alone it is 0.055 ms for H, from four pairs that differ by 0.03 ms (A100),
+-0.02 ms (H100-A), 0.09 ms (H100-B) and -0.13 ms (H200, from slow generations). That is
+slightly above 0.05 ms, but it includes the spread between generations, which the
+resampling adds on top of the declared error. None of this shows how much two engine
+starts or two machines differ. Two runs per pod type are the only check on that, and they
+must agree.
 
 A verdict is made per run, and a cell's verdict comes from its runs in this order:
 1. If any run has no verdict, the cell has none.
@@ -293,32 +366,43 @@ A verdict is made per run, and a cell's verdict comes from its runs in this orde
   1 / T(k)^2. H(k) and G(k) are fitted with the same design and weights, so
   a = a_H + a_G exactly. The first test's Q1 rule (relative error, f <= 1) is applied
   to ITL(k), as in the first test, and the results say whether its bound on f binds.
-- **Host share.** a_H / a with its bootstrap interval. "Mostly GPU" if the upper bound
-  is below 0.5, "mostly host" if the lower bound is above 0.5, and "undetermined"
-  otherwise.
+- **Host share.** a_H / a with its interval, computed twice: with H, and with H + W. Each
+  gives "mostly GPU" if the upper bound is below 0.5, "mostly host" if the lower bound is
+  above 0.5, and "undetermined" otherwise. The run's verdict is the answer both give, and
+  "undetermined" if they differ. The share from medians, which slow generations do not
+  move, is reported next to it without a verdict.
 - **Which runs get a verdict.** A run needs H at TP 2, 4 and 8, the level check at
-  those degrees, and the recovery rule, which needs H at TP 1 and 8 (see "Controls").
-- **Expected value.** The first test's traces suggest a share of about 0.3 on H100 and
-  H200 (H about 0.8 ms of a about 2.7 ms). Those traces slowed the host, so this is a
-  rough guide only.
+  those degrees, W there, and the recovery rule, which needs H at TP 1 and 8 (see
+  "Controls").
+- **Expected value.** The first test has a step time without the profiler and GPU times
+  from a profile. The same fit on their difference gives a share of 0.34 on H100 (a_H 0.9
+  of 2.65 ms), 0.37 to 0.39 on H200 and 0.21 to 0.24 on A100. The profile's GPU time
+  leaves the launch wait out, but the profiler also lengthens it, by about as much ("Level
+  check"). So these shares are the best guide to the share with H. Adding the wait as it is
+  under the profiler gives roughly 0.35 to 0.40 on A100, 0.45 on H100 and 0.6 or more on
+  H200. "Mostly GPU" is therefore likely with H, and "undetermined" is a likely verdict on
+  H200, where H + W can fall on the other side of 0.5. The size of a_H tells more than the
+  verdict. I rewrote this paragraph with change 12, before any declared run.
 - **Device gap.** A100 against H100-A, and H200 against H100-A, with runs paired by
   repeat index. A pair needs both runs, and each needs an F1 verdict, else the pair has
   no verdict. In each pair, the difference in a_H over the difference in a, with its
-  bootstrap interval:
+  interval, computed with H and again with H + W as above:
   - "undetermined" if the interval of the difference in a includes 0;
   - else "host explains the gap" if the lower bound is at least 0.5;
   - else "host does not explain it" if the upper bound is below 0.5;
   - else "undetermined".
 
-  The gap's verdict comes from the pairs as above. A missing run on either side leaves
-  one pair, so the gap is "undetermined". For H200 the difference in a is only about
-  0.28 ms, so "undetermined" is the likely outcome there.
+  The gap's verdict comes from the pairs as above, and only where the answers with H and
+  with H + W agree. A missing run on either side leaves one pair, so the gap is
+  "undetermined". For H200 the difference in a is only about 0.28 ms, so "undetermined"
+  is the likely outcome there.
 - **Descriptive.** The same decomposition, without a verdict, for H100-B's 8B batch-1
   cell, for 8B batch 64 and 70B batch 1 on H100-A and H100-B, and for 8B batch 1 on
   0.35.0.
 
 **F2:** the main configuration on H100-A passes if its step, averaged over the two
-runs, is within 3% of 11.50 ms, the first test's mean. With one run it is
+runs, is within 3% of 11.50 ms, the first test's mean. The first test's four runs on this
+machine were within 0.2% of each other, so a pass is likely. With one run it is
 "undetermined". If H100-A has to run on a host without the 8462Y+ (see "Failures"),
 F2 is descriptive. The CPU is compared by its model number, because hosts with the
 same CPU name it differently. A miss is reported with its size, next to the plugin
@@ -352,10 +436,18 @@ bar, with the same configuration in the first test on the same GPU type
   engine still running after 60 minutes, for the configurations it has not finished.
 - A configuration with fewer than 4 good trials in a run is not used from that run.
 - A run that fails the recovery rule, or the level check at TP 2, 4 or 8 of the 8B
-  batch-1 cell, gets no F1 verdict. Its other results are used.
-- The analysis leaves out a run that refused to measure, whose files do not match
-  their hashes in the manifest, or that repeats a pod type and run index already
-  loaded.
+  batch-1 cell, gets no F1 verdict.
+- The analysis leaves out a run that refused to measure, or whose files do not match
+  their hashes in the manifest.
+- **One repeat.** A run that finishes but fails the T gate, the recovery rule or the level
+  check in its 8B batch-1 cell, or lacks H or W there, is measured once more on a new pod
+  (change 14). `l1_gates.py JOB --stage run` decides this. It prints which checks failed
+  and no measurement, and it runs before anyone looks at the run's results. The repeat
+  then replaces the first run in every result, whatever it shows, and Results lists both.
+  If the repeat fails too, the cell has no F1 verdict, and the repeat's other results are
+  used. If the repeat does not finish, or its files do not load, there is no third run:
+  the cell has no F1 verdict and the first run's other results are used. A run that passes
+  is never repeated.
 
 | Event | What happens |
 | --- | --- |
@@ -371,7 +463,7 @@ bar, with the same configuration in the first test on the same GPU type
 | A pod could take the spend past the stop, or its provider's balance does not cover it | That pod is not created. Each check uses the pod's cost at its time limit. |
 | Spend reaches the stop | Stop and report what has run. |
 
-## Order of commitments
+## Stages
 
 1. **Stage 1.** This README, the two plans, the predictions, and the analysis with its
    tests, committed and pushed before any paid run.
@@ -394,13 +486,16 @@ bar, with the same configuration in the first test on the same GPU type
      off, on) and the sampler on or off (in alternating trials) each change the step
      by less than 1%;
    - profiles summarize on the machine;
+   - the launch call is timed in every configuration (added with change 12);
    - the bandwidth probe runs on every GPU in each environment, and the collectives
      benchmark at each degree;
    - the probe, copy-back and self-deletion work.
 
-   A failed gate means a fix and another L1.
-3. **Stage 2.** The harness, plugin and launcher as they passed L1, with a dated note
-   of every change since stage 1, committed and pushed before the pilots.
+   A failed gate means a fix and another L1. **I departed from this once.** The third L1
+   failed the plugin overhead gate (1.35% against the 1% limit), and I went on to stage 2
+   and the pilots ("Rehearsals and pilots" has the reason).
+3. **Stage 2.** The harness, plugin and launcher, with a dated note of every change since
+   stage 1, committed and pushed before the pilots.
 4. **Pilots.** One short pilot per pod type, with the 8B configurations at TP 1 and 8
    (`pilot-runs/`). The pod's CPU and driver checks must pass, and
    `l1_gates.py --stage pilot` checks that:
@@ -414,176 +509,98 @@ bar, with the same configuration in the first test on the same GPU type
    - the copy-back and self-deletion work.
 
    Pilot measurements never enter the results.
-5. **Declared runs**, in the order of the machine table.
+5. **A fourth L1** with the final code, because change 12 adds a measurement to the probe.
+   If only the plugin overhead gate fails again, the declared runs go ahead and the
+   results give the size of the overhead. Any other failed gate means a fix and another L1.
+6. **Declared runs**, in the order of the machine table. Each run is checked with
+   `l1_gates.py --stage run` before the next one starts. That also covers the launch call
+   on A100 and H200, where the declared runs are the first to time it.
 
-The whole test is estimated at $630 to $970, with a stop at $1,200. Any change after
-stage 2 is committed and pushed before the next run, with its date and reason, under
-"Changes after stage 1".
+GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?ref=feat/mlsysim-tp-decode)
+for this branch has the time of every push.
+
+The rehearsals and pilots cost $218. The fourth L1 should cost about $25 and the eight
+declared runs $330 to $410, from the pilots' times and prices. The stop is $1,200. Any
+change after stage 2 is committed and pushed before the next run, with its date and
+reason, under "Changes after stage 1".
 
 ## Changes after stage 1
 
-**2026-12-12, after the first L1 and before the second.** The first L1 ran on
-2026-12-12 on one 2x H100 SXM RunPod pod in US-MO-1 and cost $25.12. Its CPU was a
-Xeon Platinum 8470. H100-A still needs the 8462Y+, which the pod checks. Nine gates
-passed. The T gate and the recovery rule on 0.6.4.post1 failed. To find the causes I
-read the values behind those two gates (ITL, T, Gm, H and the knob changes per
-configuration) and the L1 profile traces. None of it enters the results. The four
-changes below are in the harness, the probe and the launcher. The plans, the
-predictions, the analysis and every gate and bar are unchanged.
+The plans, the predictions and every numeric limit are as declared, except for the two
+changes in bold. I made both after seeing the pilot result they fix. Dates are UTC. Longer
+accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 
-1. **Decode steps of a span generation.** The T gate failed on one configuration
-   (0.35.0, 8B, TP 2, batch 64), which had 3 of 10 good span generations. In the other
-   7, vLLM 0.35.0 ran one decode step for part of the batch between two prefill chunks,
-   and the rule above asks that all decode steps follow each other. A span generation
-   now uses its longest run of consecutive decode steps, which must still have at least
-   the output tokens minus 2 steps. `spans.jsonl` counts the decode steps outside that
-   run (`stray_decode_steps`). Recomputed from L1's raw spans, that configuration has
-   10 good generations and T within 0.3% of ITL. Every other configuration gives the
-   same T as before.
-2. **The GPU sleep and the replay call.** The GPU sleep added 0.81 (TP 1) and 0.88
-   (TP 2) of its measured length to G, and H moved 0.16 ms at TP 2. On 0.6.4.post1 the
-   stream is empty when L is recorded, because the host waits for the previous step's
-   results. The GPU then waits while the host is inside the CUDA-graph replay call, and
-   a sleep enqueued at L ran during that wait. Against the repeated zero-delay
-   configuration the sleep came up about 0.2 ms short at both degrees. Now, in a step
-   with a GPU sleep, the stream waits after L on a word of pinned host memory
-   (`cuStreamWaitValue32_v2`), the host writes the word as soon as the replay call returns,
-   and the sleep follows the wait. L keeps its place just before the replay call, so a
-   step without a sleep is as before. Before the first engine, the runner tests the wait
-   on every GPU in each environment, in a process of its own with a 5-minute limit. The
-   stream must wait at least 1 ms of a 2 ms test, and a CUDA graph of 2,000 kernels
-   replayed behind the wait must run once the word is written, or the run stops. The
-   first try of the second L1 stopped at this check after 14 minutes ($2.00). The stream
-   waited on every GPU, but on the second GPU the check's own graph ran on the first
-   GPU's stream, because `torch.cuda.graph` makes its default capture stream only once.
-   The check now gives each GPU its own capture stream. Each rank tests it
-   again when an engine starts, and an engine that fails is not measured. A wait that
-   cannot be set up or enqueued in a step counts as a probe error. The second L1 should
-   show the sleep's full length in G, H within 0.1 ms, and Gm as in the first L1.
+| | Date | Change | Why | Effect on the rules |
+| --- | --- | --- | --- | --- |
+| 1 | 12-12 | A span generation uses its longest run of consecutive decode steps | vLLM 0.35.0 can run a decode step for part of a batch between two prefill chunks | None. The steps left out are counted (`stray_decode_steps`) |
+| 2 | 12-12 | The GPU sleep starts after the graph launch call has returned | It overlapped the GPU's wait for that call and came back 0.2 ms short | None |
+| 3 | 12-12 | Profiles run last in each engine | Every configuration measured after a profile had been slower on 0.6.4.post1 | None |
+| 4 | 12-12, 12-15 | The launcher waits for stock, and refuses to start on battery power | It stopped when no host was free, and a run was lost when the Mac slept | None |
+| 5 | 12-15 | H is T - G from one set of generations, and the T gate compares T with the client's time for the same generations | H had mixed two sets of generations, between which the GPU part changed by 1 to 3% | The definition of H changed. The 1% limit did not |
+| 6 | 12-15 | **The GPU sleep's change in G may be off by another 2% of G** | The A100 pilot's sleep at TP 1 came back at 1.16 of its length | **Loosens a declared rule** |
+| 7 | 12-16 | **The recovery rule compares medians over the generations** | One slow generation made a 1.0 ms delay in the H100-B pilot come back at 1.185 | **Loosens a declared rule.** The results keep the means |
+| 8 | 12-16 | Gates fail on lost data, H needs a recorded knob check, and missing data is named in the results | A review found cases where lost data passed | Stricter |
+| 9 | 12-16 | The launcher leaves out a data center after a wrong CPU there | It kept getting the same CPU | None |
+| 10 | 12-16 | H100-A runs on the first test's Vast.ai machines | RunPod had no H100 host with the first test's CPU | The device gaps mix in the platform, so each is also given against H100-B |
+| 11 | 12-16 | A correction to change 7's reason | See "Slow generations" below | None |
+| 12 | 12-16 | The launch call is timed, and F1 and the device gap need the same answer with H and with H + W | H left out this host time, 0.28 to 0.79 ms at TP 8 with the profiler running, and by a different amount on each GPU type | Stricter |
+| 13 | 12-16 | F1 and the device gap add a declared error to each draw | The intervals came from one engine start and were too narrow | Stricter |
+| 14 | 12-16 | A finished run that fails its checks is repeated once | No rule covered it | New rule |
 
-   As stage 1 defined it, X - L on 0.6.4.post1 includes the host's time inside the
-   replay call, while the GPU waits. From the sleep's shortfall that is about 0.2 ms per
-   step for Llama-3.1-8B at TP 1 and 2, so H there is low by about that much. I first
-   moved L after the wait, which takes that time out of Gm. On the first L1's numbers
-   Gm at 8B, TP 2, batch 1 would then have been about 6% under the profile's forward
-   span, which the profiler itself lengthens (by 0.5% to 2% on 0.35.0), and the level
-   check would have failed. The gate rules are fixed, so L keeps the place stage 1 gave
-   it, and the results will state this bias.
-3. **Profiles last in each engine.** In each L1 engine on 0.6.4.post1, the base
-   configuration was measured before its profile window and every other configuration
-   after it. All of those were slower in the host parts of the step, and the repeated
-   zero-delay configuration was 0.09 ms (TP 1) and 0.36 ms (TP 2) slower than the base.
-   That moved the baseline of the controls. I think the profiler leaves overhead in the
-   process, but on 0.35.0 the repeated configuration was faster than the base, so the
-   cause is not settled. Each engine now runs its profile windows after every
-   configuration's timed trials and spans, with every knob off, so no measurement
-   follows a profile in an engine. The second L1 shows whether the drift is gone.
-4. **Waiting for stock.** The failure table says a job waits for stock, but the
-   launcher that ran L1 stopped at once when no host was in stock. It now checks again
-   every 10 minutes for up to 24 hours of wall-clock time (`--poll-minutes`,
-   `--wait-minutes`) and only then stops. A create refused for lack of capacity,
-   although the provider's list showed stock, waits the same way and uses no host try.
-   Any other failed create uses a host try, as before. The job never moves to another
-   provider.
+Changes 12 to 14 came out of a review of the whole test before the declared runs. I made
+them without reading the pilots' shares or device gaps. The review also removed an unused
+option that let H100-A run on another CPU, and made two scripts refuse to overwrite
+committed results when the raw data is missing.
 
-   The second try of the second L1 ran on the pod from 14:54 UTC, but the Mac that ran
-   the launcher reached 1% battery and slept from 17:12 to 20:33 UTC. Nothing copied the
-   run, and the pod deleted itself, as its guard does when no one collects a finished
-   run. That try cost $32.09 and none of its data exists. `run --spend` now refuses
-   to start on a Mac that is running on its battery.
+- **Change 2.** X - L includes the launch call. I tried recording L after it, but Gm would
+  then have been about 6% under the profile's forward span and failed the level check. L
+  is where stage 1 put it, and change 12 measures the call.
+- **Change 3.** In the third L1 and the pilots of A100 and H100-A, the repeated zero-delay
+  configuration is within 0.03 ms of the base in H at every degree. In the H100-B and H200
+  pilots it is 0.09 ms above and 0.13 ms below at TP 8, with no common direction.
+- **Change 6.** Apart from the sleep, the A100's forward ran about 1.6% slower in the sleep
+  configurations. At TP 1 the forward takes 10.2 ms, so that is 0.16 ms. The likely cause
+  at TP 1 is the sleep's own setup. There the graph's first kernel starts early in the
+  launch call, and a step with a sleep keeps the GPU waiting until the call returns. In
+  the pilots' other 0.6.4.post1 profiles the GPU starts only after the call, so this does
+  not explain the same slowdown at TP 8.
+- **Change 10.** The pilot's GPUs have the UUIDs of the GPUs in the first test's four 70B
+  runs. The CPU, core count, memory and NVIDIA driver (595.112.13) are the same too.
 
-5. **H from one set of generations.** The second L1 finished on 2026-12-15 ($25.00) and
-   failed the T gate and the recovery rule. Stage 1 took ITL from the timed trials and G
-   from the span run. In three configurations the GPU part of the step got 1 to 3% faster
-   between the two, for a reason I have not found, and that change entered H. H is now
-   T - G, with T and Gm from the same span generations, and the share fit uses T in place
-   of ITL. Each span generation also records the client's step time, and the T gate
-   compares T with it. T over the trials' ITL is still reported (`t_over_itl`), without a
-   limit. The 1% limit and every other threshold are as declared. With the new H the
-   recovery rule passes on the saved L1 data: the host delays come back at 0.99 to 1.01
-   and the GPU sleeps at 0.92 and 0.995. A third L1 on the same day
-   confirmed the T gate: T is within 0.02% of the client's step time at batch 1 and within
-   0.7% at batch 64, and the recovery rule passes. No declared run had started.
+**Slow generations.** A span generation is called slow when its host time is at least 0.1 s
+over the median of its configuration, in total over its steps. The seven finished L1 and
+pilot runs have 48 among 1,643 generations, each with 0.14 to 0.81 s extra. At batch 64
+they come at regular intervals, so a cause inside the engine, such as Python's garbage
+collection, is more likely than a busy host. I have not tested that. They are part of the
+host time, so the results keep them in the means and count them in `steps.csv`.
 
-The third L1 passes ten of the eleven gates. The plugin overhead gate fails for 0.6.4 at
-TP 1: 1.35% against the 1% limit. The GPU runs the same step at one of two speeds, about
-7.15 or 7.03 ms here, and can switch while an engine runs. In the third L1 the engines
-without the plugin ran mostly at the faster speed and the engines with it at the slower
-one. At the same speed the plugin adds about 0.2%. The first two L1 runs passed this gate.
-I left the gate and its limit as they are.
+## Rehearsals and pilots
 
-6. **The GPU sleep check and two pilot bugs.** The A100 pilot ran on 2026-12-15 (about
-   $15.50) and failed three of its seven gates.
-   - The GPU sleep at TP 1 came back at 1.16 of its length, outside the 10%. H did not
-     move. The rest of the forward ran about 1.6% slower in the sleep configurations at
-     TP 1 and TP 8, at the same clock, for a reason I have not found. At TP 1 the forward
-     takes 10.2 ms, so that alone is 0.16 ms. The check now allows 2% of the baseline G
-     on top of the 10%. **This loosens a declared rule, and I chose it after I saw the
-     pilot's result.** The 0.1 ms limit on H and the rules for the host delays are as
-     declared.
-   - The pilot measured every configuration of its pod type, with TP 2 and 4 among them,
-     because the launcher did not send the pod its list. It now does. The profile gate
-     failed on the extra profiles. It now fails only when a planned profile is missing or
-     broken.
-   - The launcher rehearsed the self-deletion only for L1. It now does so for pilots too.
+None of these measurements enters the results. `pods.csv` lists all 26 pods with their
+machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs.
+`../../scripts/tp_followup/records.py` writes both from the launcher's records.
 
-7. **Medians in the recovery rule.** The H100-B pilot ran on 2026-12-15 (about $21) and
-   failed this rule alone. The 1.0 ms driver delay at TP 8 came back at 1.185, because one
-   of its ten span generations had about 1.6 ms more host time per step than the others.
-   The CPU benchmark for that configuration was also 7 to 9% slower than for the others,
-   so the host was probably busy. The rule now compares medians over the generations in
-   place of means, and that delay comes back at 1.015. Over the five saved runs every
-   other change with a limit moves by 0.02 ms or less. **I chose this after I saw the
-   pilot's result.** Every limit is as before, and the results keep the means.
+| Run | Date | Where | Cost | Gates |
+| --- | --- | --- | --- | --- |
+| First L1 | 12-12 | RunPod US-MO-1, 2x H100, Xeon 8470 | $25.12 | 9 of 11. The T gate and the recovery rule failed (changes 1 to 3) |
+| Second L1, first try | 12-12 | RunPod US-NE-1 | $2.00 | Stopped by its own check of the stream wait, which had a bug |
+| Second L1, second try | 12-12 | RunPod US-NE-1 | $32.09 | No data. The Mac that ran the launcher slept, and the pod deleted itself |
+| Second L1 | 12-15 | RunPod US-NE-1, 2x H100, Xeon 8470 | $25.00 | 9 of 11. The same two failed (change 5) |
+| Third L1 | 12-15 | RunPod US-MO-1, 2x H100, Xeon 8470 | $25.05 | 10 of 11. The plugin overhead failed |
+| A100 pilot | 12-15 | RunPod US-MD-1, EPYC 7742 | $15.55 | 6 of 7. The launcher did not ask for the self-deletion, which it now does. It passed under the rule of change 6 |
+| H100-B pilot | 12-15 | RunPod EUR-IS-3, Xeon 8468 | $20.97 | 7 of 7 under the rule of change 7 |
+| H200 pilot | 12-16 | RunPod US-GA-2, Xeon 8568Y+ | $23.76 | 7 of 7 |
+| H100-A pilot | 12-16 | Vast.ai 160176, Xeon 8462Y+ | $32.99 | 7 of 7 |
+| 17 other pods | 12-16 | RunPod, for H100-A and H200 | $15.09 | 16 had a CPU the plan does not take, and one lost its upload. Nothing was measured |
 
-8. **A review before the last pilots.** On 2026-12-15 I had the analysis, the gates and the
-   launcher checked again, and ran the analysis on copies of the pilot data without
-   reading its verdicts. No limit or verdict rule changed. These gaps are closed:
-   - The T gate could pass with every timed trial of a configuration lost, and the
-     profile gate with an empty profile. Both now fail.
-   - H now needs a recorded knob check. Before, a missing check counted as a pass.
-   - A configuration without data now says why in `steps.csv`, and a pod type or a device
-     gap without runs is written as "not run".
-   - `versions.csv` takes H and G from the runs where both versions have them, and F3's
-     Q1 rule skips a run without 0.35.0, as the failure table says.
-   - The results now include the client's step time, T next to the share fit, the medians
-     the recovery rule uses, and the printed report (`report.txt`).
-   - The launcher keeps a finished pod for at least 110 minutes in place of 50
-     (`--trace-minutes`), so a lost connection is less likely to lose a run.
-   - The H100-A pilot uses the second run's layout (TP 8 first, on the highest GPUs),
-     which no rehearsal had tried.
-
-9. **Data centers with another CPU.** On 2026-12-16 (UTC) I tried the H100-A and H200
-   pilots. Each got 4 pods, and all 8 had a CPU the plan does not take: the 8468 for
-   H100-A, all in EUR-IS-3, and the 8558 for H200, all in EUR-IS-5. Nothing was installed
-   or measured, and the 8 pods cost about $7. The launcher kept asking in the same data
-   center although others had stock. It now leaves a data center out for the rest of the
-   job once a pod there has the wrong CPU. The CPU rules and the fallbacks are as before.
-
-10. **H100-A goes back to the first test's machine.** Stage 1 put every pod type on RunPod,
-    and H100-A needed a host there with the 8462Y+. On 2026-12-16 (UTC) I got H100 pods in
-    five RunPod data centers: 8468 (EUR-IS-3), 8480+ (AP-IN-1 and AP-IN-2), 8570 (CA-MTL-1)
-    and EPYC 9554 (EU-FR-1). None had the 8462Y+. The same day Vast.ai offered machine
-    160176, where the first test ran all four of its 70B runs. Its listing has the same CPU,
-    core count, memory and NVIDIA driver (595.112.13) as then. H100-A now runs on Vast.ai, on
-    160176 or on 160308. I decided this before any H100-A measurement and any declared run.
-    - **What it improves.** F2 can repeat the first test's result on the same machine, and
-      it keeps its pass rule.
-    - **What it costs.** H100-A is no longer on the platform of the other pod types. F1, F3
-      and F4 compare configurations inside one pod, so they do not depend on this. The
-      device gap does, so the same gap against H100-B is now reported next to it.
-    - **The pilot.** H100-A's pilot runs there too, as the second run. Its finished pod waits
-      60 minutes for the launcher, because the credit at Vast.ai covers no more.
-    - The fallbacks to another CPU on RunPod are gone. The plan's file, the predictions,
-      the limits and the verdict rules are unchanged.
-
-11. **Slow generations.** Change 7 says one slow generation came from a busy host. All five
-    L1 and pilot runs since 2026-12-15 have such generations, 34 of 1,070 in all. Each adds
-    0.1 to 0.8 s of host time in total. At batch 64 they come at regular intervals, so a
-    cause inside the engine is more likely, such as Python's garbage collection. I have not
-    tested that. They are part of the host time, so the results keep the means. In a
-    simulation, one such generation in a cell moved the F1 share by at most 4 points, and the
-    interval covered the true share in every case.
+- **Plugin overhead.** The third L1 gave 1.35% on 0.6.4.post1 at TP 1. The GPU ran the same
+  step at one of two speeds, about 7.15 or 7.03 ms, and could switch while an engine ran.
+  The engines without the plugin were mostly at the faster speed. At the same speed the
+  plugin adds about 0.2%. The first two L1 runs passed this gate.
+- **The A100 pilot** also measured TP 2 and 4, because the launcher did not send the pod
+  its list of configurations. It now does.
+- **The pilots' probe** had no launch timer. They are not repeated, because change 12 adds
+  two clock readings around a call the probe already wrapped, and the fourth L1 tests it.
 
 ## Files
 
@@ -595,7 +612,8 @@ I left the gate and its limit as they are.
   environments' locks.
 - `first-test-spans.csv`: the span definitions applied to the first test's traces by
   `../../scripts/tp_followup/first_test_spans.py`, one row per run, configuration and
-  batch. Its H column is not a result, because the profiler slowed the host.
+  batch. Its H column is not a result, because its GPU times come from the profiler.
+- `pods.csv`, `gates.csv`: every pod used, and every gate of the finished L1 and pilot runs.
 - `runs/<run>/`, one folder per pod run, written by the runner:
   - `manifest.json`, with the GPUs, driver, CPU, environments, board, bandwidth and
     collectives checks, every engine's settings and checks, and the size and SHA-256
@@ -611,19 +629,9 @@ I left the gate and its limit as they are.
   `report.txt`, `host_share.csv`, `controls.csv`, `device_gap.csv`, `versions.csv`, `anchors.csv`,
   `profiles.csv` and `first_test.csv`.
 
-`.gitignore` keeps `raw/`, the clock sampler files and the cost ledger
-(`ledger.jsonl`, which records account balances, and `ledger-billed.json`) out of this
-repository. The
-results give the spend per pod type from the ledger. Run files are checked by hash,
-so they are not edited after the pod. Before any of them is committed, this command
-searches every file in this folder outside `raw/` for IPv4 and IPv6 addresses:
-
-```bash
-python paper/scripts/tp_followup/launch.py scan
-```
-
-It allows 127.0.0.1 and the package versions pinned in the two lock files. A file
-with any other address is kept out of the repository, and the results say so.
+`.gitignore` keeps `raw/`, the clock sampler files and the cost ledger out of this
+repository, because they have account balances and pod logs. No committed file has an IP
+address: `python paper/scripts/tp_followup/launch.py scan` searches for them.
 
 Scripts in `../../scripts/tp_followup/`:
 
@@ -631,11 +639,12 @@ Scripts in `../../scripts/tp_followup/`:
 - `measure.py` (the runner), `profile_summary.py`, `bandwidth.py`, `sampler.py`, and
   the plugin package in `probe/`;
 - `l1_checks.py` and `l1_gates.py` (L1, and the pilot gates);
-- `launch.py` (pods on RunPod and Vast.ai, the cost ledger, the address scan).
+- `launch.py` (pods on RunPod and Vast.ai, the cost ledger, the address scan) and
+  `records.py` (`pods.csv` and `gates.csv`).
 
-The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives.py`,
-`gpu_energy_protocol.py`, `predict_tp_decode.py`, `runpod_tp_decode.py` and
-`vast_tp_decode.py` are used as they are, and not changed.
+The first test's `measure_tp_decode.py`, `tp_collectives.py`, `gpu_energy_protocol.py`,
+`predict_tp_decode.py`, `runpod_tp_decode.py` and `vast_tp_decode.py` are used as they are.
+So are the functions of its `analyze_tp_decode.py`.
 
 ## Limits
 
@@ -645,8 +654,13 @@ The first test's `analyze_tp_decode.py`, `measure_tp_decode.py`, `tp_collectives
   attention backends, AllReduce). F3 compares the engines under the same settings,
   and the kernel categories, H and G show where the time moved.
 - Two runs per pod type. The H200 device gap is likely to be undetermined.
-- Gt and Gp come from one 64-step profile window per configuration. They are kernel
-  busy times, which the profiler does not distort.
+- Gt and Gp come from one 64-step profile window per configuration. They are the busy
+  times of kernels. On 0.35.0 the forward span in the same profiles is between 3% shorter
+  and 3% longer than without the profiler, so a small effect on Gt and Gp is possible too.
+- The level check does not cover the GPU time that goes with H + W ("Level check").
+- G includes the idle gaps between kernels inside the graph. `profiles.csv` gives them per
+  GPU type, as the forward span less the forward busy time.
+- W takes the idle part of the launch call from the profile, which lengthens the call.
 - H100-B differs from H100-A in more than the CPU, so it is descriptive.
 - H100-A is on Vast.ai and the other pod types are on RunPod. A device gap against H100-A
   therefore mixes the GPU, the CPU, the machine and the platform, as in the first test.

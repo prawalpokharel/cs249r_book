@@ -15,7 +15,7 @@ configuration, into runs/). Pod types go in the plan's declared order.
 
 The first test's launchers (runpod_tp_decode.py and vast_tp_decode.py) are imported
 for their API calls, SSH, upload, guard and weight download, and are not changed.
-What this launcher adds, from section 7 of the design:
+What this launcher adds:
 
 - H100-A runs on the first test's Vast.ai machines (``VAST_MACHINES``), and every other
   pod type on RunPod Secure Cloud (``PROVIDERS``). Hosts are filtered
@@ -80,8 +80,8 @@ PREFIX = "tp-followup-"
 NO_CAPACITY = re.compile(r"no longer any|instances? .{0,40}available|not have the resources|could not find any"
                          r"|capacity|out of stock|sold out", re.IGNORECASE)
 STAGES = {"l1": ("l1-plan.json", "l1-runs"), "pilot": ("plan.json", "pilot-runs"), "run": ("plan.json", "runs")}
-# Every pod type on one provider, so no run of the test moves to another platform. The Vast.ai
-# functions are kept for sweeping and billing any instance of ours left there.
+# H100-A is on Vast.ai and every other pod type on RunPod. Each pod type has one provider, so no
+# job moves to another one.
 PROVIDERS = {"H100-A": ("vast",), "H100-B": ("runpod",), "A100": ("runpod",), "H200": ("runpod",),
              "L1": ("runpod",)}
 VAST_GPU = {"H100": "H100 SXM"}
@@ -159,7 +159,7 @@ def cpu_rank(plan: dict, pod_type: str, cpu_name: str | None) -> int | None:
     return 2
 
 
-def host_problems(plan: dict, pod_type: str, facts: dict, cpu_rule: str) -> list[str]:
+def host_problems(plan: dict, pod_type: str, facts: dict) -> list[str]:
     """Why this host is wrong for the pod type: CPU model, GPU count and names, driver CUDA version."""
     device = plan["devices"][plan["pod_types"][pod_type]["device"]]
     floor = plan["hosts"]["filters"]["min_cuda"]
@@ -172,7 +172,7 @@ def host_problems(plan: dict, pod_type: str, facts: dict, cpu_rule: str) -> list
     cuda = facts.get("driver_cuda")
     if cuda is None or tuple(int(p) for p in str(cuda).split(".")[:2]) < tuple(int(p) for p in str(floor).split(".")[:2]):
         problems.append(f"the driver supports CUDA {cuda}, the plan needs {floor}")
-    if cpu_rule == "strict" and cpu_rank(plan, pod_type, facts.get("cpu_model")) is None:
+    if cpu_rank(plan, pod_type, facts.get("cpu_model")) is None:
         problems.append(f"CPU {facts.get('cpu_model')!r} is not one the {pod_type} pod type takes")
     return problems
 
@@ -202,38 +202,27 @@ def read_host() -> dict:
 # --------------------------------------------------------------------------- candidates
 
 
-def vast_offers(api, plan: dict, pod_type: str, disk_gb: int, excluded: set,
-                cpu_rule: str = "strict") -> list[dict] | None:
-    """Vast.ai offers that pass the filters, best first. None when Vast.ai could not be asked.
-
-    Under H100-A's fallbacks (``cpu_rule`` loop or any) a CPU the pod type does not take is
-    still offered, after every CPU it takes. The pod checks the CPU loop under ``loop``.
-    """
+def vast_offers(api, plan: dict, pod_type: str, disk_gb: int, excluded: set) -> list[dict] | None:
+    """Vast.ai offers that pass the filters, best first. None when Vast.ai could not be asked."""
     filters = plan["hosts"]["filters"]
     device = plan["devices"][plan["pod_types"][pod_type]["device"]]
     gpu = VAST_GPU[plan["pod_types"][pod_type]["device"]]
     query = {"gpu_name": {"eq": gpu}, "num_gpus": {"eq": device["gpus"]}, "rentable": {"eq": True},
              "rented": {"eq": False}, "cuda_max_good": {"gte": filters["min_cuda"]},
-             "inet_down": {"gte": filters.get("min_download_mbps", 0)}, "type": "on-demand", "allocated_storage": disk_gb,
-             "limit": 200}
+             "type": "on-demand", "allocated_storage": disk_gb, "limit": 200}
     status, answer = pods.ask(api, "POST", "/api/v0/bundles/", query)
     if status != 200 or not isinstance(answer, dict):
         return None
-    machines = plan["hosts"].get(pod_type, {}).get("machines", [])
     ranked = []
     for found in answer.get("offers") or []:
         if (found.get("gpu_name") != gpu or found.get("num_gpus") != device["gpus"]
                 or float(found.get("cuda_max_good") or 0) < filters["min_cuda"]
-                or float(found.get("inet_down") or 0) < filters.get("min_download_mbps", 0)
                 or ("vast", found.get("machine_id")) in excluded):
             continue
         rank = cpu_rank(plan, pod_type, found.get("cpu_name"))
         if rank is None:
-            if cpu_rule == "strict":
-                continue
-            rank = 3
-        listed = machines.index(found["machine_id"]) if found.get("machine_id") in machines else len(machines)
-        ranked.append(((listed, rank, float(found.get("dph_total") or 1e9)), found))
+            continue
+        ranked.append(((rank, float(found.get("dph_total") or 1e9)), found))
     return [{"provider": "vast", "place": found.get("machine_id"), "offer": found,
              "rate": float(found["dph_total"]), "cpu": found.get("cpu_name")}
             for _key, found in sorted(ranked, key=lambda item: item[0])]
@@ -252,8 +241,7 @@ def runpod_candidate(api, plan: dict, pod_type: str, excluded: set) -> dict | No
             "rate": found["per_gpu_hour"] * device["gpus"]}
 
 
-def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: set,
-               cpu_rule: str = "strict") -> list[dict]:
+def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: set) -> list[dict]:
     """Every acceptable host for the pod type, from its first provider that has any."""
     for provider in PROVIDERS[pod_type]:
         api = apis.get(provider)
@@ -261,7 +249,7 @@ def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: se
             continue
         if provider == "vast":
             machines = VAST_MACHINES[pod_type]
-            found = [c for c in vast_offers(api, plan, pod_type, disk_gb, excluded, cpu_rule) or []
+            found = [c for c in vast_offers(api, plan, pod_type, disk_gb, excluded) or []
                      if c["place"] in machines]
             found.sort(key=lambda c: machines.index(c["place"]))
         else:
@@ -539,7 +527,7 @@ def start_command(launch: Launch, job: dict, provider: str, guard_minutes: float
     name = job["name"]
     argv = ["python3", f"{REMOTE}/tp_followup/launch.py", "pod-run", "--pod-type", job["pod_type"], "--run",
             str(job["run"]), "--plan-name", launch.plan_name, "--run-name", name, "--guard-minutes",
-            f"{guard_minutes:g}", "--idle-minutes", f"{idle_minutes:g}", "--cpu-rule", launch.args.cpu_rule]
+            f"{guard_minutes:g}", "--idle-minutes", f"{idle_minutes:g}"]
     if launch.args.stage == "l1":
         argv.append("--l1-checks")
     if not job["all_configs"]:
@@ -725,8 +713,7 @@ def run_job(launch: Launch, job: dict) -> str:
         return True
 
     while attempts < launch.args.attempts and host_tries < launch.args.host_tries:
-        found = candidates(launch.apis, launch.plan, job["pod_type"], launch.args.disk_gb, excluded,
-                           launch.args.cpu_rule)
+        found = candidates(launch.apis, launch.plan, job["pod_type"], launch.args.disk_gb, excluded)
         if not found:
             if not wait(f"no host passes the filters for {job['pod_type']}"):
                 return "no host"
@@ -855,9 +842,6 @@ def cmd_run(args) -> int:
         return 0
     if args.stop_usd is None:
         raise SystemExit("--stop-usd is required with --spend")
-    if args.cpu_rule != "strict" and {job["pod_type"] for job in jobs} != {"H100-A"}:
-        raise SystemExit(f"--cpu-rule {args.cpu_rule} is H100-A's fallback (design section 9). Run H100-A alone "
-                         "with it.")
     for job in jobs:
         if (args.data / STAGES[args.stage][1] / job["name"]).exists():
             raise SystemExit(f"{job['name']} already exists")
@@ -1088,13 +1072,6 @@ def build_env(work: Path, uv: str, version: str, plan: dict, record: dict, limit
     return python
 
 
-def cpu_loop_seconds(python: Path, iterations: int) -> float:
-    code = (f"import sys, json; sys.path.insert(0, {REMOTE!r}); import measure_tp_decode as m; "
-            f"print(json.dumps(m.cpu_benchmark({iterations})))")
-    out = subprocess.run([str(python), "-c", code], capture_output=True, text=True, timeout=600, check=True).stdout
-    return json.loads(out)["seconds"]
-
-
 def fetch_weights(work: Path, uv: str, plan_name: str, workloads: list[str], record: dict, limit_s: float) -> None:
     """Both models' pinned weights, with the first test's downloader and shard check, within one limit."""
     deadline, began = monotonic() + limit_s, monotonic()
@@ -1114,7 +1091,7 @@ def pod_run(args, steps: dict | None = None) -> int:
     ``steps`` replaces the slow parts in tests.
     """
     steps = {"read_host": read_host, "pinned_uv": pinned_uv, "build_env": build_env,
-             "cpu_loop_seconds": cpu_loop_seconds, "fetch_weights": fetch_weights,
+             "fetch_weights": fetch_weights,
              "measure": lambda command, env: subprocess.run(command, env=env).returncode, **(steps or {})}
     work = Path(args.work or WORK)
     results = work / "results"
@@ -1130,8 +1107,7 @@ def pod_run(args, steps: dict | None = None) -> int:
         if guard.poll() is not None:
             raise SystemExit("the guard that deletes this pod did not start, see guard.log")
     (work / f"{args.run_name}.pid").write_text(f"{os.getpid()}\n")
-    record = {"run": args.run_name, "started_utc": _utc(), "host": pods.host_facts(), "seconds": {},
-              "cpu_rule": args.cpu_rule}
+    record = {"run": args.run_name, "started_utc": _utc(), "host": pods.host_facts(), "seconds": {}}
     step, limit_s = "host", args.setup_limit_minutes * 60
     try:
         plan = json.loads((Path(REMOTE) / "data" / args.plan_name).read_text())
@@ -1140,18 +1116,12 @@ def pod_run(args, steps: dict | None = None) -> int:
         versions = [v for v in plan["pod_types"][args.pod_type]["versions"] if any(c["version"] == v for c in configs)]
         facts = steps["read_host"]()
         record["host_check"] = facts
-        problems = host_problems(plan, args.pod_type, facts, args.cpu_rule)
+        problems = host_problems(plan, args.pod_type, facts)
         if problems:
             raise WrongHost("; ".join(problems))
         step = "environment"
         uv = steps["pinned_uv"](work, limit_s)
         pythons = {v: steps["build_env"](work, uv, v, plan, record, limit_s) for v in versions}
-        if args.cpu_rule == "loop":
-            reference = plan["hosts"]["H100-A"]["cpu_loop_reference_s"]
-            seconds = steps["cpu_loop_seconds"](pythons[versions[0]], plan["cpu_benchmark"]["loop_iterations"])
-            record["cpu_loop_s"] = seconds
-            if abs(seconds / reference - 1) > 0.10:
-                raise WrongHost(f"the CPU loop took {seconds:.3f} s, more than 10% from {reference} s")
         step = "weights"
         workloads = sorted({c["workload"] for c in configs})
         steps["fetch_weights"](work, uv, args.plan_name, workloads, record, limit_s)
@@ -1222,11 +1192,9 @@ def main(argv: list[str] | None = None) -> int:
     chosen(run)
     run.add_argument("--spend", action="store_true", help="really create pods, which costs money")
     run.add_argument("--stop-usd", type=float, default=None, help="refuse a pod that could take the spend past this")
-    run.add_argument("--cpu-rule", choices=("strict", "loop", "any"), default="strict",
-                     help="strict: the plan's CPU models. loop: H100-A's 24-hour fallback. any: its 72-hour one.")
     run.add_argument("--attempts", type=int, default=None,
                      help="pods per job whose run fails after it starts (default: 1 for l1 and pilot, where a "
-                          "failure means a fix first, and 2 for run, as section 9 allows one repeat)")
+                          "failure means a fix first, and 2 for run, as the README allows one repeat)")
     run.add_argument("--host-tries", type=int, default=4, help="pods per job that are wrong, slow or never up")
     run.add_argument("--wait-minutes", type=_minutes, default=1440,
                      help="how long a job waits for a host in stock before the launcher stops (wall clock)")
@@ -1249,7 +1217,6 @@ def main(argv: list[str] | None = None) -> int:
     pod.add_argument("--run", type=int, required=True)
     pod.add_argument("--guard-minutes", type=float, required=True)
     pod.add_argument("--idle-minutes", type=float, required=True)
-    pod.add_argument("--cpu-rule", choices=("strict", "loop", "any"), default="strict")
     pod.add_argument("--config", action="append", default=[])
     pod.add_argument("--l1-checks", action="store_true")
     pod.add_argument("--setup-limit-minutes", type=float, default=SETUP_LIMIT_MINUTES)

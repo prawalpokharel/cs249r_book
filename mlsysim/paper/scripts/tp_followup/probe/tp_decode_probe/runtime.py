@@ -12,6 +12,10 @@ Per step (one call of the model runner's execute method) on each TP rank:
 * Z, on rank 0 only, after sampling (vLLM 0.6.4: when the model runner returns;
   vLLM 0.35.0: when ``Worker.sample_tokens`` returns).
 
+The probe also times the host inside the first graph launch call of a recorded step. On
+vLLM 0.6.4 the stream is empty at L, so the GPU idles until that call has handed over the
+graph, and X - L counts the wait.
+
 In a step with a GPU sleep, the stream waits after L for the launch gate
 (``LaunchGate``), which the host opens as soon as the replay call returns, and the
 sleep follows the wait. So the whole sleep adds to the step.
@@ -249,6 +253,7 @@ class Probe:
         self.step_sleep = 0
         self.step_replays = 0
         self.step_index = -1
+        self.launch_start: int | None = None  # host clock when the graph launch call began
         self.gate = LaunchGate(torch)
         # ring
         self.events: list = []
@@ -325,7 +330,7 @@ class Probe:
             if len(self.records) < self.capacity:
                 self.step_index = len(self.records)
                 self.events[4 * self.step_index].record()
-                self.records.append([True, False, False, False, 0])
+                self.records.append([True, False, False, False, 0, None])
             else:
                 c.add(slot, "overflow")
         if worker_ns > 0 and self.rank >= 1:
@@ -351,10 +356,15 @@ class Probe:
                     self.control.add(self.slot, "sleeps")
                 except Exception:
                     self._fail(self.slot, ERR_SLEEP)
+            self.launch_start = time.perf_counter_ns()
 
     def after_replay(self) -> None:
+        launch_end = time.perf_counter_ns()
         if not self.in_step:
             return
+        if self.step_replays == 0 and self.step_index >= 0 and self.launch_start is not None:
+            self.records[self.step_index][5] = (launch_end - self.launch_start) / 1e6
+        self.launch_start = None
         self.step_replays += 1
         self.control.add(self.slot, "replays")
         if self.step_index >= 0:
@@ -398,7 +408,8 @@ class Probe:
         return self.capacity
 
     def collect(self) -> dict:
-        """Times of E, L, X, Z per recorded step, in ms from the first step's E; then clear the ring."""
+        """Times of E, L, X, Z per recorded step, in ms from the first step's E, with the step's replay
+        count and the host time inside its first graph launch call (ms); then clear the ring."""
         self._claim_worker()
         if self.in_step:  # a step with no end: kept without Z, so the runner sees it
             self._close_step(with_z=False)
@@ -408,7 +419,7 @@ class Probe:
             ref = self.events[0]
             for i, record in enumerate(self.records):
                 times = [ref.elapsed_time(self.events[4 * i + j]) if record[j] else None for j in range(4)]
-                steps.append(times + [record[4]])
+                steps.append(times + [record[4], record[5]])
         self.records = []
         return {"rank": self.rank, "pid": self.pid, "version": self.version, "steps": steps}
 

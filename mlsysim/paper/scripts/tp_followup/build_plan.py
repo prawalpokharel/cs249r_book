@@ -3,7 +3,7 @@
     python paper/scripts/tp_followup/build_plan.py           # write plan.json and l1-plan.json
     python paper/scripts/tp_followup/build_plan.py --check   # fail if either file differs
 
-l1-plan.json is the L1 rehearsal of section 8 of the design: one 2x H100 SXM pod, both
+l1-plan.json is the L1 rehearsal (README, Stages): one 2x H100 SXM pod, both
 vLLM versions, Llama-3.1-8B at TP 1 and 2 and Llama-3.1-70B at TP 2, with every block
 type. The TP 2 controls are the TP 8 set. It shows only gate pass or fail, and its
 measurements never enter the results.

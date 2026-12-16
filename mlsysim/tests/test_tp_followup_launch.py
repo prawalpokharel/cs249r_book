@@ -119,7 +119,7 @@ class FakeCloud:
 
 def make_args(tmp_path, **extra):
     values = {"stage": "run", "boot_minutes": 30, "max_minutes": 0, "fetch_minutes": 10, "trace_minutes": 20,
-              "disk_gb": 300, "stop_usd": 1000.0, "cpu_rule": "strict", "attempts": 2, "host_tries": 4,
+              "disk_gb": 300, "stop_usd": 1000.0, "attempts": 2, "host_tries": 4,
               "ssh_key": "/nonexistent/key", "data": tmp_path, "pod_types": "", "runs": "", "version": "",
               "configs": "", "wait_minutes": 0, "poll_minutes": 10}
     values.update(extra)
@@ -152,51 +152,33 @@ def test_cpu_rules(launch, plan):
 def test_host_problems(launch, plan):
     good = {"cpu_model": "AMD EPYC 7742 64-Core Processor", "gpu_names": ["NVIDIA A100-SXM4-80GB"] * 8,
             "driver_cuda": "13.0"}
-    assert launch.host_problems(plan, "A100", good, "strict") == []
+    assert launch.host_problems(plan, "A100", good) == []
     wrong_cpu = {**good, "cpu_model": "AMD EPYC 7J13 64-Core Processor"}
-    assert any("CPU" in p for p in launch.host_problems(plan, "A100", wrong_cpu, "strict"))
-    assert launch.host_problems(plan, "A100", wrong_cpu, "any") == []
+    assert any("CPU" in p for p in launch.host_problems(plan, "A100", wrong_cpu))
     old_driver = {**good, "driver_cuda": "12.8"}
-    assert any("CUDA 12.8" in p for p in launch.host_problems(plan, "A100", old_driver, "strict"))
-    assert any("CUDA None" in p for p in launch.host_problems(plan, "A100", {**good, "driver_cuda": None}, "any"))
+    assert any("CUDA 12.8" in p for p in launch.host_problems(plan, "A100", old_driver))
+    assert any("CUDA None" in p for p in launch.host_problems(plan, "A100", {**good, "driver_cuda": None}))
     short = {**good, "gpu_names": ["NVIDIA A100-SXM4-80GB"] * 4}
-    assert any("4 GPUs" in p for p in launch.host_problems(plan, "A100", short, "strict"))
+    assert any("4 GPUs" in p for p in launch.host_problems(plan, "A100", short))
     pcie = {**good, "gpu_names": ["NVIDIA A100 80GB PCIe"] * 8}
-    assert any("plan needs 'NVIDIA A100-SXM4-80GB'" in p for p in launch.host_problems(plan, "A100", pcie, "strict"))
+    assert any("plan needs 'NVIDIA A100-SXM4-80GB'" in p for p in launch.host_problems(plan, "A100", pcie))
 
 
 def test_vast_offers_filter_and_rank(launch, plan):
     # The filter alone. ``candidates`` then keeps only the first test's machines for H100-A.
-    plan = json.loads(json.dumps(plan))
-    plan["hosts"]["H100-A"]["machines"] = [160308, 160176]
-    plan["hosts"]["filters"]["min_download_mbps"] = 1000
     offers = [offer(999, "Xeon® Platinum 8462Y+", 20.0), offer(160176, "Xeon® Platinum 8462Y+", 30.0),
               offer(501, "AMD EPYC 9654 96-Core Processor", 21.0), offer(502, "Xeon® Platinum 8568Y+", 19.0),
               offer(503, "Xeon® Gold 6448Y", 18.0), offer(504, "AMD EPYC 9554 64-Core Processor", 25.0),
               offer(505, "AMD EPYC 9654 96-Core Processor", 10.0, cuda=12.8),
-              offer(506, "AMD EPYC 9654 96-Core Processor", 10.0, inet=500.0),
               offer(507, "AMD EPYC 9654 96-Core Processor", 10.0, gpus=4)]
     api = FakeCloud(offers)
     found = launch.vast_offers(api, plan, "H100-A", 300, set())
-    assert [c["place"] for c in found] == [160176, 999]  # the plan's machine first, then the same CPU by price
+    assert [c["place"] for c in found] == [999, 160176]  # the plan's CPU only, by price
     query = api.calls[0][2]
-    assert query["cuda_max_good"] == {"gte": 13.0} and query["inet_down"] == {"gte": 1000}
+    assert query["cuda_max_good"] == {"gte": 13.0}
     found = launch.vast_offers(api, plan, "H100-B", 300, {("vast", 501)})
     assert [c["place"] for c in found] == [504, 502, 503]  # AMD, then Intel of another generation, then the rest
     assert launch.vast_offers(FakeCloud([offer(1, "x", 1.0)]), plan, "H100-B", 300, set()) == []
-    # H100-A's fallbacks still take the plan's CPU first, then any other by price
-    for rule in ("loop", "any"):
-        found = launch.vast_offers(api, plan, "H100-A", 300, set(), rule)
-        assert [c["place"] for c in found] == [160176, 999, 503, 502, 501, 504]
-
-
-def test_relaxed_cpu_rules_are_for_h100a_alone(launch, monkeypatch, tmp_path):
-    monkeypatch.setattr(launch, "_apis", lambda *a, **k: pytest.fail("a provider was contacted"))
-    base = ["run", "--spend", "--stop-usd", "100", "--cpu-rule", "loop", "--data",
-            str(FOLLOW.parents[1] / "data" / "gpu-tp-followup")]
-    for pod_types in ("A100", "H100-A,H200", ""):
-        with pytest.raises(SystemExit, match="H100-A's fallback"):
-            launch.main(base + (["--pod-types", pod_types] if pod_types else []))
 
 
 def test_a_paid_run_refuses_battery_power(launch, monkeypatch):
@@ -229,7 +211,7 @@ def test_runpod_candidate_and_request(launch, plan, tmp_path):
     vast_api = FakeCloud([offer(160308, "Xeon® Platinum 8462Y+", 27.4)])
     both = {"vast": vast_api, "runpod": FakeCloud()}
     for pod_type in ("H100-B", "A100", "H200"):
-        assert launch.candidates(both, plan, pod_type, 300, set(), "any")[0]["provider"] == "runpod"
+        assert launch.candidates(both, plan, pod_type, 300, set())[0]["provider"] == "runpod"
     assert vast_api.calls == []
 
 
@@ -241,7 +223,7 @@ def test_h100a_goes_only_to_the_first_tests_machines(launch, plan):
     assert [(c["provider"], c["place"]) for c in found] == [("vast", 160176), ("vast", 160308)]
     assert [c["place"] for c in launch.candidates(both, plan, "H100-A", 300, {("vast", 160176)})] == [160308]
     # Neither machine is free: the job waits, whatever else Vast.ai or RunPod has.
-    assert launch.candidates({**both, "vast": FakeCloud(offers[:1])}, plan, "H100-A", 300, set(), "any") == []
+    assert launch.candidates({**both, "vast": FakeCloud(offers[:1])}, plan, "H100-A", 300, set()) == []
 
 
 # --------------------------------------------------------------------------- jobs and files
@@ -290,7 +272,7 @@ def test_start_command(launch, plan, tmp_path):
     job = launch.plan_jobs(plan, "run", ["A100"], [1], "T")[0]
     line = launch.start_command(run, job, "runpod", 200, 50)
     assert "--config" not in line and "pod-run --pod-type A100 --run 1" in line and "export PATH" not in line
-    assert "--guard-minutes 200" in line and "--cpu-rule strict" in line
+    assert "--guard-minutes 200" in line
     job = launch.plan_jobs(plan, "run", ["H100-A"], [1], "T", version="v064")[0]
     line = launch.start_command(run, job, "vast", 0, 50)
     assert line.startswith("export PATH=") and line.count("--config") == len(job["configs"])
@@ -298,7 +280,7 @@ def test_start_command(launch, plan, tmp_path):
     l1_plan = json.loads((DATA / "l1-plan.json").read_text())
     run = launch.Launch(make_args(tmp_path, stage="l1"), {}, "l1-plan.json", l1_plan, tmp_path, {})
     job = launch.plan_jobs(l1_plan, "l1", ["L1"], [1], "T")[0]
-    assert "--cpu-rule strict --l1-checks" in launch.start_command(run, job, "vast", 0, 50)
+    assert "--l1-checks" in launch.start_command(run, job, "vast", 0, 50)
 
 
 # --------------------------------------------------------------------------- one job
@@ -309,8 +291,7 @@ def test_run_job_retries(launch, plan, tmp_path, monkeypatch, quiet):
     job = launch.plan_jobs(plan, "run", ["A100"], [1], "T")[0]
     seen = []
 
-    def fake_candidates(apis, plan_, pod_type, disk_gb, excluded, cpu_rule):
-        assert cpu_rule == run.args.cpu_rule
+    def fake_candidates(apis, plan_, pod_type, disk_gb, excluded):
         seen.append(set(excluded))
         return [{"provider": "runpod", "place": None, "centers": ["A", "B"], "rate": 17.5}]
 
@@ -595,7 +576,7 @@ def test_billed_amounts(launch):
 
 def pod_args(tmp_path, **extra):
     values = {"work": str(tmp_path / "work"), "run_name": "job", "guard_minutes": 0, "idle_minutes": 0,
-              "pod_type": "H100-A", "plan_name": "plan.json", "run": 1, "cpu_rule": "strict", "config": [],
+              "pod_type": "H100-A", "plan_name": "plan.json", "run": 1, "config": [],
               "setup_limit_minutes": 45, "l1_checks": False}
     values.update(extra)
     return argparse.Namespace(**values)
@@ -611,7 +592,7 @@ def remote(launch, tmp_path, monkeypatch):
     return folder
 
 
-def pod_steps(launch, calls, host=None, slow=None, loop_s=0.51):
+def pod_steps(launch, calls, host=None, slow=None):
     host = host or {"cpu_model": "Intel(R) Xeon(R) Platinum 8462Y+", "gpu_names": ["NVIDIA H100 80GB HBM3"] * 8,
                     "driver_cuda": "13.2"}
 
@@ -631,7 +612,7 @@ def pod_steps(launch, calls, host=None, slow=None, loop_s=0.51):
         return 0
 
     return {"read_host": lambda: host, "pinned_uv": lambda work, limit_s: "uv", "build_env": build,
-            "cpu_loop_seconds": lambda python, n: loop_s, "fetch_weights": weights, "measure": measure}
+            "fetch_weights": weights, "measure": measure}
 
 
 def pod_result(tmp_path):
@@ -685,10 +666,6 @@ def test_pod_run_wrong_host_and_slow_setup(launch, tmp_path, remote):
     assert calls == []  # nothing was installed on the wrong host
     code, side = pod_result(tmp_path)
     assert code == launch.WRONG_HOST and "8480+" in side["error"]
-    assert launch.pod_run(pod_args(tmp_path, cpu_rule="loop"), pod_steps(launch, calls, host=wrong, loop_s=0.60)) == \
-        launch.WRONG_HOST  # the 24-hour fallback: any CPU whose loop is within 10%, here 18% slower
-    assert "CPU loop" in pod_result(tmp_path)[1]["error"]
-    assert launch.pod_run(pod_args(tmp_path, cpu_rule="loop"), pod_steps(launch, calls, host=wrong, loop_s=0.53)) == 0
     for step in ("environment", "weights"):
         assert launch.pod_run(pod_args(tmp_path), pod_steps(launch, [], slow=step)) == launch.SLOW_SETUP
         assert pod_result(tmp_path)[1]["error"].startswith(step)

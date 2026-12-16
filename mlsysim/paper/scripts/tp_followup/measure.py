@@ -278,7 +278,8 @@ def knob_problems(config: dict, delta: dict) -> list[str]:
 
 
 def span_summary(ranks: list[dict], output_tokens: int) -> dict:
-    """One span generation: T on rank 0, Gm = mean over decode steps of the minimum over ranks of X - L."""
+    """One span generation: T on rank 0, Gm = mean over decode steps of the minimum over ranks of X - L,
+    and the part of Gm that comes from the graph launch call."""
     by_rank = {r["rank"]: r["steps"] for r in ranks}
     out = {"ranks": sorted(by_rank), "steps_by_rank": {str(k): len(v) for k, v in sorted(by_rank.items())}}
     if 0 not in by_rank:
@@ -313,6 +314,14 @@ def span_summary(ranks: list[dict], output_tokens: int) -> dict:
     out["forward_ms_by_rank"] = {str(r): statistics.fmean(v) for r, v in sorted(forward.items())}
     least = [min(by_rank, key=lambda r: forward[r][j]) for j in range(len(decode))]
     out["min_rank_counts"] = {str(r): least.count(r) for r in sorted(by_rank)}
+    # Without the call, a rank's span is X - L less its own call time. The call's part of Gm is the
+    # difference between the two minimums, because the ranks' calls take different times.
+    launches = {r: [by_rank[r][i][5] if len(by_rank[r][i]) > 5 else None for i in decode] for r in by_rank}
+    out["launch_ms"] = None
+    if not any(None in v for v in launches.values()):
+        without = [min(forward[r][j] - launches[r][j] for r in by_rank) for j in range(len(decode))]
+        out["launch_ms"] = out["gm_ms"] - statistics.fmean(without)
+        out["launch_ms_by_rank"] = {str(r): statistics.fmean(v) for r, v in sorted(launches.items())}
     out["entry_to_launch_ms_by_rank"] = {
         str(r): statistics.fmean(by_rank[r][i][1] - by_rank[r][i][0] for i in decode) for r in sorted(by_rank)}
     z = [by_rank[0][i][3] - by_rank[0][i][2] for i in decode if by_rank[0][i][3] is not None]
