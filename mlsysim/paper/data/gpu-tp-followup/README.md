@@ -601,7 +601,7 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 | H200 pilot | 12-16 | RunPod US-GA-2, Xeon 8568Y+ | $23.76 | 7 of 7 |
 | H100-A pilot | 12-16 | Vast.ai 160176, Xeon 8462Y+ | $32.99 | 7 of 7 |
 | Fourth L1 | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | $24.96 | 11 of 12. The recovery rule failed (change 15) |
-| Fourth L1, repeat | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | about $25 | 11 of 12. The plugin overhead failed |
+| Fourth L1, repeat | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | $24.96 | 11 of 12. The plugin overhead failed |
 | 17 other pods | 12-16 | RunPod, for H100-A and H200 | $15.09 | 16 had a CPU the plan does not take, and one lost its upload. Nothing was measured |
 
 - **Plugin overhead.** The third L1 gave 1.35% on 0.6.4.post1 at TP 1. The GPU ran the same
