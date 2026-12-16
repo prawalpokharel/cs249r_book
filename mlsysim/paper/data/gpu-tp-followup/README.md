@@ -549,6 +549,11 @@ bar, with the same configuration in the first test on the same GPU type
    H100-B run 2 failed the recovery rule as well (`h100-b-20261216T175736Z-run2`), on the GPUs
    of run 1's repeat. At TP 8 the 1.0 ms driver and worker delays came back as 0.886 and
    0.874 ms, and the GPU sleep moved H by -0.120 ms. Change 14's one repeat replaces it.
+   The repeat, on other GPUs, failed the rule too (`h100-b-20261216T202138Z-run2`). The
+   1.0 ms worker delay at TP 8 came back as 0.857 ms, and the other delays were within the
+   rule. There is no third run, and the repeat's other results are used. The two H100-B
+   runs used are run 1's repeat and run 2's repeat, on different GPUs. In all four finished
+   runs the driver and worker delays at TP 8 came back short, by 0.01 to 0.14 ms.
    In the A100 and H200 runs and the H100-A pilot, no delay at TP 8 came back more than
    0.065 ms off, and the sleep moved H by at most 0.041 ms.
 
