@@ -521,6 +521,10 @@ bar, with the same configuration in the first test on the same GPU type
 6. **Declared runs**, in the order A100, H200, H100-B, H100-A (change 16). Each run is
    checked with `l1_gates.py --stage run` before the next one starts. That also covers
    the launch call on A100 and H200, where the declared runs are the first to time it.
+   H100-B run 1 failed the recovery rule (`h100-b-20261216T153506Z-run1`). At TP 8 the GPU
+   sleep moved H by 0.103 ms, over the limit of 0.1 ms. The other delays at TP 8 came back
+   0.09 to 0.10 ms short, so the two zero-delay configurations were about 0.1 ms slow there.
+   Change 14's one repeat replaces the run.
 
 GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?ref=feat/mlsysim-tp-decode)
 for this branch has the time of every push.
@@ -575,6 +579,9 @@ committed results when the raw data is missing.
   not explain the same slowdown at TP 8.
 - **Change 10.** The pilot's GPUs have the UUIDs of the GPUs in the first test's four 70B
   runs. The CPU, core count, memory and NVIDIA driver (595.112.13) are the same too.
+  Later on 12-16 a RunPod machine in EUR-NO-2 did have this CPU. It came up for H100-B, which
+  does not take it, so it was deleted before any measurement. H100-A runs on Vast.ai as
+  planned, because its pilot ran there and F2 needs the first test's machine.
 
 **Slow generations.** A span generation is called slow when its host time is at least
 0.1 s over the median of its configuration, in total over its steps. The seven L1 and
