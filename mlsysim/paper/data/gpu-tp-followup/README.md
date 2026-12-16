@@ -554,6 +554,7 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 14 | 12-16 | A finished run that fails its checks is repeated once | No rule covered it | New rule |
 | 15 | 12-16 | The fourth L1 is measured once more with the same code | Its host slowed down and it failed the recovery rule ("Rehearsals and pilots") | None. This is change 14's one repeat, for a rehearsal |
 | 16 | 12-16 | H100-A runs last, after A100, H200 and H100-B. It was first | The Vast.ai account does not have the credit for an H100-A run yet | None. Each run has its own pod, and no rule uses the order of the pod types |
+| 17 | 12-16 | The launcher can be limited to named data centers (`--centers`). The H200 runs use US-GA-2, where the pilot ran | The first H200 pod, in EUR-IS-4, was still downloading vLLM at the 45-minute limit and measured nothing. A new launcher did not know to avoid it | None. It chooses where a pod is rented, before anything is measured |
 
 Changes 12 to 14 came out of a review of the whole test before the declared runs. I made
 them without reading the pilots' shares or device gaps. The review also removed an unused

@@ -32,7 +32,8 @@ What this launcher adds:
   It never moves to another provider.
 - Each environment build and the weight download have a 45-minute limit. A pod over
   it is deleted, and the job moves to another data center or machine. That is not
-  an attempt either.
+  an attempt either. ``--centers`` limits RunPod pods to the data centers named, so a
+  new launcher does not go back to a slow one.
 - A run that fails after the runner starts gets one repeat on a new pod. A second
   failure stops the launcher.
 - The run's summary files are copied first and checked against the manifest. The
@@ -228,20 +229,24 @@ def vast_offers(api, plan: dict, pod_type: str, disk_gb: int, excluded: set) -> 
             for _key, found in sorted(ranked, key=lambda item: item[0])]
 
 
-def runpod_candidate(api, plan: dict, pod_type: str, excluded: set) -> dict | None:
-    """Secure Cloud stock for the pod type's GPUs in the data centers not excluded, or None."""
+def runpod_candidate(api, plan: dict, pod_type: str, excluded: set, only: frozenset = frozenset()) -> dict | None:
+    """Secure Cloud stock for the pod type's GPUs in the data centers not excluded, or None.
+
+    ``only`` names the data centers to use. Empty means any.
+    """
     device = plan["devices"][plan["pod_types"][pod_type]["device"]]
     found = pods.stock(api, device["expected_name"], device["gpus"])
     if not found.get("known"):
         return None
-    centers = sorted(c for c in found["data_centers"] if ("runpod", c) not in excluded)
+    centers = sorted(c for c in found["data_centers"] if ("runpod", c) not in excluded and (not only or c in only))
     if not centers or device["gpus"] > found["max_count"]:
         return None
     return {"provider": "runpod", "place": None, "centers": centers, "stock": found, "cpu": None,
             "rate": found["per_gpu_hour"] * device["gpus"]}
 
 
-def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: set) -> list[dict]:
+def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: set,
+               only: frozenset = frozenset()) -> list[dict]:
     """Every acceptable host for the pod type, from its first provider that has any."""
     for provider in PROVIDERS[pod_type]:
         api = apis.get(provider)
@@ -253,7 +258,7 @@ def candidates(apis: dict, plan: dict, pod_type: str, disk_gb: int, excluded: se
                      if c["place"] in machines]
             found.sort(key=lambda c: machines.index(c["place"]))
         else:
-            one = runpod_candidate(api, plan, pod_type, excluded)
+            one = runpod_candidate(api, plan, pod_type, excluded, only)
             found = [one] if one else []
         if found:
             return found
@@ -713,7 +718,8 @@ def run_job(launch: Launch, job: dict) -> str:
         return True
 
     while attempts < launch.args.attempts and host_tries < launch.args.host_tries:
-        found = candidates(launch.apis, launch.plan, job["pod_type"], launch.args.disk_gb, excluded)
+        found = candidates(launch.apis, launch.plan, job["pod_type"], launch.args.disk_gb, excluded,
+                           launch.args.centers)
         if not found:
             if not wait(f"no host passes the filters for {job['pod_type']}"):
                 return "no host"
@@ -771,6 +777,10 @@ def _minutes(text: str) -> float:
     return value
 
 
+def _centers(text: str) -> frozenset:
+    return frozenset(c.strip() for c in text.split(",") if c.strip())
+
+
 def _apis(providers: set, need: bool) -> dict:
     apis = {}
     for provider in providers:
@@ -806,7 +816,7 @@ def cmd_plan(args) -> int:
         print(f"  {job['name']}: {job['pod_type']} run {job['run']}, {len(job['configs'])} configurations")
     apis = _apis({p for job in jobs for p in PROVIDERS[job["pod_type"]]}, need=False)
     for pod_type in dict.fromkeys(job["pod_type"] for job in jobs):
-        found = candidates(apis, plan, pod_type, args.disk_gb, set())
+        found = candidates(apis, plan, pod_type, args.disk_gb, set(), args.centers)
         limit = args.boot_minutes + (args.max_minutes or MAX_MINUTES[pod_type]) + args.fetch_minutes + \
             args.trace_minutes
         if not found:
@@ -1186,6 +1196,8 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("--boot-minutes", type=float, default=30)
         sub.add_argument("--max-minutes", type=float, default=0, help="pod-side run limit (default: per pod type)")
         sub.add_argument("--disk-gb", type=int, default=300)
+        sub.add_argument("--centers", type=_centers, default=frozenset(),
+                         help="comma-separated RunPod data centers to use (default: any)")
 
     chosen(commands.add_parser("plan", help="list the jobs, the hosts that pass the filters, and cost bounds"))
     run = commands.add_parser("run", help="create pods and measure (needs --spend and --stop-usd)")

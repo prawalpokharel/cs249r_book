@@ -119,7 +119,7 @@ class FakeCloud:
 
 def make_args(tmp_path, **extra):
     values = {"stage": "run", "boot_minutes": 30, "max_minutes": 0, "fetch_minutes": 10, "trace_minutes": 20,
-              "disk_gb": 300, "stop_usd": 1000.0, "attempts": 2, "host_tries": 4,
+              "disk_gb": 300, "stop_usd": 1000.0, "attempts": 2, "host_tries": 4, "centers": frozenset(),
               "ssh_key": "/nonexistent/key", "data": tmp_path, "pod_types": "", "runs": "", "version": "",
               "configs": "", "wait_minutes": 0, "poll_minutes": 10}
     values.update(extra)
@@ -203,6 +203,12 @@ def test_runpod_candidate_and_request(launch, plan, tmp_path):
     found = launch.runpod_candidate(api, plan, "A100", {("runpod", "EU-RO-1")})
     assert found["centers"] == ["US-MO-1"] and found["rate"] == pytest.approx(2.19 * 8)
     assert launch.runpod_candidate(api, plan, "A100", {("runpod", "EU-RO-1"), ("runpod", "US-MO-1")}) is None
+    # --centers limits RunPod to the data centers named, and a bad one among them is still left out.
+    only = launch._centers("US-MO-1, XX-NO-1,")
+    assert only == {"US-MO-1", "XX-NO-1"} and launch._centers("") == frozenset()
+    assert launch.candidates({"runpod": api}, plan, "A100", 300, set(), only)[0]["centers"] == ["US-MO-1"]
+    assert launch.candidates({"runpod": api}, plan, "A100", 300, {("runpod", "US-MO-1")}, only) == []
+    assert launch.candidates({"runpod": api}, plan, "A100", 300, set())[0]["centers"] == ["EU-RO-1", "US-MO-1"]
     run = launch.Launch(make_args(tmp_path), {"runpod": api}, "plan.json", plan, tmp_path, {})
     request = launch.create_request(run, found, "a100-x-run1-p1", "A100")
     assert request["gpu"] == {"id": "NVIDIA A100-SXM4-80GB", "count": 8, "minCudaVersion": "13.0"}
@@ -287,11 +293,12 @@ def test_start_command(launch, plan, tmp_path):
 
 
 def test_run_job_retries(launch, plan, tmp_path, monkeypatch, quiet):
-    run = launch.Launch(make_args(tmp_path), {}, "plan.json", plan, tmp_path, {})
+    run = launch.Launch(make_args(tmp_path, centers=frozenset({"A", "B"})), {}, "plan.json", plan, tmp_path, {})
     job = launch.plan_jobs(plan, "run", ["A100"], [1], "T")[0]
     seen = []
 
-    def fake_candidates(apis, plan_, pod_type, disk_gb, excluded):
+    def fake_candidates(apis, plan_, pod_type, disk_gb, excluded, only):
+        assert only == run.args.centers
         seen.append(set(excluded))
         return [{"provider": "runpod", "place": None, "centers": ["A", "B"], "rate": 17.5}]
 
