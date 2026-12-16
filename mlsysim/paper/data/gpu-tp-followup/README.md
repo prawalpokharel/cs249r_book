@@ -12,8 +12,9 @@ This test asks three things:
 2. Does the first test's main result, 11.50 ms per step, come out again?
 3. How does the step change from vLLM 0.6.4.post1 to vLLM 0.35.0 on one machine?
 
-**Status.** Three rehearsals and the four pilots are done, and one more rehearsal is due
-("Stages", step 5). Their measurements are not results. No declared run has started.
+**Status.** Four rehearsals and the four pilots are done, and the fourth rehearsal is due
+once more ("Stages", step 5). Their measurements are not results. No declared run has
+started.
 
 The rules below were written before any declared run. The first version, commit
 `8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
@@ -344,14 +345,14 @@ draw (change 13): a normal error in H with a standard deviation of 0.05 ms, and 
 of 1% of G. The error in H moves time between H and G and leaves T unchanged. The sizes
 are half the limits the recovery rule allows, 0.1 ms and 2%.
 
-In the L1 and pilot runs on 0.6.4.post1, 10 configurations were measured twice in one
-engine. From those pairs, the standard deviation of one value is 0.035 ms for H and 0.7%
-for G. At TP 8 alone it is 0.055 ms for H, from four pairs that differ by 0.03 ms (A100),
--0.02 ms (H100-A), 0.09 ms (H100-B) and -0.13 ms (H200, from slow generations). That is
-slightly above 0.05 ms, but it includes the spread between generations, which the
-resampling adds on top of the declared error. None of this shows how much two engine
-starts or two machines differ. Two runs per pod type are the only check on that, and they
-must agree.
+In the L1 and pilot runs before the fourth L1, 10 configurations were measured twice in
+one engine on 0.6.4.post1. From those pairs, the standard deviation of one value is
+0.035 ms for H and 0.7% for G. At TP 8 alone it is 0.055 ms for H, from four pairs that
+differ by 0.03 ms (A100), -0.02 ms (H100-A), 0.09 ms (H100-B) and -0.13 ms (H200, from
+slow generations). That is slightly above 0.05 ms, but it includes the spread between
+generations, which the resampling adds on top of the declared error. None of this shows
+how much two engine starts or two machines differ. Two runs per pod type are the only
+check on that, and they must agree.
 
 A verdict is made per run, and a cell's verdict comes from its runs in this order:
 1. If any run has no verdict, the cell has none.
@@ -512,6 +513,10 @@ bar, with the same configuration in the first test on the same GPU type
 5. **A fourth L1** with the final code, because change 12 adds a measurement to the probe.
    If only the plugin overhead gate fails again, the declared runs go ahead and the
    results give the size of the overhead. Any other failed gate means a fix and another L1.
+   The fourth L1 failed the recovery rule because its host slowed down, and the code has
+   nothing to fix for that. It is measured once more with the same code (change 15). If the
+   repeat fails any gate but the plugin overhead, no declared run starts until I have changed
+   the method.
 6. **Declared runs**, in the order of the machine table. Each run is checked with
    `l1_gates.py --stage run` before the next one starts. That also covers the launch call
    on A100 and H200, where the declared runs are the first to time it.
@@ -519,10 +524,10 @@ bar, with the same configuration in the first test on the same GPU type
 GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?ref=feat/mlsysim-tp-decode)
 for this branch has the time of every push.
 
-The rehearsals and pilots cost $218. The fourth L1 should cost about $25 and the eight
-declared runs $330 to $410, from the pilots' times and prices. The stop is $1,200. Any
-change after stage 2 is committed and pushed before the next run, with its date and
-reason, under "Changes after stage 1".
+The rehearsals and pilots have cost about $243. The repeat of the fourth L1 should cost
+about $25 and the eight declared runs $330 to $410, from the pilots' times and prices.
+The stop is $1,200. Any change after stage 2 is committed and pushed before the next
+run, with its date and reason, under "Changes after stage 1".
 
 ## Changes after stage 1
 
@@ -546,6 +551,7 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 12 | 12-16 | The launch call is timed, and F1 and the device gap need the same answer with H and with H + W | H left out this host time, 0.28 to 0.79 ms at TP 8 with the profiler running, and by a different amount on each GPU type | Stricter |
 | 13 | 12-16 | F1 and the device gap add a declared error to each draw | The intervals came from one engine start and were too narrow | Stricter |
 | 14 | 12-16 | A finished run that fails its checks is repeated once | No rule covered it | New rule |
+| 15 | 12-16 | The fourth L1 is measured once more with the same code | Its host slowed down and it failed the recovery rule ("Rehearsals and pilots") | None. This is change 14's one repeat, for a rehearsal |
 
 Changes 12 to 14 came out of a review of the whole test before the declared runs. I made
 them without reading the pilots' shares or device gaps. The review also removed an unused
@@ -567,16 +573,17 @@ committed results when the raw data is missing.
 - **Change 10.** The pilot's GPUs have the UUIDs of the GPUs in the first test's four 70B
   runs. The CPU, core count, memory and NVIDIA driver (595.112.13) are the same too.
 
-**Slow generations.** A span generation is called slow when its host time is at least 0.1 s
-over the median of its configuration, in total over its steps. The seven finished L1 and
-pilot runs have 48 among 1,643 generations, each with 0.14 to 0.81 s extra. At batch 64
-they come at regular intervals, so a cause inside the engine, such as Python's garbage
-collection, is more likely than a busy host. I have not tested that. They are part of the
-host time, so the results keep them in the means and count them in `steps.csv`.
+**Slow generations.** A span generation is called slow when its host time is at least
+0.1 s over the median of its configuration, in total over its steps. The seven L1 and
+pilot runs before the fourth L1 have 48 among 1,643 generations, each with 0.14 to 0.81
+s extra. At batch 64 they come at regular intervals, so a cause inside the engine, such
+as Python's garbage collection, is more likely than a busy host. I have not tested that.
+They are part of the host time, so the results keep them in the means and count them in
+`steps.csv`.
 
 ## Rehearsals and pilots
 
-None of these measurements enters the results. `pods.csv` lists all 26 pods with their
+None of these measurements enters the results. `pods.csv` lists all 27 pods with their
 machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs.
 `../../scripts/tp_followup/records.py` writes both from the launcher's records.
 
@@ -591,6 +598,7 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 | H100-B pilot | 12-15 | RunPod EUR-IS-3, Xeon 8468 | $20.97 | 7 of 7 under the rule of change 7 |
 | H200 pilot | 12-16 | RunPod US-GA-2, Xeon 8568Y+ | $23.76 | 7 of 7 |
 | H100-A pilot | 12-16 | Vast.ai 160176, Xeon 8462Y+ | $32.99 | 7 of 7 |
+| Fourth L1 | 12-16 | RunPod US-MO-1, 2x H100, Xeon 8470 | about $25 | 11 of 12. The recovery rule failed (change 15) |
 | 17 other pods | 12-16 | RunPod, for H100-A and H200 | $15.09 | 16 had a CPU the plan does not take, and one lost its upload. Nothing was measured |
 
 - **Plugin overhead.** The third L1 gave 1.35% on 0.6.4.post1 at TP 1. The GPU ran the same
@@ -600,7 +608,18 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 - **The A100 pilot** also measured TP 2 and 4, because the launcher did not send the pod
   its list of configurations. It now does.
 - **The pilots' probe** had no launch timer. They are not repeated, because change 12 adds
-  two clock readings around a call the probe already wrapped, and the fourth L1 tests it.
+  two clock readings around a call the probe already wrapped, and the fourth L1 timed the
+  call in every configuration.
+- **The fourth L1's host.** At TP 2 the GPU sleep moved H by 0.139 ms, over the limit of
+  0.1 ms. The sleep itself came back at 1.01 of its length, and every injected delay
+  passed. The time from a step's entry to its launch call has no GPU work in it, and on
+  rank 0 it was 14% longer in the sleep's generations than in the base's. This was not a
+  few long pauses, because the fastest 5% of the steps were 8% slower and the median 12%.
+  In the third L1, with the same order of work on the same CPU model, that time was 2%
+  shorter. The likely cause is other work on the machine, because the pod had 2 GPUs and
+  52 of the machine's 208 CPU threads. I could not see that work, so this is not confirmed.
+  The declared runs rent all 8 GPUs. The four pilots did too, with every CPU thread of
+  their machines, and there the sleep moved H by at most 0.018 ms.
 
 ## Files
 
@@ -661,6 +680,9 @@ So are the functions of its `analyze_tp_decode.py`.
 - G includes the idle gaps between kernels inside the graph. `profiles.csv` gives them per
   GPU type, as the forward span less the forward busy time.
 - W takes the idle part of the launch call from the profile, which lengthens the call.
+- The recovery rule can see a slow host only at TP 1 and 8, where the controls are. At TP 2
+  and 4 there are two weaker checks: `t_over_itl`, which compares the span generations with
+  the timed trials before them, and the agreement of the two runs.
 - H100-B differs from H100-A in more than the CPU, so it is descriptive.
 - H100-A is on Vast.ai and the other pod types are on RunPod. A device gap against H100-A
   therefore mixes the GPU, the CPU, the machine and the platform, as in the first test.
