@@ -21,7 +21,7 @@ change 6, which allows for the GPU's own change of speed.
 The rules allow one repeat, which replaces the first run whatever it shows. H100-B was planned as
 a descriptive comparison, so its failed check changes no answer.
 
-`pods.csv` lists every pod and its cost, $710.02 before the extra A100 run.
+`pods.csv` lists every pod and its cost, $713 in all.
 
 ### What the rule changes did
 
@@ -287,7 +287,9 @@ steps is lower everywhere, so the long steps do not change the answer to questio
 | A100 | 17%, 17% | 0.44, 0.43 | 0.39, 0.39 |
 | H100-B | 15%, 17% | 0.43, 0.46 | 0.39, 0.41 |
 
-## Extra A100 run
+## Extra runs on other machines
 
-One more A100 run on another machine is planned (change 22 in `HISTORY.md`). When this was written, no
-machine had been free. It would enter no answer.
+Change 18 planned one more A100 run and one more H200 run on other machines. I made neither. The
+credit did not cover the H200 run, and no A100 machine that passes the checks was free (changes 22
+and 24 in `HISTORY.md`). So this test does not show how much the A100 and H200 results differ
+between machines.

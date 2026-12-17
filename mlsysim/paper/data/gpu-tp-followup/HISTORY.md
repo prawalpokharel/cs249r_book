@@ -34,6 +34,7 @@ accounts of changes 1 to 11 are in `README.md` at commit `5e7df87360`.
 | 21 | 12-16 | The two extra runs of change 18 are not run | The credit left did not cover the two runs, which need about $50. I decided this during H100-A run 2, before reading any result | None. They entered no verdict. The A100 and H200 results come from one machine each ("Limits") |
 | 22 | 12-17 | The extra A100 run of change 18 is run after all. The H200 one is not | The credit left after the last declared run covers the A100 run and not the H200 one | None on the verdicts, which it does not enter. I had read the results by then, so it is weaker evidence than a declared run. The checks, the plan and the code are those of change 18 |
 | 23 | 12-17 | The README is shorter, `RESULTS.md` has the details, and `typical_steps.py` and `layer_cost.py` are new | Independent reviews of the results found claims that were too broad, results that were missing, and a wrong reason for H100-B's failed checks | None. `analyze.py` and its output files are unchanged. I chose the analyses marked "after the results" after reading the data |
+| 24 | 12-17 | The extra A100 run of change 22 is not made | From 01:43 to 03:25 UTC one machine was free, and it did not pass the machine checks | None. `other-runs/` does not exist, so `other_machines.py` has no input and its `--check` fails |
 
 **Where the analysis differs from the rules.** The reviews found two cases in which `analyze.py` does
 not follow `RULES.md`. Neither happened, so no result depends on them, and I left the code as it was

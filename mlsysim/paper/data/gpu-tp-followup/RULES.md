@@ -107,7 +107,7 @@ same machine, and whether the first test ran on it.
 The two A100 runs had one machine, and so did the two H200 runs. Change 18 planned one more
 run of each type on another machine. They were not run before the results were read, because
 the RunPod credit did not cover them (change 21). The A100 one was added afterwards (change
-22). The rules for them are:
+22) and was not made either (change 24). The rules for them are:
 
 - The pod goes to a data center that had no declared run of its type, so its GPUs are
   others. The CPU model and the plan are the same.
