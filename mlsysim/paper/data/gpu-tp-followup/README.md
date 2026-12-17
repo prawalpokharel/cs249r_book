@@ -13,8 +13,9 @@ This test asks three things:
 3. How does the step change from vLLM 0.6.4.post1 to vLLM 0.35.0 on one machine?
 
 **Status.** The rehearsals and the four pilots are done. Their measurements are not results.
-The declared runs have started, in the order of "Stages", step 6. `pods.csv` lists the ones
-that are done. There are no results until all of them are in.
+The declared runs finished on 2026-12-17 at 01:40 UTC. All A100, H200 and H100-A runs passed their
+checks. Both H100-B runs and both of their repeats failed the recovery rule ("Stages", step 6).
+The results are not written yet.
 
 The rules below were written before any declared run. The first version, commit
 `8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
