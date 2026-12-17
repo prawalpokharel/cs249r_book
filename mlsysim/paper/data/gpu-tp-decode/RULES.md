@@ -1,7 +1,7 @@
 # Rules of the tensor-parallel decode test
 
-Moved here from `README.md` word for word on 2026-12-17. A section name is in this file, in
-`README.md` or in `HISTORY.md`.
+Moved here from `README.md` on 2026-12-17 with only its references changed. A section name is in this
+file, in `RESULTS.md`, in `README.md` or in `HISTORY.md`.
 
 ## What MLSys·im says about TP decode
 
@@ -43,8 +43,8 @@ the package commit, the script hash, and the rule's fractions.
 - **Devices.** Modal 8-GPU nodes: H100 SXM (`H100!:8`), H200 (`H200:8`), and
   A100-SXM4-80GB (`A100-80GB:8`). H100 and H200 share NVLink 4 and differ in memory
   bandwidth. The A100 changes both. The runner refuses a node unless all 8 GPUs
-  report the plan's name, and records `nvidia-smi topo -m`. Changes 3, 5 and 6 below
-  move the declared runs to RunPod pods (H200 and A100) and Vast.ai instances (H100)
+  report the plan's name, and records `nvidia-smi topo -m`. Changes 3, 5 and 6 in
+  `HISTORY.md` move the declared runs to RunPod pods (H200 and A100) and Vast.ai instances (H100)
   of the same three GPU types.
 - **Models.** All fp16, with pinned revisions and every shard checked by SHA-256
   before any GPU starts:
@@ -208,4 +208,4 @@ The pilot (`pilot-plan.json`, `pilot-runs/`) checks the harness on all three dev
 types: H100 with 8B at every degree and 70B at TP 2 and 8 at batch 16 (the primary
 cell is left out), and H200 and A100 with 8B at TP 2, 4 and 8. `pilot_gates` in that
 file lists what it must show before the declared runs start. Its numbers are not
-used. Any change made after it is listed below.
+used. Any change made after it is listed in `HISTORY.md`.

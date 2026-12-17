@@ -1,7 +1,9 @@
 # Rules of the tensor-parallel decode follow-up
 
-These are the full rules, moved here from `README.md` word for word after the last declared
-run. A section name in quotes is in this file, in `README.md` or in `HISTORY.md`.
+These are the full rules, moved here from `README.md` after the last declared run with only their
+references changed. A section name in quotes is in this file, in `RESULTS.md` or in `HISTORY.md`. The
+scripts were written before the move, so where a comment in them says README it means this file or
+`HISTORY.md`.
 
 The rules below were written before any declared run. The first version, commit
 `8674489dd5` (2026-12-11), has the plans, the predictions and the analysis with its
@@ -21,7 +23,7 @@ refuses a run measured under another plan.
 - One engine version (vLLM 0.6.4.post1, from late 2024), one length pair (128 prompt
   and 512 output tokens), and Llama in fp16.
 - Two runs per cell, and four for the main configuration.
-- Several of its analysis changes were made after its last run. Its README lists them.
+- Several of its analysis changes were made after its last run. Its `HISTORY.md` lists them.
 
 ## Terms
 
@@ -63,7 +65,7 @@ answers are reported whichever way they go.
 ## Predictions
 
 `predictions.csv` gives P0, P0 adjusted, P1 and P2 for every configuration, the anchor
-lengths included. `../gpu-tp-decode/README.md` defines them. They were written before
+lengths included. `../gpu-tp-decode/RULES.md` defines them. They were written before
 any run by the first test's script, unchanged:
 
 ```bash
@@ -455,7 +457,7 @@ bar, with the same configuration in the first test on the same GPU type
 
 ## Stages
 
-1. **Stage 1.** This README, the two plans, the predictions, and the analysis with its
+1. **Stage 1.** These rules, the two plans, the predictions, and the analysis with its
    tests, committed and pushed before any paid run.
 2. **L1, a rehearsal** on one 2x H100 SXM RunPod pod with NVLink and a CUDA 13 driver
    (`l1-plan.json`): Llama-3.1-8B at TP 1 and 2 and Llama-3.1-70B at TP 2, on both

@@ -1,7 +1,7 @@
 # Changes, runs and checks of the tensor-parallel decode test
 
-Moved here from `README.md` word for word on 2026-12-17. A section name is in this file, in
-`README.md` or in `RULES.md`.
+Moved here from `README.md` on 2026-12-17 with only its references changed. A section name is in this
+file, in `RESULTS.md`, in `README.md` or in `RULES.md`.
 
 ## Changes after the pilot
 
@@ -294,7 +294,7 @@ analyzed the two finished runs on their own with the same script.
 | TP 8, nccl, batch 64 | 8.27 | 7.69 | +7.5% |
 
 On Modal the Q1 rule gives fixed per-step cost at all three batches, as on RunPod. These
-verdicts are not part of the cell verdicts above. The fitted a is 3.12 to 3.18 ms at
+verdicts are not part of the cell verdicts in `RESULTS.md`. The fitted a is 3.12 to 3.18 ms at
 batch 1, 4.11 to 4.16 ms at batch 16 and 6.30 to 6.37 ms at batch 64. On RunPod the same
 cells give 2.93 to 3.02, 3.80 to 3.85 and 6.01 to 6.15 ms. The Modal CPU loop took
 0.54 s, against 0.66 to 0.68 s on the RunPod H200 pods.

@@ -1,14 +1,13 @@
 # History of the tensor-parallel decode follow-up
 
-Every change to the rules after they were first written, and the rehearsals, moved here from
-`README.md` word for word. A section name in quotes is in this file, in `README.md` or in
-`RULES.md`.
+Every change to the rules after they were first written, and the rehearsals. A section name in
+quotes is in this file, in `RULES.md` or in `RESULTS.md`.
 
 ## Changes after stage 1
 
 The plans, the predictions and every numeric limit are as declared, except for the two
 changes in bold. I made both after seeing the pilot result they fix. Dates are UTC. Longer
-accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
+accounts of changes 1 to 11 are in `README.md` at commit `5e7df87360`.
 
 | | Date | Change | Why | Effect on the rules |
 | --- | --- | --- | --- | --- |
@@ -32,8 +31,18 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 18 | 12-16 | One extra run each of A100 and H200, on another machine ("Machines") | The two declared runs of each type had one machine, so they could not show how much the result differs between machines | None. The extra runs enter no verdict |
 | 19 | 12-16 | H100-A runs on machine 160176 only. 160308 was the second choice | 160176 ran F2's main configuration in the first test, and the pilot ran there. On 160308, F2 would have compared two machines | Stricter |
 | 20 | 12-16 | H100-A run 1 starts before the repeat of H100-B run 2, and the repeat may run at the same time as an H100-A run | No H100-B host was in stock from 19:08 to 20:17 UTC. By 20:20 UTC all 8 GPUs of 160176 were free, and H100-A can run nowhere else (change 19) | None. Each run has its own pod, the two are on different providers, and no rule uses the order. H100-A run 1 is still checked before run 2 starts |
-| 21 | 12-16 | The two extra runs of change 18 are not run | RunPod had $23.41 left, and the two runs need about $50. I decided this during H100-A run 2, before reading any result | None. They entered no verdict. The A100 and H200 results come from one machine each ("Limits") |
-| 22 | 12-17 | The extra A100 run of change 18 is run after all. The H200 one is not | RunPod has $23.41 left after the last declared run. That covers the A100 run and not the H200 one | None on the verdicts, which it does not enter. I had read the results by then, so it is weaker evidence than a declared run. The checks, the plan and the code are those of change 18 |
+| 21 | 12-16 | The two extra runs of change 18 are not run | The credit left did not cover the two runs, which need about $50. I decided this during H100-A run 2, before reading any result | None. They entered no verdict. The A100 and H200 results come from one machine each ("Limits") |
+| 22 | 12-17 | The extra A100 run of change 18 is run after all. The H200 one is not | The credit left after the last declared run covers the A100 run and not the H200 one | None on the verdicts, which it does not enter. I had read the results by then, so it is weaker evidence than a declared run. The checks, the plan and the code are those of change 18 |
+| 23 | 12-17 | The README is shorter, `RESULTS.md` has the details, and `typical_steps.py` and `layer_cost.py` are new | Independent reviews of the results found claims that were too broad, results that were missing, and a wrong reason for H100-B's failed checks | None. `analyze.py` and its output files are unchanged. I chose the analyses marked "after the results" after reading the data |
+
+**Where the analysis differs from the rules.** The reviews found two cases in which `analyze.py` does
+not follow `RULES.md`. Neither happened, so no result depends on them, and I left the code as it was
+for the declared runs.
+
+- If a repeat does not finish, the rules use the first run's other results. The code can use the
+  unfinished repeat. All ten declared runs finished.
+- If one of the five trials of a delay configuration fails, the rules still allow the check. The code
+  counts the check as failed, which is stricter. No trial failed.
 
 I decided on change 18 while H100-B run 2 was being measured. Of the finished runs I had read
 which checks passed, how much of each added delay came back, and the machine's details. I had
