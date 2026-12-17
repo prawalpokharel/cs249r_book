@@ -130,8 +130,9 @@ the result repeats there and says nothing about other machines. Each manifest ha
 UUIDs of its GPUs. The report uses them to say whether the two runs of a pod type had the
 same machine, and whether the first test ran on it.
 
-The two A100 runs had one machine, and so did the two H200 runs. Change 18 adds one more run
-of each type on another machine:
+The two A100 runs had one machine, and so did the two H200 runs. Change 18 planned one more
+run of each type on another machine. They were not run, because the RunPod credit did not
+cover them (change 21). The rules for them were:
 
 - The pod goes to a data center that had no declared run of its type, so its GPUs are
   others. The CPU model and the plan are the same.
@@ -561,7 +562,8 @@ GitHub's [activity log](https://github.com/prawalpokharel/cs249r_book/activity?r
 for this branch has the time of every push.
 
 The rehearsals and pilots have cost about $268. The eight declared runs should cost $330 to
-$410, from the pilots' times and prices. The two extra runs of change 18 should add about $50.
+$410, from the pilots' times and prices. The two extra runs of change 18 would have added about $50
+and were not run (change 21).
 The stop is $1,200. Any change after stage 2 is committed and pushed before the next
 run, with its date and reason, under "Changes after stage 1".
 
@@ -593,6 +595,7 @@ accounts of changes 1 to 11 are in this file at commit `5e7df87360`.
 | 18 | 12-16 | One extra run each of A100 and H200, on another machine ("Machines") | The two declared runs of each type had one machine, so they could not show how much the result differs between machines | None. The extra runs enter no verdict |
 | 19 | 12-16 | H100-A runs on machine 160176 only. 160308 was the second choice | 160176 ran F2's main configuration in the first test, and the pilot ran there. On 160308, F2 would have compared two machines | Stricter |
 | 20 | 12-16 | H100-A run 1 starts before the repeat of H100-B run 2, and the repeat may run at the same time as an H100-A run | No H100-B host was in stock from 19:08 to 20:17 UTC. By 20:20 UTC all 8 GPUs of 160176 were free, and H100-A can run nowhere else (change 19) | None. Each run has its own pod, the two are on different providers, and no rule uses the order. H100-A run 1 is still checked before run 2 starts |
+| 21 | 12-16 | The two extra runs of change 18 are not run | RunPod had $23.41 left, and the two runs need about $50. I decided this during H100-A run 2, before reading any result | None. They entered no verdict. The A100 and H200 results come from one machine each ("Limits") |
 
 I decided on change 18 while H100-B run 2 was being measured. Of the finished runs I had read
 which checks passed, how much of each added delay came back, and the machine's details. I had
@@ -698,7 +701,7 @@ machine, CPU, time and cost, and `gates.csv` has every gate of the finished runs
 - `l1-runs/`, `pilot-runs/`: the same for L1 and the pilots. An L1 run also has
   `l1-checks.jsonl`, `l1-spans.jsonl` and `l1-engines.json` from `l1_checks.py`. The
   values behind each L1 gate go to `raw/JOB/l1-gates.json`.
-- `other-runs/`: the same for the extra runs of change 18.
+- `other-runs/`: the place for the extra runs of change 18. They were not run, so it does not exist.
 - `raw/`: the launcher's copies of each pod's logs and raw traces.
 - Analysis output from `../../scripts/tp_followup/analyze.py`: `steps.csv`,
   `report.txt`, `host_share.csv`, `controls.csv`, `device_gap.csv`, `versions.csv`, `anchors.csv`,
@@ -733,7 +736,7 @@ So are the functions of its `analyze_tp_decode.py`.
 - The two A100 runs had the same 8 GPUs, and so did the two H200 runs. Their agreement shows
   how much two runs on one machine differ. It says nothing about other machines of the type.
   The pilots of both types ran on other machines, but pilots do not enter the results. The
-  extra runs of change 18 add one other machine per type, which is still a small sample.
+  extra runs of change 18 would have added one other machine per type, and they were not run.
 - Gt and Gp come from one 64-step profile window per configuration. They are the busy
   times of kernels. On 0.35.0 the forward span in the same profiles is between 3% shorter
   and 3% longer than without the profiler, so a small effect on Gt and Gp is possible too.
