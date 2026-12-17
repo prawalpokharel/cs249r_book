@@ -87,11 +87,12 @@ Llama-3.1-8B, Llama-2-13B and Llama-3.1-70B on 1 to 8 H100, H200 and A100 GPUs o
 machine, with vLLM 0.6.4.post1. It compares both with MLSys·im predictions written before
 any run, and tests the fixed per-step cost that the paper's Benchmark 2b suggests.
 `../scripts/measure_tp_decode.py` measures and `../scripts/analyze_tp_decode.py` writes
-the summaries. `gpu-tp-decode/README.md` has the rules, the changes made after measuring
-began, and the results.
+the summaries. `gpu-tp-decode/README.md` has the results, and it links to the rules and to the
+changes made after measuring began.
 
 `gpu-tp-followup/` is a second declared test. It measures how much of that fixed cost is
 host time, repeats the main configuration on the same machine, and compares vLLM
-0.6.4.post1 with 0.35.0. Its scripts are in `../scripts/tp_followup/`. It has no results
-yet. The folder has the plans, the predictions, and the data of the rehearsals and
-pilots, which never enter the results.
+0.6.4.post1 with 0.35.0. Its scripts are in `../scripts/tp_followup/`. Host time is 37 to
+44% of the fixed cost, the main configuration repeats within 0.4%, and steps on 0.35.0 are 7
+to 44% shorter. The folder also has the data of the rehearsals and pilots, which never enter
+the results.

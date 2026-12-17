@@ -1,0 +1,65 @@
+runs used: 8; excluded: 2
+  excluded h100-b-20261216T153506Z-run1: failed its checks and was repeated by h100-b-20261216T164603Z-run1: recovery rule failed
+  excluded h100-b-20261216T175736Z-run2: failed its checks and was repeated by h100-b-20261216T202138Z-run2: recovery rule failed
+Machines, by the UUIDs of their GPUs:
+  H100-A: same machine in every run; first-test runs on it: h100-llama31-70b-20261209T230011Z-1, h100-llama31-70b-20261210T001610Z-2, h100-llama31-70b-20261210T001610Z-3, h100-llama31-70b-20261210T001610Z-4, h100-llama31-8b-20261210T041005Z-1
+  A100: same machine in every run; first-test runs on it: none
+  H200: same machine in every run; first-test runs on it: none
+  H100-B: not the same machine in every run; first-test runs on it: none
+span period more than 1% from the timed step: 37
+  H100-A run 1 h100a-v064-llama31-8b-tp2-b1-128x512-base (+1.1%)
+  H100-A run 1 h100a-v064-llama31-8b-tp4-b64-128x512-base (+1.9%)
+  H100-A run 1 h100a-v064-llama31-8b-tp8-b1-128x512-base (+1.1%)
+  H100-A run 1 h100a-v064-llama31-8b-tp8-b64-128x512-base (-1.1%)
+  H100-A run 1 h100a-v064-llama31-8b-tp8-b1-128x512-wrk1p0 (+1.4%)
+  H100-A run 2 h100a-v064-llama31-8b-tp2-b64-128x512-base (+1.1%)
+  H100-A run 2 h100a-v064-llama31-8b-tp4-b1-128x512-base (+1.2%)
+  H100-A run 2 h100a-v064-llama31-8b-tp8-b64-128x512-base (+2.5%)
+  H100-A run 2 h100a-v064-llama31-8b-tp8-b1-128x512-drv0p5 (+1.3%)
+  H100-A run 2 h100a-v064-llama31-8b-tp8-b1-128x512-drv1p0 (-1.2%)
+  H100-A run 2 h100a-v035-llama31-8b-tp8-b1-128x512-wrk1p0 (+1.3%)
+  A100 run 1 a100-v064-llama31-8b-tp4-b64-128x512-base (+2.2%)
+  A100 run 1 a100-v064-llama31-8b-tp8-b1-128x512-base (+1.3%)
+  A100 run 1 a100-v064-llama31-8b-tp8-b1-128x512-again (+1.2%)
+  A100 run 2 a100-v064-llama31-8b-tp2-b1-128x512-base (+1.7%)
+  A100 run 2 a100-v064-llama31-8b-tp8-b1-128x512-base (-1.8%)
+  A100 run 2 a100-v064-llama31-8b-tp8-b1-128x512-drv0p5 (+1.0%)
+  H200 run 1 h200-v064-llama31-8b-tp2-b64-128x512-base (+2.0%)
+  H200 run 1 h200-v064-llama31-8b-tp4-b1-128x512-base (+1.7%)
+  H200 run 1 h200-v064-llama31-8b-tp8-b1-128x512-base (-1.4%)
+  H200 run 1 h200-v064-llama31-8b-tp8-b64-128x512-base (+2.5%)
+  H200 run 1 h200-v064-llama31-8b-tp8-b1-128x512-sleep (-2.9%)
+  H200 run 2 h200-v064-llama31-8b-tp4-b1-128x512-base (+1.5%)
+  H200 run 2 h200-v064-llama31-8b-tp8-b1-128x512-base (+1.3%)
+  H200 run 2 h200-v064-llama31-8b-tp8-b1-128x512-wrk1p0 (+3.6%)
+  H100-B run 1 h100b-v064-llama31-8b-tp2-b1-128x512-base (+2.3%)
+  H100-B run 1 h100b-v064-llama31-8b-tp4-b1-128x512-base (+1.5%)
+  H100-B run 1 h100b-v064-llama31-8b-tp8-b64-128x512-base (-3.4%)
+  H100-B run 1 h100b-v064-llama31-8b-tp8-b1-128x512-drv0p5 (+1.1%)
+  H100-B run 2 h100b-v064-llama31-8b-tp1-b1-128x512-base (+1.5%)
+  H100-B run 2 h100b-v064-llama31-8b-tp1-b64-128x512-base (+1.4%)
+  H100-B run 2 h100b-v064-llama31-8b-tp2-b64-128x512-base (+1.3%)
+  H100-B run 2 h100b-v064-llama31-8b-tp8-b1-128x512-base (+1.6%)
+  H100-B run 2 h100b-v064-llama31-8b-tp8-b1-128x512-drv0p5 (+1.2%)
+  H100-B run 2 h100b-v064-llama31-8b-tp8-b1-128x512-drv1p0 (+3.3%)
+  H100-B run 2 h100b-v064-llama31-8b-tp8-b1-128x512-again (+1.1%)
+  H100-B run 2 h100b-v064-llama31-8b-tp8-b1-128x512-sleep (+1.4%)
+slow span generations (0.1 s or more over the configuration's median host time): 80 of 1960
+F1 host share (vLLM 0.6.4, Llama-3.1-8B, batch 1, TP 2/4/8):
+  H100-A: mostly GPU (share by run: 0.373 [0.328, 0.418], with the launch wait 0.380 [0.336, 0.426] 0.379 [0.335, 0.426], with the launch wait 0.386 [0.342, 0.433])
+  A100: mostly GPU (share by run: 0.436 [0.398, 0.474], with the launch wait 0.444 [0.405, 0.483] 0.430 [0.394, 0.469], with the launch wait 0.439 [0.402, 0.478])
+  H200: mostly GPU (share by run: 0.368 [0.325, 0.410], with the launch wait 0.377 [0.333, 0.418] 0.378 [0.336, 0.421], with the launch wait 0.386 [0.345, 0.430])
+  H100-B: descriptive (share by run: 0.434 [0.395, 0.474], with the launch wait 0.443 [0.403, 0.483] 0.456 [0.416, 0.497], with the launch wait 0.465 [0.425, 0.505])
+Device gap (pairs by repeat index, against H100-A):
+  A100: undetermined (by pair: undetermined, undetermined)
+  H200: undetermined (by pair: undetermined, undetermined)
+F2: 11.540 ms over 2 runs against 11.5 ms: pass (+0.4%)
+recovery H100-A run 1: pass
+recovery H100-A run 2: pass
+recovery A100 run 1: pass
+recovery A100 run 2: pass
+recovery H200 run 1: pass
+recovery H200 run 2: pass
+recovery H100-B run 1: FAIL (TP 8 wrk1p0: changed by 0.895 ms, expected 1.000 ms)
+recovery H100-B run 2: FAIL (TP 8 wrk1p0: changed by 0.857 ms, expected 1.000 ms)
+CPU loop, median over configurations: H100-A 0.511 s, A100 1.171 s, H200 0.643 s, H100-B 0.685 s. H100-B over H100-A: 1.340
