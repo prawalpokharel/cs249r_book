@@ -38,9 +38,11 @@ PYTHONPATH=src/mlsysim python study/analyze.py study/plan.json snapshots/s1-2026
 folder, and `python tools/fill.py` fills the README tables from them. The READMEs in the repository differ
 only in the link to this commit, which the templates leave as `ARCHIVE_URL`.
 
-The READMEs' notes on MLSys·im 0.4.1 come from the same commands with `mlsysim/` from commit 4fda744133 at
-`src/mlsysim`. `kernels/predict_c.py` refuses a version other than the one in `kernels/plan.json`, so that
-run needs `mlsysim.version` there set to 0.4.1.
+The READMEs' notes on MLSys·im 0.4.1 come from the same commands, run in a scratch copy of this folder with
+`mlsysim/` from commit 4fda744133 at `src/mlsysim`. `kernels/predict_c.py` refuses a version other than the
+one in `kernels/plan.json`, so set `mlsysim.version` there to 0.4.1. Part A's MI300X and MI325X predictions
+change, so `kernels/v4.py` and `tools/build_tables.py` need part A's 0.4.1 outputs at `out/predictions.csv`
+and `out/s1-frozen/`, with the new hash of `out/predictions.csv` in `study/FREEZE.sha256`.
 
 The frozen files can be checked from this folder:
 
