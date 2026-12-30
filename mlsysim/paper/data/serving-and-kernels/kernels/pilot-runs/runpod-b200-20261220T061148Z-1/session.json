@@ -1,0 +1,106 @@
+{
+ "schema": "mlsysim-c-session/1",
+ "device_key": "b200",
+ "started_utc": "2026-12-20T06:16:38Z",
+ "smoke": true,
+ "steps": [
+  {
+   "pass": 1,
+   "unit": "env",
+   "file": "pass1/00_env.json",
+   "exit": 0,
+   "seconds": 3.021,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "bandwidth",
+   "file": "pass1/01_bandwidth.json",
+   "exit": 0,
+   "seconds": 3.704,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:44 5500:5500 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "babelstream",
+   "file": "pass1/02_babelstream.json",
+   "exit": 0,
+   "seconds": 3.046,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_square",
+   "file": "pass1/03_gemm_square.json",
+   "exit": 0,
+   "seconds": 4.695,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:51 5521:5521 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:fp16",
+   "file": "pass1/04_gemm_shapes__llama3_8b__fp16.json",
+   "exit": 0,
+   "seconds": 3.88,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:16:55 5532:5532 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:bf16",
+   "file": "pass1/05_gemm_shapes__llama3_8b__bf16.json",
+   "exit": 0,
+   "seconds": 4.688,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:00 5548:5548 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:fp8",
+   "file": "pass1/06_gemm_shapes__llama3_8b__fp8.json",
+   "exit": 0,
+   "seconds": 3.491,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:04 5575:5575 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:fp16",
+   "file": "pass1/07_gemm_shapes__llama3_70b__fp16.json",
+   "exit": 0,
+   "seconds": 4.408,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:08 5586:5586 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:bf16",
+   "file": "pass1/08_gemm_shapes__llama3_70b__bf16.json",
+   "exit": 0,
+   "seconds": 4.353,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:12 5597:5597 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:fp8",
+   "file": "pass1/09_gemm_shapes__llama3_70b__fp8.json",
+   "exit": 0,
+   "seconds": 3.492,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:16 5613:5613 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "attention_prefill",
+   "file": "pass1/10_attention_prefill.json",
+   "exit": 0,
+   "seconds": 4.961,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:21 5624:5624 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "attention_decode",
+   "file": "pass1/11_attention_decode.json",
+   "exit": 0,
+   "seconds": 4.597,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-20 06:17:25 5635:5635 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  }
+ ],
+ "finished_utc": "2026-12-20T06:17:26Z",
+ "exit": 0
+}

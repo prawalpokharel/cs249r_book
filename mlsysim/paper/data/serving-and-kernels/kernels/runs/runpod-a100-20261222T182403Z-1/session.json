@@ -1,0 +1,298 @@
+{
+ "schema": "mlsysim-c-session/1",
+ "device_key": "a100",
+ "started_utc": "2026-12-22T18:28:36Z",
+ "smoke": false,
+ "steps": [
+  {
+   "pass": 1,
+   "unit": "env",
+   "file": "pass1/00_env.json",
+   "exit": 0,
+   "seconds": 6.946,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "bandwidth",
+   "file": "pass1/01_bandwidth.json",
+   "exit": 0,
+   "seconds": 82.127,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:46 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:47 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:47 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:49 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:49 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:50 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:50 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:52 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:52 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:54 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:54 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:55 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:55 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:57 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:57 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:29:58 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:29:58 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:30:00 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:30:00 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:30:01 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:30:01 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:30:03 5286:5286 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:30:03 5286:5286 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "babelstream",
+   "file": "pass1/02_babelstream.json",
+   "exit": 0,
+   "seconds": 21.686,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_square",
+   "file": "pass1/03_gemm_square.json",
+   "exit": 0,
+   "seconds": 76.966,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:20 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:21 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:21 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:23 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:23 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:25 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:25 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:26 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:26 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:28 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:28 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:30 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:30 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:31 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:31 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:34 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:34 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:36 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:36 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:38 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:38 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:31:40 5371:5371 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:31:40 5371:5371 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:fp16",
+   "file": "pass1/04_gemm_shapes__llama3_8b__fp16.json",
+   "exit": 0,
+   "seconds": 176.183,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:20 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:22 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:22 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:23 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:23 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:25 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:25 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:27 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:27 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:28 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:28 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:30 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:30 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:31 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:31 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:33 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:33 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:34 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:34 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:36 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:36 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:34:38 5445:5445 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:34:38 5445:5445 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:bf16",
+   "file": "pass1/05_gemm_shapes__llama3_8b__bf16.json",
+   "exit": 0,
+   "seconds": 177.536,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:18 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:20 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:20 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:21 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:21 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:23 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:23 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:24 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:24 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:26 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:26 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:27 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:27 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:29 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:29 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:30 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:30 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:32 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:32 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:34 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:34 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:37:35 5573:5573 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:37:35 5573:5573 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_8b:fp8",
+   "file": "pass1/06_gemm_shapes__llama3_8b__fp8.json",
+   "exit": 0,
+   "seconds": 7.801,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:fp16",
+   "file": "pass1/07_gemm_shapes__llama3_70b__fp16.json",
+   "exit": 0,
+   "seconds": 176.122,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:22 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:23 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:23 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:25 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:25 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:26 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:26 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:28 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:28 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:30 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:30 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:31 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:31 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:33 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:33 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:35 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:35 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:36 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:36 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:38 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:38 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:40:39 5709:5709 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:40:39 5709:5709 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:bf16",
+   "file": "pass1/08_gemm_shapes__llama3_70b__bf16.json",
+   "exit": 0,
+   "seconds": 179.107,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:18 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:22 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:22 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:23 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:23 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:25 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:25 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:26 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:26 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:28 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:28 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:30 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:30 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:32 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:32 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:33 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:33 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:35 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:35 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:37 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:37 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:43:38 5837:5837 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:43:38 5837:5837 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "gemm_shapes:llama3_70b:fp8",
+   "file": "pass1/09_gemm_shapes__llama3_70b__fp8.json",
+   "exit": 0,
+   "seconds": 7.632,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 1,
+   "unit": "attention_prefill",
+   "file": "pass1/10_attention_prefill.json",
+   "exit": 0,
+   "seconds": 47.536,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:18 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:19 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:19 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:21 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:21 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:22 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:22 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:24 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:24 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:25 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:25 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:26 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:26 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:28 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:28 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:29 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:29 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:31 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:31 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:33 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:33 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:44:34 5973:5973 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:44:34 5973:5973 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 1,
+   "unit": "attention_decode",
+   "file": "pass1/11_attention_decode.json",
+   "exit": 0,
+   "seconds": 180.944,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:18 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:20 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:20 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:22 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:22 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:23 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:23 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:25 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:25 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:26 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:26 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:27 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:27 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:29 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:29 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:31 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:31 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:32 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:32 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:33 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:33 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:47:35 6004:6004 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:47:35 6004:6004 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "env",
+   "file": "pass2/00_env.json",
+   "exit": 0,
+   "seconds": 2.527,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_8b:bf16",
+   "file": "pass2/01_gemm_shapes__llama3_8b__bf16.json",
+   "exit": 0,
+   "seconds": 178.298,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:18 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:19 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:19 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:21 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:21 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:22 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:22 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:24 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:24 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:26 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:26 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:27 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:27 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:29 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:29 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:30 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:30 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:32 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:32 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:33 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:33 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:50:35 6138:6138 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:50:35 6138:6138 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_8b:fp8",
+   "file": "pass2/02_gemm_shapes__llama3_8b__fp8.json",
+   "exit": 0,
+   "seconds": 7.622,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_70b:fp16",
+   "file": "pass2/03_gemm_shapes__llama3_70b__fp16.json",
+   "exit": 0,
+   "seconds": 174.904,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:21 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:23 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:23 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:24 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:24 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:26 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:26 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:27 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:27 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:29 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:29 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:31 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:31 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:32 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:32 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:34 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:34 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:35 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:35 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:37 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:37 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:53:38 6274:6274 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:53:38 6274:6274 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_70b:bf16",
+   "file": "pass2/04_gemm_shapes__llama3_70b__bf16.json",
+   "exit": 0,
+   "seconds": 177.241,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:17 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:19 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:19 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:20 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:20 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:22 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:22 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:23 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:23 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:25 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:25 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:27 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:27 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:29 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:29 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:30 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:30 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:32 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:32 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:33 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:33 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:56:34 6402:6402 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:56:35 6402:6402 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_70b:fp8",
+   "file": "pass2/05_gemm_shapes__llama3_70b__fp8.json",
+   "exit": 0,
+   "seconds": 7.51,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 2,
+   "unit": "attention_prefill",
+   "file": "pass2/06_attention_prefill.json",
+   "exit": 0,
+   "seconds": 46.94,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:14 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:15 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:15 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:17 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:17 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:18 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:18 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:20 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:20 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:21 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:21 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:22 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:22 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:24 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:24 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:25 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:25 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:27 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:27 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:29 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:29 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 18:57:30 6538:6538 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 18:57:30 6538:6538 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "attention_decode",
+   "file": "pass2/07_attention_decode.json",
+   "exit": 0,
+   "seconds": 180.786,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:14 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:16 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:16 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:17 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:17 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:19 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:19 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:21 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:21 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:22 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:22 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:23 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:23 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:25 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:25 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:26 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:26 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:28 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:28 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:29 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:29 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:00:30 6583:6583 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:00:31 6583:6583 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "bandwidth",
+   "file": "pass2/08_bandwidth.json",
+   "exit": 0,
+   "seconds": 81.675,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:35 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:37 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:37 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:38 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:38 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:40 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:40 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:41 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:41 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:43 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:43 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:45 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:45 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:46 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:46 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:48 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:48 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:49 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:49 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:51 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:51 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:01:52 6711:6711 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:01:52 6711:6711 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "babelstream",
+   "file": "pass2/09_babelstream.json",
+   "exit": 0,
+   "seconds": 22.374,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_square",
+   "file": "pass2/10_gemm_square.json",
+   "exit": 0,
+   "seconds": 76.824,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:09 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:11 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:11 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:13 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:13 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:14 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:14 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:16 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:16 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:18 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:18 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:19 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:19 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:21 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:21 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:24 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:24 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:26 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:26 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:28 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:28 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:03:30 6815:6815 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:03:30 6815:6815 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 2,
+   "unit": "gemm_shapes:llama3_8b:fp16",
+   "file": "pass2/11_gemm_shapes__llama3_8b__fp16.json",
+   "exit": 0,
+   "seconds": 176.063,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:10 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:11 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:11 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:13 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:13 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:14 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:14 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:16 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:16 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:18 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:18 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:19 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:19 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:21 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:21 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:22 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:22 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:24 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:24 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:26 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:26 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:06:27 6870:6870 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:06:27 6870:6870 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "env",
+   "file": "pass3/00_env.json",
+   "exit": 0,
+   "seconds": 2.808,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_70b:fp8",
+   "file": "pass3/01_gemm_shapes__llama3_70b__fp8.json",
+   "exit": 0,
+   "seconds": 7.741,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 3,
+   "unit": "attention_prefill",
+   "file": "pass3/02_attention_prefill.json",
+   "exit": 0,
+   "seconds": 46.978,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:09 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:11 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:11 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:12 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:12 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:14 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:14 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:15 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:15 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:16 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:16 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:18 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:18 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:19 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:19 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:21 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:21 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:22 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:22 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:24 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:24 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:07:25 7017:7017 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:07:25 7017:7017 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "attention_decode",
+   "file": "pass3/03_attention_decode.json",
+   "exit": 0,
+   "seconds": 178.998,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:08 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:09 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:09 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:11 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:11 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:13 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:13 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:14 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:14 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:15 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:16 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:17 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:17 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:18 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:18 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:20 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:20 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:22 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:22 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:23 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:23 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:10:24 7062:7062 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:10:24 7062:7062 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "bandwidth",
+   "file": "pass3/04_bandwidth.json",
+   "exit": 0,
+   "seconds": 81.287,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:28 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:30 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:30 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:32 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:32 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:33 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:33 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:35 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:35 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:36 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:36 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:38 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:38 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:39 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:39 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:41 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:41 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:42 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:42 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:44 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:44 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:11:46 7190:7190 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:11:46 7190:7190 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "babelstream",
+   "file": "pass3/05_babelstream.json",
+   "exit": 0,
+   "seconds": 21.656,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_square",
+   "file": "pass3/06_gemm_square.json",
+   "exit": 0,
+   "seconds": 76.654,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:02 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:03 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:03 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:05 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:05 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:06 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:06 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:08 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:08 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:10 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:10 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:11 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:11 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:13 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:13 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:16 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:16 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:18 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:18 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:20 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:20 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:13:22 7294:7294 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:13:22 7294:7294 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_8b:fp16",
+   "file": "pass3/07_gemm_shapes__llama3_8b__fp16.json",
+   "exit": 0,
+   "seconds": 176.217,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:02 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:04 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:04 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:05 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:05 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:07 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:07 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:08 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:08 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:10 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:10 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:11 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:11 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:13 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:13 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:15 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:15 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:16 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:16 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:18 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:18 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:16:19 7349:7349 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:16:19 7349:7349 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_8b:bf16",
+   "file": "pass3/08_gemm_shapes__llama3_8b__bf16.json",
+   "exit": 0,
+   "seconds": 177.708,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:00 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:02 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:02 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:03 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:03 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:05 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:05 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:06 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:06 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:08 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:08 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:09 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:09 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:11 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:11 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:12 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:12 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:14 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:14 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:16 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:16 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:19:17 7477:7477 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:19:17 7477:7477 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_8b:fp8",
+   "file": "pass3/09_gemm_shapes__llama3_8b__fp8.json",
+   "exit": 0,
+   "seconds": 7.657,
+   "stderr_tail": "/opt/mlsysim-c/venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_70b:fp16",
+   "file": "pass3/10_gemm_shapes__llama3_70b__fp16.json",
+   "exit": 0,
+   "seconds": 175.287,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:03 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:05 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:05 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:06 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:06 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:08 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:08 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:10 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:10 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:11 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:11 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:13 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:13 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:14 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:14 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:16 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:16 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:18 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:18 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:19 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:19 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:22:20 7613:7613 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:22:20 7613:7613 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  },
+  {
+   "pass": 3,
+   "unit": "gemm_shapes:llama3_70b:bf16",
+   "file": "pass3/11_gemm_shapes__llama3_70b__bf16.json",
+   "exit": 0,
+   "seconds": 176.477,
+   "stderr_tail": "lerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:24:59 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:00 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:00 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:02 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:02 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:03 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:03 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:05 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:05 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:07 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:07 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:09 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:09 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:10 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:10 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:12 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:12 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:13 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:14 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:15 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:15 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\nUSDT:2026-12-22 19:25:16 7741:7741 SyncActivityProfilerHandler.cpp:52] profiler_start\nUSDT:2026-12-22 19:25:16 7741:7741 SyncActivityProfilerHandler.cpp:59] profiler_stop\n"
+  }
+ ],
+ "finished_utc": "2026-12-22T19:25:19Z",
+ "exit": 0
+}

@@ -1,0 +1,22 @@
+{
+ "app_status_after": "stopped",
+ "billed_hours_estimate": 0.4018,
+ "billed_usd_estimate": 3.62,
+ "cloud": null,
+ "device": "b300",
+ "finished_utc": "2026-12-19T23:54:34Z",
+ "gpu_hash": "80611205f6193110",
+ "gpu_type": "b300",
+ "max_outstanding": 2,
+ "passes": 3,
+ "pilot": true,
+ "price_per_hour_usd": 9.0,
+ "problems": [],
+ "provider": "runware",
+ "reason": "",
+ "smoke": true,
+ "source_sha256": "6ad21e3d663d359a4ececda086d15688792d8b80d1aa1d18baaa6c6b97730443",
+ "started_utc": "2026-12-19T23:29:49Z",
+ "status": "counted",
+ "wall_hours": 0.4125
+}

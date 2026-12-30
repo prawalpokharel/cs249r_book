@@ -1,0 +1,22 @@
+{
+ "app_status_after": "stopped",
+ "billed_hours_estimate": 0.362,
+ "billed_usd_estimate": 1.43,
+ "cloud": null,
+ "device": "h100",
+ "finished_utc": "2026-12-20T00:24:45Z",
+ "gpu_hash": "bdf7767a93481321",
+ "gpu_type": "h100",
+ "max_outstanding": 2,
+ "passes": 3,
+ "pilot": true,
+ "price_per_hour_usd": 3.9492,
+ "problems": [],
+ "provider": "runware",
+ "reason": "",
+ "smoke": true,
+ "source_sha256": "6ad21e3d663d359a4ececda086d15688792d8b80d1aa1d18baaa6c6b97730443",
+ "started_utc": "2026-12-20T00:02:23Z",
+ "status": "counted",
+ "wall_hours": 0.3728
+}

@@ -1,0 +1,19 @@
+device,instance,pass,point_id,error,skipped
+l4,runpod-l4-20261221T063334Z-1,1,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T063334Z-1,1,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T063334Z-1,2,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T063334Z-1,2,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T063334Z-1,3,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T063334Z-1,3,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,1,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,1,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,2,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,2,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,3,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261221T092654Z-1,3,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,1,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,1,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,2,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,2,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,3,ad/llama3_8b/bf16/B256/L32768,,memory: 32.00 GiB over the limit
+l4,runpod-l4-20261222T182403Z-1,3,ad/llama3_70b/bf16/B256/L32768,,memory: 32.00 GiB over the limit

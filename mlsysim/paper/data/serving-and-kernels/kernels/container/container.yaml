@@ -1,0 +1,22 @@
+# Runware container app for part C. PLAN-C.md, "Runware Serverless".
+configVersion: 2
+port: 8080
+probes:
+  readiness: /ready
+  liveness: /health
+timeouts:
+  requestSeconds: 900
+  startupSeconds: 600
+endpoints:
+  - path: run
+    default: true
+    input:
+      type: object
+      additionalProperties: false
+      required: [unit, pass, device_key, salt]
+      properties:
+        unit: { type: string }
+        pass: { type: integer, minimum: 1 }
+        device_key: { type: string }
+        salt: { type: string }
+        smoke: { type: boolean }

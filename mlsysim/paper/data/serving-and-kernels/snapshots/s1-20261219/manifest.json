@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "name": "benchmarks",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Llama-3.3-70B-Instruct-FP8",
+      "fetched_utc": "2026-12-19T07:35:01+00:00",
+      "bytes": 1049971,
+      "sha256": "5ac9c1ece3eda39866d667bed259a220962dbda3f5af6ec531258424b0e871ef"
+    },
+    {
+      "name": "history_1024_1024",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct-FP8&isl=1024&osl=1024",
+      "fetched_utc": "2026-12-19T07:35:02+00:00",
+      "bytes": 7325436,
+      "sha256": "eed88890af908beac151baf970abce094c4312fd699ce8af91979a94e52efaff"
+    },
+    {
+      "name": "history_1024_8192",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct-FP8&isl=1024&osl=8192",
+      "fetched_utc": "2026-12-19T07:35:04+00:00",
+      "bytes": 6588859,
+      "sha256": "c0609c14602e0395b8d240273b6706e270b399ad0ebdf6ab62796c20cc84b259"
+    },
+    {
+      "name": "history_8192_1024",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct-FP8&isl=8192&osl=1024",
+      "fetched_utc": "2026-12-19T07:35:05+00:00",
+      "bytes": 6746259,
+      "sha256": "f3febeba3327477fa689341ce5587c2a72b9dcadc32d47b8dba43ab2981ddb4f"
+    },
+    {
+      "name": "ubenchx_membw_H100_SXM",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/ubenchx?test=mem-bw&gpu=H100+SXM",
+      "fetched_utc": "2026-12-19T07:35:05+00:00",
+      "bytes": 3949,
+      "sha256": "777d29c335896e21a3cda6769ad27fedabefba7c6670ceaa61b8a0c81b5e3828"
+    },
+    {
+      "name": "ubenchx_membw_H200_SXM",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/ubenchx?test=mem-bw&gpu=H200+SXM",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 3877,
+      "sha256": "2ed219448581f104ac9b2398f65da3220b1ff730d2b6a19e851dba01491fe294"
+    },
+    {
+      "name": "ubenchx_membw_B200_SXM",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/ubenchx?test=mem-bw&gpu=B200+SXM",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 3633,
+      "sha256": "56762d7cd13025f8b8e32845173aac800b75a00fbc4feea6ded915514aa52fca"
+    },
+    {
+      "name": "ubenchx_membw_MI300X",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/ubenchx?test=mem-bw&gpu=MI300X",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 3942,
+      "sha256": "893915f54e62890e2bd402353af7bf83299d7e4059a8a71e5df71b2c83de3d04"
+    },
+    {
+      "name": "ubenchx_membw_MI325X",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/ubenchx?test=mem-bw&gpu=MI325X",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 3877,
+      "sha256": "70f2c72fadaddf157bc4c3b3ef681afda261979eedaf79a0955be5c47df6cf9d"
+    },
+    {
+      "name": "workflow_info",
+      "url": "https://inferencex.semianalysis.com/api/v1/workflow-info?date=2025-10-29",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 42071,
+      "sha256": "2b2433edce8c10f47413a97e2bd61e0717cbc22c798edceb9f3de5443b380cb3"
+    },
+    {
+      "name": "gpu_specs",
+      "url": "https://inferencex.semianalysis.com/api/v1/views/gpu-specs",
+      "fetched_utc": "2026-12-19T07:35:06+00:00",
+      "bytes": 7040,
+      "sha256": "5da8b29f26be6d9b97dd0f72a82eae9998ff5c5a979de2789b514efec2086520"
+    }
+  ]
+}

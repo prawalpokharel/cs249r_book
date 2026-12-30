@@ -1,0 +1,244 @@
+setup started 2026-12-21T05:15:59Z with PATH=/usr/local/cuda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Reading package lists...
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  git-man libbrotli1 libcurl3t64-gnutls liberror-perl libexpat1 libnghttp2-14
+  libpsl5t64 libpython3.12-minimal libpython3.12-stdlib librtmp1 libssh-4
+  media-types netbase python3-pip-whl python3-setuptools-whl
+  python3.12-minimal tzdata
+Suggested packages:
+  gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+  gitk gitweb git-cvs git-mediawiki git-svn python3.12-doc binfmt-support
+Recommended packages:
+  less publicsuffix
+The following NEW packages will be installed:
+  git git-man libbrotli1 libcurl3t64-gnutls liberror-perl libexpat1
+  libnghttp2-14 libpsl5t64 libpython3.12-minimal libpython3.12-stdlib librtmp1
+  libssh-4 media-types netbase python3-pip-whl python3-setuptools-whl
+  python3.12 python3.12-minimal python3.12-venv tzdata
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 20 newly installed, 0 to remove and 114 not upgraded.
+Need to get 14.8 MB of archives.
+After this operation, 55.4 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-minimal amd64 3.12.3-1ubuntu0.19 [845 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1 amd64 2.6.1-2ubuntu0.9 [104 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.19 [2334 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 media-types all 10.1.0 [27.5 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 netbase all 6.4 [13.1 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 tzdata all 2026f-0ubuntu0.24.04.1 [283 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-stdlib amd64 3.12.3-1ubuntu0.19 [2073 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.19 [651 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnghttp2-14 amd64 1.59.0-1ubuntu0.5 [74.7 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libpsl5t64 amd64 0.21.2-1.1build1 [57.1 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libbrotli1 amd64 1.1.0-2ubuntu0.1 [331 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build7 [56.3 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssh-4 amd64 0.10.6-2ubuntu0.6 [191 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl3t64-gnutls amd64 8.5.0-2ubuntu10.17 [337 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble/main amd64 liberror-perl all 0.17029-2 [25.6 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 git-man all 1:2.43.0-1ubuntu7.5 [1101 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 git amd64 1:2.43.0-1ubuntu7.5 [3687 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip-whl all 24.0+dfsg-1ubuntu1.3 [1707 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-setuptools-whl all 68.1.2-2ubuntu1.3 [717 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3.12-venv amd64 3.12.3-1ubuntu0.19 [5680 B]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 14.8 MB in 2s (7403 kB/s)
+Selecting previously unselected package libpython3.12-minimal:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15525 files and directories currently installed.)
+Preparing to unpack .../00-libpython3.12-minimal_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.19) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../01-libexpat1_2.6.1-2ubuntu0.9_amd64.deb ...
+Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.9) ...
+Selecting previously unselected package python3.12-minimal.
+Preparing to unpack .../02-python3.12-minimal_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-minimal (3.12.3-1ubuntu0.19) ...
+Preparing to unpack .../03-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20240203) ...
+Selecting previously unselected package media-types.
+Preparing to unpack .../04-media-types_10.1.0_all.deb ...
+Unpacking media-types (10.1.0) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../05-netbase_6.4_all.deb ...
+Unpacking netbase (6.4) ...
+Selecting previously unselected package tzdata.
+Preparing to unpack .../06-tzdata_2026f-0ubuntu0.24.04.1_all.deb ...
+Unpacking tzdata (2026f-0ubuntu0.24.04.1) ...
+Selecting previously unselected package libpython3.12-stdlib:amd64.
+Preparing to unpack .../07-libpython3.12-stdlib_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.19) ...
+Selecting previously unselected package python3.12.
+Preparing to unpack .../08-python3.12_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12 (3.12.3-1ubuntu0.19) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../09-libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.59.0-1ubuntu0.5) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../10-libpsl5t64_0.21.2-1.1build1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1build1) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../11-libbrotli1_1.1.0-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2ubuntu0.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../12-librtmp1_2.4+20151223.gitfa8646d.1-2build7_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build7) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../13-libssh-4_0.10.6-2ubuntu0.6_amd64.deb ...
+Unpacking libssh-4:amd64 (0.10.6-2ubuntu0.6) ...
+Selecting previously unselected package libcurl3t64-gnutls:amd64.
+Preparing to unpack .../14-libcurl3t64-gnutls_8.5.0-2ubuntu10.17_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.17) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...
+Unpacking liberror-perl (0.17029-2) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../16-git-man_1%3a2.43.0-1ubuntu7.5_all.deb ...
+Unpacking git-man (1:2.43.0-1ubuntu7.5) ...
+Selecting previously unselected package git.
+Preparing to unpack .../17-git_1%3a2.43.0-1ubuntu7.5_amd64.deb ...
+Unpacking git (1:2.43.0-1ubuntu7.5) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../18-python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb ...
+Unpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../19-python3-setuptools-whl_68.1.2-2ubuntu1.3_all.deb ...
+Unpacking python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Selecting previously unselected package python3.12-venv.
+Preparing to unpack .../20-python3.12-venv_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-venv (3.12.3-1ubuntu0.19) ...
+Setting up libexpat1:amd64 (2.6.1-2ubuntu0.9) ...
+Setting up media-types (10.1.0) ...
+Setting up python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Setting up libbrotli1:amd64 (1.1.0-2ubuntu0.1) ...
+Setting up libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1build1) ...
+Setting up libnghttp2-14:amd64 (1.59.0-1ubuntu0.5) ...
+Setting up tzdata (2026f-0ubuntu0.24.04.1) ...
+
+Current default time zone: 'Etc/UTC'
+Local time is now:      Mon Dec 21 05:16:05 UTC 2026.
+Universal Time is now:  Mon Dec 21 05:16:05 UTC 2026.
+Run 'dpkg-reconfigure tzdata' if you wish to change it.
+
+Setting up liberror-perl (0.17029-2) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+17 added, 51 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build7) ...
+Setting up libssh-4:amd64 (0.10.6-2ubuntu0.6) ...
+Setting up git-man (1:2.43.0-1ubuntu7.5) ...
+Setting up netbase (6.4) ...
+Setting up python3.12-minimal (3.12.3-1ubuntu0.19) ...
+Setting up libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Setting up python3.12 (3.12.3-1ubuntu0.19) ...
+Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.17) ...
+Setting up git (1:2.43.0-1ubuntu7.5) ...
+Setting up python3.12-venv (3.12.3-1ubuntu0.19) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.5) ...
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu129
+Collecting cuda-bindings==12.9.11 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 5))
+  Downloading cuda_bindings-12.9.11-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 206.8 kB/s eta 0:00:00
+Collecting cuda-pathfinder==1.10.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 28))
+  Downloading cuda_pathfinder-1.10.1-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.1/65.1 kB 1.2 MB/s eta 0:00:00
+Collecting cuda-toolkit==12.9.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 31))
+  Downloading https://pypi.nvidia.com/cuda-toolkit/cuda_toolkit-12.9.1-py2.py3-none-any.whl (2.3 kB)
+Collecting filelock==4.7.0 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 34))
+  Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 251.0/251.0 kB 1.3 MB/s eta 0:00:00
+Collecting fsspec==2026.9.0 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 38))
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 1.6 MB/s eta 0:00:00
+Collecting jinja2==3.1.6 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 42))
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 1.7 MB/s eta 0:00:00
+Collecting markupsafe==3.0.4 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 45))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting mpmath==1.3.0 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 198))
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.8 MB/s eta 0:00:00
+Collecting networkx==3.7 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 202))
+  Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 2.5 MB/s eta 0:00:00
+Collecting nvidia-cublas-cu12==12.9.1.4 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 206))
+  Downloading https://pypi.nvidia.com/nvidia-cublas-cu12/nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl (581.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 581.2/581.2 MB 123.5 MB/s eta 0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.9.79 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 214))
+  Downloading https://pypi.nvidia.com/nvidia-cuda-cupti-cu12/nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl (10.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 144.4 MB/s eta 0:00:00
+Collecting nvidia-cuda-nvrtc-cu12==12.9.86 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 219))
+  Downloading https://pypi.nvidia.com/nvidia-cuda-nvrtc-cu12/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (89.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 MB 126.9 MB/s eta 0:00:00
+Collecting nvidia-cuda-runtime-cu12==12.9.79 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 224))
+  Downloading https://pypi.nvidia.com/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 142.1 MB/s eta 0:00:00
+Collecting nvidia-cudnn-cu12==9.20.0.48 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 229))
+  Downloading https://pypi.nvidia.com/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl (657.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 657.9/657.9 MB 123.5 MB/s eta 0:00:00
+Collecting nvidia-cufft-cu12==11.4.1.4 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 234))
+  Downloading https://pypi.nvidia.com/nvidia-cufft-cu12/nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (200.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 121.3 MB/s eta 0:00:00
+Collecting nvidia-cufile-cu12==1.14.1.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 239))
+  Downloading https://pypi.nvidia.com/nvidia-cufile-cu12/nvidia_cufile_cu12-1.14.1.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 258.8 MB/s eta 0:00:00
+Collecting nvidia-curand-cu12==10.3.10.19 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 243))
+  Downloading https://pypi.nvidia.com/nvidia-curand-cu12/nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl (68.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.3/68.3 MB 127.0 MB/s eta 0:00:00
+Collecting nvidia-cusolver-cu12==11.7.5.82 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 248))
+  Downloading https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl (338.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 338.1/338.1 MB 149.1 MB/s eta 0:00:00
+Collecting nvidia-cusparse-cu12==12.5.10.65 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 253))
+  Downloading https://pypi.nvidia.com/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (366.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 366.5/366.5 MB 108.4 MB/s eta 0:00:00
+Collecting nvidia-cusparselt-cu12==0.8.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 260))
+  Downloading https://pypi.nvidia.com/nvidia-cusparselt-cu12/nvidia_cusparselt_cu12-0.8.1-py3-none-manylinux2014_x86_64.whl (239.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 239.3/239.3 MB 102.2 MB/s eta 0:00:00
+Collecting nvidia-ml-py==13.620.70 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 265))
+  Downloading nvidia_ml_py-13.620.70-py3-none-any.whl (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.5/58.5 kB 4.1 MB/s eta 0:00:00
+Collecting nvidia-nccl-cu12==2.29.7 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 269))
+  Downloading https://pypi.nvidia.com/nvidia-nccl-cu12/nvidia_nccl_cu12-2.29.7-py3-none-manylinux_2_18_x86_64.whl (293.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 293.6/293.6 MB 122.2 MB/s eta 0:00:00
+Collecting nvidia-nvjitlink-cu12==12.9.86 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 273))
+  Downloading https://pypi.nvidia.com/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 151.8 MB/s eta 0:00:00
+Collecting nvidia-nvshmem-cu12==3.4.5 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 282))
+  Downloading https://pypi.nvidia.com/nvidia-nvshmem-cu12/nvidia_nvshmem_cu12-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (139.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.1/139.1 MB 101.3 MB/s eta 0:00:00
+Collecting nvidia-nvtx-cu12==12.9.79 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 286))
+  Downloading https://pypi.nvidia.com/nvidia-nvtx-cu12/nvidia_nvtx_cu12-12.9.79-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.5/85.5 kB 150.5 MB/s eta 0:00:00
+Collecting setuptools==84.2.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 291))
+  Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 3.1 MB/s eta 0:00:00
+Collecting sympy==1.14.0 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 295))
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 4.0 MB/s eta 0:00:00
+Collecting torch==2.13.0+cu129 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 299))
+  Downloading https://download-r2.pytorch.org/whl/cu129/torch-2.13.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl (929.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 929.6/929.6 MB 532.3 MB/s eta 0:00:00
+Collecting triton==3.7.1 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 317))
+  Downloading https://download-r2.pytorch.org/whl/triton-3.7.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (197.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 197.1/197.1 MB 547.0 MB/s eta 0:00:00
+Collecting typing-extensions==4.16.0 (from -r /opt/mlsysim-c/kernels/container/requirements.lock (line 335))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 6.3 MB/s eta 0:00:00
+Installing collected packages: nvidia-ml-py, nvidia-cusparselt-cu12, mpmath, cuda-toolkit, typing-extensions, triton, torch, sympy, setuptools, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-cusparse-cu12, nvidia-cusolver-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, networkx, markupsafe, jinja2, fsspec, filelock, cuda-pathfinder, cuda-bindings
+Successfully installed cuda-bindings-12.9.11 cuda-pathfinder-1.10.1 cuda-toolkit-12.9.1 filelock-4.7.0 fsspec-2026.9.0 jinja2-3.1.6 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 nvidia-cublas-cu12-12.9.1.4 nvidia-cuda-cupti-cu12-12.9.79 nvidia-cuda-nvrtc-cu12-12.9.86 nvidia-cuda-runtime-cu12-12.9.79 nvidia-cudnn-cu12-9.20.0.48 nvidia-cufft-cu12-11.4.1.4 nvidia-cufile-cu12-1.14.1.1 nvidia-curand-cu12-10.3.10.19 nvidia-cusolver-cu12-11.7.5.82 nvidia-cusparse-cu12-12.5.10.65 nvidia-cusparselt-cu12-0.8.1 nvidia-ml-py-13.620.70 nvidia-nccl-cu12-2.29.7 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvshmem-cu12-3.4.5 nvidia-nvtx-cu12-12.9.79 setuptools-84.2.1 sympy-1.14.0 torch-2.13.0+cu129 triton-3.7.1 typing-extensions-4.16.0
+setup done: /opt/mlsysim-c
+setup finished 2026-12-21T05:18:35Z with code 0
+session finished 2026-12-21T06:32:16Z with code 0

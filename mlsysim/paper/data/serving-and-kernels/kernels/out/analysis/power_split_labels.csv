@@ -1,0 +1,7 @@
+variant,device,n,registry_agree_share,c1_agree_share,power_limit_w,instances,below_floor
+all,a100,240,1,1,400,3,False
+clean,a100,240,1,1,400,3,False
+all,a100,240,1,1,500,4,False
+clean,a100,240,1,1,500,4,False
+all,a100,240,1,1,pooled,7,False
+clean,a100,240,1,1,pooled,7,False

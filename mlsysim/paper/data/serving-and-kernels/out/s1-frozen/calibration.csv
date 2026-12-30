@@ -1,0 +1,8 @@
+device,engine,calibration_config,efficiency,flag
+h100,vllm,h100-vllm-tp2-8192-1024-c4,0.4047358942,
+h200,vllm,h200-vllm-tp1-8192-1024-c4,0.4935660219,
+h200,trt,h200-trt-tp1-8192-1024-c4,0.5736468267,
+b200,vllm,b200-vllm-tp1-8192-1024-c4,0.3730515814,
+b200,trt,b200-trt-tp1-8192-1024-c4,0.4887990713,
+mi300x,vllm,mi300x-vllm-tp1-8192-1024-c4,0.2381919146,
+mi325x,vllm,mi325x-vllm-tp1-8192-1024-c4,0.552003417,

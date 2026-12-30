@@ -1,0 +1,22 @@
+{
+ "app_status_after": "stopped",
+ "billed_hours_estimate": 0.0,
+ "billed_usd_estimate": 0.0,
+ "cloud": null,
+ "device": "a100",
+ "finished_utc": "2026-12-19T22:09:27Z",
+ "gpu_hash": null,
+ "gpu_type": "a100",
+ "max_outstanding": 0,
+ "passes": 3,
+ "pilot": true,
+ "price_per_hour_usd": 2.4984,
+ "problems": [],
+ "provider": "runware",
+ "reason": "aborted: POST /apps/mlsysim-c-a100/invoke-async/run returned 409: app does not accept task invocation while stopped",
+ "smoke": false,
+ "source_sha256": "6ad21e3d663d359a4ececda086d15688792d8b80d1aa1d18baaa6c6b97730443",
+ "started_utc": "2026-12-19T22:09:01Z",
+ "status": "voided",
+ "wall_hours": 0.0074
+}

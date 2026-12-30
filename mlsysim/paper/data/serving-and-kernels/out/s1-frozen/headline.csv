@@ -1,0 +1,49 @@
+id,variant,metric,statistic,value,n
+H1,V0,ttft_ms,gmean_ratio,0.6073909891,70
+H1,V0,ttft_ms,median_abs_error,0.3218197921,70
+H1,V0,tpot_ms,gmean_ratio,0.4751264252,82
+H1,V0,tpot_ms,median_abs_error,0.4985731403,82
+H1,V0,tput_per_gpu,gmean_ratio,2.07057346,82
+H1,V0,tput_per_gpu,median_abs_error,0.9595002891,82
+H2,V1 vs V0,tpot_ms,median_change_abs_log,-0.2467522425,82
+H2,V1 vs V0,tpot_ms,share_improved,1,82
+H2,V2 vs V1,tpot_ms,median_change_abs_log,-0.1408301148,82
+H2,V2 vs V1,tpot_ms,share_improved,1,82
+H2,V1 vs V0,tput_per_gpu,median_change_abs_log,-0.2454334938,82
+H2,V1 vs V0,tput_per_gpu,share_improved,1,82
+H2,V2 vs V1,tput_per_gpu,median_change_abs_log,-0.1398817625,82
+H2,V2 vs V1,tput_per_gpu,share_improved,1,82
+H3,V3,ttft_ms,gmean_ratio,0.7260705878,70
+H3,V3,ttft_ms,median_abs_error,0.2594826184,70
+H3,V3,tpot_ms,gmean_ratio,0.7443118341,82
+H3,V3,tpot_ms,median_abs_error,0.1655810358,82
+H3,V3,tput_per_gpu,gmean_ratio,1.328355457,82
+H3,V3,tput_per_gpu,median_abs_error,0.1914832374,82
+sens-no-mi325x,V0,ttft_ms,gmean_ratio,0.5531900946,56
+sens-no-mi325x,V0,ttft_ms,median_abs_error,0.4116312037,56
+sens-no-mi325x,V3,ttft_ms,gmean_ratio,0.708769531,56
+sens-no-mi325x,V3,ttft_ms,median_abs_error,0.2594826184,56
+sens-secondary,V0,ttft_ms,gmean_ratio,0.3252468144,306
+sens-secondary,V0,ttft_ms,median_abs_error,0.6448304043,306
+sens-secondary,V3,ttft_ms,gmean_ratio,0.3789002431,306
+sens-secondary,V3,ttft_ms,median_abs_error,0.5828472811,306
+sens-no-mi325x,V0,tpot_ms,gmean_ratio,0.4939148854,68
+sens-no-mi325x,V0,tpot_ms,median_abs_error,0.4796365128,68
+sens-no-mi325x,V3,tpot_ms,gmean_ratio,0.7564205482,68
+sens-no-mi325x,V3,tpot_ms,median_abs_error,0.1603466238,68
+sens-secondary,V0,tpot_ms,gmean_ratio,0.2687297452,330
+sens-secondary,V0,tpot_ms,median_abs_error,0.7278329002,330
+sens-secondary,V3,tpot_ms,gmean_ratio,0.643497821,330
+sens-secondary,V3,tpot_ms,median_abs_error,0.2904099845,330
+sens-no-mi325x,V0,tput_per_gpu,gmean_ratio,2.000677513,68
+sens-no-mi325x,V0,tput_per_gpu,median_abs_error,0.8825150813,68
+sens-no-mi325x,V3,tput_per_gpu,gmean_ratio,1.309898659,68
+sens-no-mi325x,V3,tput_per_gpu,median_abs_error,0.1883121742,68
+sens-secondary,V0,tput_per_gpu,gmean_ratio,3.646968906,330
+sens-secondary,V0,tput_per_gpu,median_abs_error,2.619035098,330
+sens-secondary,V3,tput_per_gpu,gmean_ratio,1.53908147,330
+sens-secondary,V3,tput_per_gpu,median_abs_error,0.4075164533,330
+sens-layer-0.086,V1h vs V0,tpot_ms,median_change_abs_log,-0.380385669,82
+sens-layer-0.086,V1h vs V0,tpot_ms,share_improved,1,82
+sens-layer-0.086,V1h vs V0,tput_per_gpu,median_change_abs_log,-0.3723864743,82
+sens-layer-0.086,V1h vs V0,tput_per_gpu,share_improved,1,82

@@ -1,0 +1,123 @@
+{
+  "name": "public-serving-check",
+  "status": "frozen 2026-12-19, before any comparison",
+  "question": "With every input fixed before the measurements are read, how much of the measured TTFT, TPOT and throughput of Llama-3.3-70B FP8 serving on H100, H200, B200, MI300X and MI325X do MLSys·im's prefill and decode terms account for, and do two measured additions declared in advance (a time per layer and sustained memory bandwidth) bring the terms closer?",
+  "package": {
+    "repository": "harvard-edge/cs249r_book",
+    "commit": "cf0eee281e5e7bca37c5f77ce701683573ec9f28",
+    "mlsysim_version": "0.3.3",
+    "source": "git archive of mlsysim/ at the commit, used unmodified"
+  },
+  "model": {
+    "measured": "meta-llama/Llama-3.3-70B-Instruct, FP8 checkpoint served by each engine (InferenceX model key llama70b)",
+    "registry": "Llama3_70B",
+    "registry_note": "The registry entry is Llama-3.1-70B (80 layers, hidden 8192, 64 heads, 8 KV heads, 70.6B parameters). Llama 3.3 70B has the same architecture.",
+    "precision": "fp8",
+    "precision_note": "MLSys·im uses one precision for weights and KV cache. Every engine here ran fp8 weights and an fp8 KV cache. On AMD, --dtype float16 sets the activation type."
+  },
+  "devices": {
+    "h100": {"registry": "H100", "ubenchx_file": "ubenchx_membw_H100_SXM.json"},
+    "h200": {"registry": "H200", "ubenchx_file": "ubenchx_membw_H200_SXM.json"},
+    "b200": {"registry": "B200", "ubenchx_file": "ubenchx_membw_B200_SXM.json"},
+    "mi300x": {"registry": "MI300X", "ubenchx_file": "ubenchx_membw_MI300X.json"},
+    "mi325x": {"registry": "MI325X", "ubenchx_file": "ubenchx_membw_MI325X.json",
+               "note": "The registry gives MI325X no fp8 rate, so MLSys·im uses its FP16 peak (1307 TFLOP/s, half of MI300X's fp8 rate) for fp8. Used as shipped, with a sensitivity check without MI325X."}
+  },
+  "engines": {
+    "vllm": "vllm/vllm-openai:v0.10.2 on NVIDIA. rocm/7.0:rocm7.0_ubuntu_22.04_vllm_0.10.1_instinct_20250927_rc1 on AMD.",
+    "trt": "nvcr.io/nvidia/tensorrt-llm/release:1.1.0rc2.post2, stream_interval 10. On 1k/1k below TP 8 it sets batch_wait_max_tokens_ratio 0.9 and batch_wait_timeout_iters 20."
+  },
+  "sequences": [[1024, 1024], [1024, 8192], [8192, 1024]],
+  "configurations": [
+    {"device": "h100", "engine": "vllm", "tp": [2, 4, 8], "conc": [4, 8, 16, 32, 64]},
+    {"device": "h200", "engine": "vllm", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64]},
+    {"device": "h200", "engine": "trt", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64, 128]},
+    {"device": "b200", "engine": "vllm", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64]},
+    {"device": "b200", "engine": "trt", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64, 128]},
+    {"device": "mi300x", "engine": "vllm", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64]},
+    {"device": "mi325x", "engine": "vllm", "tp": [1, 2, 4, 8], "conc": [4, 8, 16, 32, 64]}
+  ],
+  "configurations_note": "All 429 fp8 configurations on devices in the registry. Not predicted: 252 rows with fp4 (not a precision in 0.3.3) or on MI355X (not in the registry).",
+  "sets": {
+    "primary": "TP 1 (96 configurations). MLSys·im's own single-device terms.",
+    "secondary": "TP 2, 4 and 8 (333 configurations). The terms split ideally over the devices, the method of paper/data/gpu-tp-decode. Collectives are not added."
+  },
+  "workload": {
+    "client": "kimbochen/bench_serving at 499c0b171b499b02a1fd546fb2326d2175a5d66e (2025-08-07), the only version before 2025-10-10, cloned by every job",
+    "load": "closed loop: num_prompts = 10 x conc, max_concurrency = conc, request rate inf, ignore_eos. One untimed test request is sent before timing starts.",
+    "lengths": "random dataset, range ratio 0.8: each input and output length is drawn uniformly from the integers int(0.8 L) to L",
+    "mean_length": "(int(0.8 L) + L) / 2: 921.5 for 1024 and 7372.5 for 8192",
+    "duration": "the client's duration runs from the first timed request to the last completion"
+  },
+  "window": {
+    "rule": "Use history rows with model llama70b whose run date is 2025-10-04 to 2025-10-09, whose curve_date equals the date, and whose curve_run_started_at (the start of the run's latest attempt) is before 2025-10-10T00:00:00Z.",
+    "lower_bound": "InferenceX commit 15e4149ea81e4d9219536a6e1d04e8396cfe1fb7 (2025-10-03T00:20:32Z) is the last change to a Llama-70B fp8 script, workflow input or image before the window. A re-run attempt uses the commit its run was created on, and runs created on 2025-10-03 cannot be shown to postdate 00:20, so the window starts with runs created on 2025-10-04.",
+    "upper_bound": "kimbochen/bench_serving commit ae8f5adc1efd7f1c2a5bac5a9b98976386adb7b2 (2025-10-10T19:59:24Z) changed the length draw. Each benchmark job times out at 180 minutes and each scheduler cancels its own older runs, so a job of an attempt that started before 2025-10-10 cloned the client well before that commit.",
+    "repeats": "5 or 6 runs per configuration in the window"
+  },
+  "targets": {
+    "ttft_ms": "median over the window's runs of metrics.median_ttft, in ms",
+    "tpot_ms": "median over the window's runs of metrics.median_tpot, in ms",
+    "tput_per_gpu": "median over the window's runs of metrics.tput_per_gpu, input plus output tokens per second per GPU",
+    "note": "The history responses give medians and p99s over requests and no means. median_itl is not used: it is the gap between streamed chunks, and TensorRT-LLM streams 10 tokens per chunk.",
+    "spread": "for each configuration and metric, (max - min) / median over the window's runs"
+  },
+  "predictions": {
+    "tpot": "decode_step (engine/solvers/_decode.py) at batch conc and context n_in + n_out / 2, compute and memory terms divided by tp, plus 80 x layer_ms",
+    "ttft": "ServingModel's prefill pass (_prefill_time) for one request of round(n_in) tokens, the pass split ideally over tp devices, plus the device's dispatch time once",
+    "tput_per_gpu": "the client's closed loop replayed: 10 x conc requests with lengths drawn as the client draws them, each taking ttft + (output - 1) x tpot, sent in order to the first free of conc slots. Drawn tokens over the last completion time, divided by tp, mean over 10 draws with seeds 0 to 9",
+    "reading": "These terms leave out queueing behind other requests, prefill work mixed into decode steps, collectives and runtime overheads, so measurements are expected above them. paper.tex line 999 reads the gap above a weight-read floor as what the floor omits. These predictions are not floors, and rows that measure below them are reported as such."
+  },
+  "flags": {
+    "calibration": "the seven V3 calibration configurations. Left out of every summary and headline statistic, for every variant.",
+    "memory_limited": "weights plus the KV cache of conc requests at full length (isl + osl) exceed 0.9 of the tp devices' registry memory. The engine cannot fit conc requests at once there. Reported as their own group, left out of pooled statistics.",
+    "trt_batch_wait": "TensorRT-LLM on 1k/1k below TP 8 delays new prefills by up to 20 iterations by design. Their TTFT is reported as its own group and left out of pooled TTFT statistics. Their TPOT and throughput are pooled."
+  },
+  "blind_variants": ["V0", "V1", "V1h", "V2"],
+  "variants": {
+    "V0": {"efficiency": 0.5, "layer_ms": 0.0, "bandwidth": "registry",
+           "meaning": "MLSys·im as shipped: default efficiency, datasheet bandwidth, no time per layer"},
+    "V1": {"efficiency": 0.5, "layer_ms": 0.052, "bandwidth": "registry",
+           "meaning": "V0 plus the time per layer from paper/data/gpu-tp-decode on the newer vLLM version (0.052 ms), applied to every engine. It was measured at batch 1, and that folder's README says it is too low at batch 64, so V1 is expected to be below the measured TPOT at high concurrency."},
+    "V1h": {"efficiency": 0.5, "layer_ms": 0.086, "bandwidth": "registry",
+            "meaning": "sensitivity check only: the older vLLM version's time per layer (0.086 ms)"},
+    "V2": {"efficiency": 0.5, "layer_ms": 0.052, "bandwidth": "ubenchx",
+           "meaning": "V1 with each device's memory bandwidth from InferenceX uBenchX mem-bw, the value at the largest transfer size (16 GiB): H100 3053, H200 4305, B200 6605, MI300X 3551, MI325X 4110 GB/s"},
+    "V3": {"efficiency": "fitted", "layer_ms": 0.052, "bandwidth": "ubenchx",
+           "meaning": "V2 with the efficiency fitted once per device and engine on one calibration configuration, then held fixed for all others (docs/accuracy.qmd line 46)"}
+  },
+  "calibration": {
+    "configuration": "for each device and engine: input 8192, output 1024, the smallest TP listed, concurrency 4",
+    "fit": "the efficiency in [0.01, 1] at which the predicted TTFT equals the target TTFT, found by bisection to 1e-6. If the target is below the prediction at 1 or above it at 0.01, the bound is used and the fit is flagged.",
+    "held_out": "every other configuration of that device and engine",
+    "limits": "H100 calibrates at TP 2, so its efficiency also absorbs collectives. An efficiency fitted on 8k prompts may transfer poorly to 1k prompts. MI325X's efficiency may reach the bound of 1 because of its registry fp8 rate."
+  },
+  "secondary_analysis": {
+    "S1": "V3 plus prefill interference outside MLSys·im. In steady state one request's lifetime contains the prefills of the other conc - 1 requests, and each mixed step replaces a decode step: tpot_S1 = tpot_V3 + (conc - 1) x (ttft_V3 - tpot_V3) / (n_out - 1). Reported beside V3 as an addition outside MLSys·im."
+  },
+  "headline": {
+    "rows": "the primary set's pooled rows (TP 1, without calibration and memory_limited rows, and for TTFT without trt_batch_wait rows)",
+    "H1": "Q1: for each metric, the geometric mean of predicted / measured for V0, and the median |predicted / measured - 1|",
+    "H2": "Q2: for TPOT and throughput, the per-row change in |log(predicted / measured)| from V0 to V1 and from V1 to V2, reported as the median change and the share of rows that improve",
+    "H3": "Q3: for each metric, the geometric mean of predicted / measured for V3 on held-out rows, and the median |predicted / measured - 1|",
+    "sensitivity": "H1 and H3 without MI325X, H1 and H3 on the secondary set, and the H2 change from V0 to V1h",
+    "descriptive": "summary.csv: every variant, metric and set, by device and engine, TP, length pair and concurrency, with the shares within 10%, within 25% and within the run-to-run spread, and the excluded groups on their own",
+    "no_thresholds": "No pass or fail bar is set. All variants and rows are reported, including those that disagree."
+  },
+  "limits": [
+    "Each GPU type ran on several runner clusters (for example B200 on nb, nv, nvd and tg) and the rows do not record which one ran.",
+    "InferenceX commit 15b7c00b03 (2025-10-06T23:58Z) removed a persistent cache on one B200 runner cluster inside the window.",
+    "The server tokenizes the decoded prompt again and adds a BOS token, so served input lengths can differ slightly from the drawn lengths. Throughput counts the drawn lengths either way.",
+    "The measurements are from October 2025, on engine versions about 14 months old at the time of this plan."
+  ],
+  "data_use": {
+    "source": "InferenceX public API (https://inferencex.semianalysis.com/api), snapshot s1-20261219 listed in its manifest.json",
+    "terms": "The InferenceX code is Apache-2.0. Its data has no stated terms. Until SemiAnalysis is asked, a contribution would include the fetch script, the snapshot hashes and the predictions and ratios, and not the measured values themselves."
+  },
+  "exposure_before_plan": [
+    "The snapshot was downloaded on 2026-12-19 before this plan was written. Its configuration fields (device, engine, TP, lengths, concurrency, dates, run start times) and the names of its metric keys were read to define the configurations, the window and the targets. Its metric values were not read, apart from the items below.",
+    "One InferenceX row was printed during scoping on 2026-12-19: H200, TensorRT-LLM, TP 2, 1024/1024, concurrency 4, dated 2025-10-29 (outside the window). It showed mean_ttft 0.34 s, mean_tpot 0.012 s, mean_itl 0.119 s and tput_per_gpu 314.",
+    "An independent reviewer computed rough ratios before this plan, on rows dated 2025-10-29 (outside the window) at TP 1 with efficiency 0.5: modeled decode step over mean_tpot 0.52 to 0.69 at concurrency 4 and 0.32 to 0.47 at concurrency 64, and one H200 TTFT example. V0 at TP 1 is therefore not blind to the general level of the TPOT gap.",
+    "The uBenchX bandwidths used by V2 were read while writing this plan. They are inputs. The predictions are compared with the serving measurements only."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "b200": {
+  "bandwidth_gbs": 6210.477046921086,
+  "efficiency": 0.6061535220889003,
+  "instances": 5
+ },
+ "h100": {
+  "bandwidth_gbs": 3123.8853083063846,
+  "efficiency": 0.6470819086884401,
+  "instances": 5
+ },
+ "h200": {
+  "bandwidth_gbs": 4259.654788433802,
+  "efficiency": 0.6409711597914944,
+  "instances": 5
+ }
+}
